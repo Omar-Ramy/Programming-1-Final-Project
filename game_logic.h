@@ -4,5 +4,7 @@
 #include "variables.h"
 
 int put_X_O(board *b, int col, char symbol);
+int count_direction(board *b, int row, int col, int drow, int dcol, char piece);
+int score(board *b, int row, int col, char piece);
 
 #endif

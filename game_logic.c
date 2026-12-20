@@ -12,14 +12,64 @@ int put_X_O(board *b, int col, char symbol)
         return -1;
     }
     // loops in a the rows in selected col if there is free space to put piece
-    for (int r = MAX_ROW - 1; r >= 0; r--)
+    for (int row = MAX_ROW - 1; row >= 0; row--)
     {
-        if (b->board[r][col] == ' ')
+        if (b->board[row][col] == ' ')
         {
-            b->board[r][col] = symbol;
-            return r;
+            b->board[row][col] = symbol;
+            return row;
         }
     }
     // if failed to find a empty row in col that dont contain (X - O)
     return -1;
+}
+
+// counts direction have points
+int count_direction(board *b, int row, int col, int drow, int dcol, char piece)
+{
+    int count = 0;
+    int r = row + drow;
+    int c = col + dcol;
+    while (r >= 0 && c >= 0 && c <= MAX_COL && r <= MAX_ROW && b->board[r][c] == piece)
+    {
+        count += 1;
+        r += drow;
+        c += dcol;
+    }
+    return count;
+}
+
+// counts score
+int score(board *b, int row, int col, char piece)
+{
+    int score = 0;
+    //    (drow,dcol)
+    // 1- right dir (0,1)
+    // 2- up dir (1,0)
+    // 3- diagonal up (1,1)
+    // 4- diagonal down (-1,1)
+    int drow[4] = {0, 1, 1, -1};
+    int dcol[4] = {1, 0, 1, 1};
+
+    for (int i = 0; i < 4; i++)
+    {
+        int forward = count_direction(b, row, col, drow[i], dcol[i], piece);
+        int backward = count_direction(b, row, col, -drow[i], -dcol[i], piece);
+        int count = 1 + forward + backward;
+
+        if (count == 4)
+        {
+            score += 100;
+        }
+        else if (count == 5)
+        {
+            score += 150;
+        }
+        else if (count == 6)
+        {
+            score += 200;
+        }
+    }
+
+    return score;
 }
