@@ -1,6 +1,6 @@
-Game ID: 8576
-Mode: PVP
-TIMESTAMP: 126-12-21 08:32:26
+Game ID: 1903
+Mode: PVC
+TIMESTAMP: 2026-12-21 10:45:37
 TURN: 1
 Player_1_Name: Dodo
 Player_1_Score: 0

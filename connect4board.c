@@ -15,7 +15,7 @@ void printBoard(char board[MAX_ROW][MAX_COL]){
 void initBoard(board *b) {
     for (int r = 0; r < MAX_ROW; r++) {
         for (int c = 0; c < MAX_COL; c++) {
-            b->board[r][c] = ' ';
+            b->board[r][c] = 'x';
         }
     }
     b->turn = 1;

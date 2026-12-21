@@ -4,12 +4,14 @@
 #include <time.h>
 
 #define IDFN "gameid.txt" // ID file name
+#define TEMPFN "temp.txt" // temp file name
+
 
 int generateID(){
     FILE * idfp = fopen(IDFN , "r+");
     if (idfp == NULL)
     {
-        printf("Fatal Error exiting....");
+        printf("Fatal Error ID file Not Found....");
         return -1;
     }
     
@@ -31,6 +33,7 @@ int generateID(){
             if(readID == newID)
                {
                 found = 1;
+                fclose(idfp);
                 break;
                } 
             else
@@ -44,6 +47,7 @@ int generateID(){
     fprintf(idfp , "%d," , newID);
     rewind(idfp);
     fprintf(idfp ,"%d" , ++numOfId);
+    fclose(idfp);
     return newID;
 
 }
@@ -82,19 +86,63 @@ int SaveGame(int gameID){
     fprintf(fp ,"Player_2_Name: %s\n" , pl[1].name);
     fprintf(fp ,"Player_2_Score: %d\n" , pl[1].score);
     //board
+    int count = 0; // counter that increments if board has empty element(used to check if board is completely empty)
     for (int i = 0; i < MAX_ROW; i++)
     {
         for (int j = 0; j < MAX_COL; j++)
         {
 
-            if(bd[turn.currMove].board[i][j] == ' ')
+            if(bd[turn.currMove].board[i][j] == ' '){
                 fprintf(fp , ".\t");
+                count++;
+            }
+                
             else
                 fprintf(fp , "%c\t" , bd[turn.currMove].board[i][j]);
         }
         fprintf(fp , "\n");
         
     }
+    
+     if (count == MAX_COL * MAX_ROW) // board is empty 
+    {
+        //printf("\nCant save empty game , Make atleast one move\n");
+        // deleting last added id
+        FILE * idfp = fopen(IDFN , "r+");//open id file
+        if(idfp == NULL){
+            printf("ID FIle NOT FOUND!!");
+            fclose(fp);
+            remove(filename);
+            return -1;
+        }
+        fseek(idfp , -6,  SEEK_END);//going back to right before last id
+        int size = ftell(idfp);// getting size without last record
+
+        char buffer[1000];//declaring buffer
+        int recNum = 0;//buffer for number of ids
+        
+        FILE * tempfp = fopen(TEMPFN , "w+");// opening temp file
+        rewind(idfp);
+        fscanf(idfp , "%d\n" , &recNum);//getting number of ids
+        recNum--;//reducing id by 1
+        fprintf(tempfp , "%d\n" , recNum);// storing new count of ids
+        fgets(buffer , 1000 , idfp);//getting ids
+        buffer[size-2] = '\0';//removing last rec(ending string right before it)
+        fprintf(tempfp, "%s" , buffer);//printing new records without last one
+        
+        fclose(fp);
+        fclose(idfp);
+        fclose(tempfp);
+        remove(filename);
+        remove(IDFN);
+        if (rename(TEMPFN , IDFN) == 1)
+            printf("\nFail to remove empty game");
+        return 1;
+    }
+    
+    
+
+    fclose(fp);
     return 1;
         
     

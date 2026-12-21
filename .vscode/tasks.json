@@ -14,7 +14,8 @@
                 "${workspaceFolder}/save.c",
                 "${workspaceFolder}/variables.c",
                 "-o",
-                "${workspaceFolder}/main.exe"
+                "${workspaceFolder}/main.exe",
+                "-O0"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"
