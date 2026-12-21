@@ -5,7 +5,7 @@
 #include <string.h>
 #define IDFN "players/gameid.txt" // ID file name
 #define TEMPFN "players/temp.txt" // temp file name
-
+#define PLAYERFN "players/players.txt" // players file name
 
 int generateID(){
     FILE * idfp = fopen(IDFN , "r+");
@@ -213,5 +213,163 @@ int loadGame(int gameID){
     
 
 
+
+}
+
+
+
+int deleteGame(int gameID){
+    char filename[200];
+    sprintf(filename , "players/%d.txt" , gameID);
+    if(remove(filename))
+        return 1;
+    return 0;
+}
+
+
+int savePlayer(){
+    FILE * playerfp = fopen(PLAYERFN , "r+");
+    if (playerfp == NULL)
+    {
+        return -1;
+    }
+    int found[2] = {0,0} , count , before = 0;
+    char nameBuff[1000];
+    fscanf(playerfp , " %d\n" , &count);
+    for (int i = 0; i < count; i++)
+    {
+        before = ftell(playerfp);//store start of record
+        fgets(nameBuff , 1000 , playerfp);//stores record
+        if (strcmp(nameBuff , "\n") == 0)
+        {
+            fgets(nameBuff , 1000 , playerfp);
+            before++;
+        }
+        
+        char temp[1000];
+        int after = ftell(playerfp) , j , fail = 0;
+        fseek(playerfp , before-  after, SEEK_CUR);//return to start of record
+        char * tok;
+        char newRec[1000];
+        for (j = 0; j < 2; j++)
+        {
+            strcpy(temp , nameBuff);
+            tok = strtok(temp , ","); //: Name , Age , Total , Wins , Losses , Draws , Max
+            if (strcmp(pl[j].name , tok) == 0)
+            {
+                found[j] = 1;
+                int nameLength = strlen(tok);
+                strtok(NULL , ",");//standing at age
+                fseek(playerfp, nameLength+5 , SEEK_CUR);//skip name + age
+                tok = strtok(NULL , ",");//get total matches 
+                
+                fprintf(playerfp , "%03d," , (atoi(tok) +1));// incrementing total matches
+                tok = strtok(NULL , ",");//standing at wins
+                switch (pl[j].win)
+                {
+                case 1:
+                    fprintf(playerfp , "%03d," , (atoi(tok) +1));
+                    tok = strtok(NULL , ",");//standing at losses
+                    tok = strtok(NULL , ",");//standing at draws
+                    tok = strtok(NULL , ",");//standing at Max
+                    fseek(playerfp , 8 , SEEK_CUR);//going to max
+                    break;
+                case -1:
+                    tok = strtok(NULL , ",");//standing at losses
+                    fseek(playerfp , 4 , SEEK_CUR);
+                    fprintf(playerfp , "%03d," , (atoi(tok) +1));
+                    tok = strtok(NULL , ",");//standing at draws
+                    tok = strtok(NULL , ",");//standing at Max
+                    fseek(playerfp , 4 , SEEK_CUR);
+                    break;
+                case 0:
+                    fseek(playerfp , 8 , SEEK_CUR);//skip wins losses
+                    tok = strtok(NULL , ",");//standing at losses
+                    tok = strtok(NULL , ",");//standing at draws
+                    fprintf(playerfp , "%03d," , (atoi(tok) +1));
+                    tok = strtok(NULL , ",");//standing at Max
+                break;
+                default:
+                    break;
+                }
+                int curMax = atoi(tok);
+                if (pl[j].score > curMax)
+                {
+                    fprintf(playerfp , "%04d\n" , pl[j].score);
+                    fseek(playerfp , -1 , SEEK_CUR);
+                }
+                else{
+                    fseek(playerfp , 5 , SEEK_CUR);
+                }
+                    
+                
+
+
+                
+            }else
+            fail++;
+            
+        }
+        if (fail == 2)
+        {
+            fseek(playerfp , after , SEEK_SET);
+            /* code */
+        }
+        
+        
+        /* code */
+    }
+    //adding new record if player was not found
+    if (found[0] == 0)
+    {
+        rewind(playerfp);
+        fprintf(playerfp , "%d" , ++count);
+        int win = 0 , loss = 0 , draw = 0;
+        switch (pl[0].win)
+        {
+        case 1:
+            win = 1;
+            break;
+        case 0:
+            draw = 1;
+            break;
+        case -1:
+            loss = 1;
+            break;
+        default:
+            break;
+        }
+        fseek(playerfp , 0 , SEEK_END);
+        fprintf(playerfp , "%s,%03d,%03d,%03d,%03d,%03d,%04d\n" , pl[0].name , pl[0].age , 1 ,win , loss , draw , pl[0].score );
+        /* code */
+    }
+    if (found[1] == 0)
+    {
+        rewind(playerfp);
+        fprintf(playerfp , "%d" , ++count);
+        int win = 0 , loss = 0 , draw = 0;
+        switch (pl[1].win)
+        {
+        case 1:
+            win = 1;
+            break;
+        case 0:
+            draw = 1;
+            break;
+        case -1:
+            loss = 1;
+            break;
+        default:
+            break;
+        }
+        fseek(playerfp , 0 , SEEK_END);
+        fprintf(playerfp , "%s,%03d,%03d,%03d,%03d,%03d,%04d\n" , pl[1].name , pl[1].age , 1 ,win , loss , draw , pl[1].score );
+        /* code */
+    
+    }
+    
+    
+
+    fclose(playerfp);
 
 }

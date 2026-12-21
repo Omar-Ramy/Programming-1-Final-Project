@@ -19,10 +19,10 @@ int main()
     printBoard(bd[0].board);
     //Initialising test data
     strcpy(pl[0].name , "Dodo");
-    pl[0].playerType=0;
-    pl[0].score=0;
-    strcpy(pl[1].name , "Computer");
-    pl[1].score = 1;
+    pl[0].playerType=10;
+    pl[0].score=10;
+    strcpy(pl[1].name , "Computers");
+    pl[1].score = 2500;
     pl[1].playerType = 1;
     turn.currMove = 0;
 
@@ -33,8 +33,12 @@ int main()
     //printf("\n%s" , menu);
     //free(menu);
     //testing game loading
-    loadGame(1903);
-    printBoard(bd[0].board);
-    saveGame(1111);
+    //loadGame(1903);
+    //printBoard(bd[0].board);
+    //saveGame(1111);
+    pl[0].win = 1;
+    pl[1].win = -1;
+    savePlayer();
+
     return 0;
 }

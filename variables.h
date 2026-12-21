@@ -11,9 +11,9 @@ typedef struct
 {
     char name[MAX_NAME];//becomes "Computer" if PVC (player type = 1)
     int age;
-    char symbol;//symbol used in board (for fun ig yk having custom symbol :)
     int playerType;//0 if real person 1 if computer
     int score;
+    int win;//if win = 1 if lose = -1 draw = 0
 } player;
 
 // struct for board (has built in redo uno)
