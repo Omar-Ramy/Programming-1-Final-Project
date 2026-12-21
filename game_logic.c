@@ -45,7 +45,7 @@ int score(board *b, int row, int col, char symbol)
     int score_total = 0;
     //    (drow,dcol)
     // 1- right dir (0,1)
-    // 2- up dir (1,0)
+    // 2- down dir (1,0)
     // 3- diagonal up (1,1)
     // 4- diagonal down (-1,1)
     int drow[4] = {0, 1, 1, -1};
