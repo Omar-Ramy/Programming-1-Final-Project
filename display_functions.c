@@ -46,9 +46,19 @@ void setInitialWindowSize(){ // this function just simulates the alt + enter key
 }
 
 void introScreen(){
+   
+
+
     hideCursor();
     moveCursor(70,90);
-    printf("Press any button to start");
+    printf("\033[10;70H _____                             _       ___"
+           "\n\033[70G/  __ \\                           | |     /   |"
+           "\n\033[70G| /  \\/ ___  _ __  _ __   ___  ___| |_   / /| |"
+           "\n\033[70G| |    / _ \\| '_ \\| '_ \\ / _ \\/ __| __| / /_| |"
+           "\n\033[70G| \\__/\\ (_) | | | | | | |  __/ (__| |_  \\___  |"
+           "\n\033[70G \\____/\\___/|_| |_|_| |_|\\___|\\___|\\__|     |_/"
+           "\n\n\033[82GPress any button to start");
+    fflush(stdout);
     _getch(); //wait for input from user to start
     printf("\nworking");
     Sleep(200); // pause to check it is working
