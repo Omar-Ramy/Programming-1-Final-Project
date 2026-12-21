@@ -370,5 +370,5 @@ int savePlayer(){
     
 
     fclose(playerfp);
-
+    return 0 ;
 }

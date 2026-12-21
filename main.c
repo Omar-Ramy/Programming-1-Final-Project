@@ -14,10 +14,7 @@ int main()
     printf("Ben\n");
     
 
-    board test;
-    initBoard(&test);
-    printBoard(test.board);
-
+    
     initBoard(&bd[0]);
     printBoard(bd[0].board);
     //Initialising test data
@@ -36,9 +33,9 @@ int main()
     //printf("\n%s" , menu);
     //free(menu);
     //testing game loading
-    //loadGame(1903);
-    //printBoard(bd[0].board);
-    //saveGame(1111);
+    loadGame(1903);
+    printBoard(bd[0].board);
+    saveGame(1111);
     pl[0].win = 1;
     pl[1].win = -1;
     savePlayer();
