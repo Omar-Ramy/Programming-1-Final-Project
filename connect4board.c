@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include "connect4board.h"
+#include "display_functions.h"
 
 void printBoard(char board[MAX_ROW][MAX_COL]){
     printf("+---+---+---+---+---+---+---+\n");
@@ -19,9 +20,4 @@ void initBoard(board *b) {
         }
     }
     b->turn = 1;
-}
-
-void clearScreen() {
-    printf("\033[H\033[2J\033[3J"); // ANSI Escape codes for clearing the terminal
-    fflush(stdout); // sends the output (cleared terminal) immediatly instead of waiting in the buffer
 }
