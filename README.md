@@ -7,5 +7,6 @@ Repository for our group's Programming 1 final project.
 Use this command in the directory containing all the `.c` files:
 
 ```bash
-gcc -Wall -Wextra *.c -o main && ./main
+gcc -Wall -Wextra *.c -o main && main.exe
+
 ```
