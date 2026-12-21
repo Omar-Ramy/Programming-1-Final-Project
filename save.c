@@ -2,7 +2,7 @@
 #include "variables.h"
 #include <stdlib.h>
 #include <time.h>
-
+#include <string.h>
 #define IDFN "gameid.txt" // ID file name
 #define TEMPFN "temp.txt" // temp file name
 
@@ -146,5 +146,39 @@ int saveGame(int gameID){
     return 1;
         
     
+
+}
+
+
+char * loadgameMenuData(){
+    FILE * idfp = fopen(IDFN , "r+");
+    if (idfp == NULL)
+    {
+        printf("ID FILE NOT FOUND.....");
+        return NULL;
+
+    }
+    
+    rewind(idfp);
+    int elements = 0;
+    fscanf(idfp , "%d\n" , &elements);
+    
+    if(elements == 0)
+        {
+            char * out =  malloc(22);
+            char error[] = "No saved games found!";
+            strcpy(out , error);
+            return out;
+        }
+    else
+    {
+        char *out = malloc((elements * 5) + 1);
+        fgets(out , (elements * 5 + 1) , idfp);
+        out[elements*5-1] = '\0';
+        return out;
+    }
+    
+
+
 
 }

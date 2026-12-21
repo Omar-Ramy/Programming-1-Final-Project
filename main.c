@@ -17,7 +17,7 @@ int main()
 
     initBoard(&bd[0]);
     printBoard(bd[0].board);
-
+    //Initialising test data
     strcpy(pl[0].name , "Dodo");
     pl[0].playerType=0;
     pl[0].score=0;
@@ -25,7 +25,12 @@ int main()
     pl[1].score = 1;
     pl[1].playerType = 1;
     turn.currMove = 0;
-    saveGame(generateID());
 
+    // testing save
+    saveGame(generateID());
+    //testing recieving of menue data
+    char * menu = loadgameMenuData();
+    printf("\n%s" , menu);
+    free(menu);
     return 0;
 }
