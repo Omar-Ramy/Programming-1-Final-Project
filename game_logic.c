@@ -25,8 +25,10 @@ int put_X_O(board *b, int col, char symbol)
 }
 
 // counts direction have points
-int count_direction(board *b, int row, int col, int drow, int dcol, char symbol)
+int count_direction(board *b, POS pos, int drow, int dcol, char symbol)
 {
+    int row = pos.row;
+    int col = pos.col;
     int count = 0;
     int r = row + drow;
     int c = col + dcol;
@@ -40,8 +42,10 @@ int count_direction(board *b, int row, int col, int drow, int dcol, char symbol)
 }
 
 // counts score
-int score(board *b, int row, int col, char symbol)
+void score(board *b, POS pos, char symbol)
 {
+    int row = pos.row;
+    int col = pos.col;
     int score_total = 0;
     //    (drow,dcol)
     // 1- right dir (0,1)
@@ -53,8 +57,8 @@ int score(board *b, int row, int col, char symbol)
 
     for (int i = 0; i < 4; i++)
     {
-        int forward = count_direction(b, row, col, drow[i], dcol[i], symbol);
-        int backward = count_direction(b, row, col, -drow[i], -dcol[i], symbol);
+        int forward = count_direction(b, pos, drow[i], dcol[i], symbol);
+        int backward = count_direction(b, pos, -drow[i], -dcol[i], symbol);
         int count = 1 + forward + backward;
 
         if (count == 4)
@@ -71,7 +75,11 @@ int score(board *b, int row, int col, char symbol)
         }
     }
 
-    return score_total;
+    if(symbol == 'X') {
+        b->scoreP1 = score_total;
+    } else {
+        b->scoreP2 = score_total;
+    }
 }
 
 void makeMove(player p, board *game_board, char move){
@@ -79,15 +87,9 @@ void makeMove(player p, board *game_board, char move){
         printf("Invalid move. Please enter a number between 1 and 7.\n");
         move = getchar();
     }
-    switch (move-'1'){
-        case 0: put_X_O(&game_board, 0, p.symbol); break;
-        case 1: put_X_O(&game_board, 1, p.symbol); break;
-        case 2: put_X_O(&game_board, 2, p.symbol); break;
-        case 3: put_X_O(&game_board, 3, p.symbol); break;
-        case 4: put_X_O(&game_board, 4, p.symbol); break;
-        case 5: put_X_O(&game_board, 5, p.symbol); break;
-        case 6: put_X_O(&game_board, 6, p.symbol); break;
-    }
+    put_X_O(game_board, move - '1', p.symbol); // place the symbol on the board
+
+    score(game_board, game_board->currPos, p.symbol); // update score
     game_board->turn = (game_board->turn == 1) ? 2 : 1; // switch turns
     current_bd++; // increment current board index
     bd[current_bd] = *game_board; // save the current board state
@@ -95,7 +97,7 @@ void makeMove(player p, board *game_board, char move){
 }
 
 void undoMove(board *game_board){
-    if (current_bd > 0) {
+    if (current_bd > 0 && bd[current_bd - 1].turn != 0) {
         current_bd--;
         game_board->turn = (game_board->turn == 1) ? 2 : 1; // switch turns
     }

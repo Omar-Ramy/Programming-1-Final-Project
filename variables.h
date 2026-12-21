@@ -28,10 +28,11 @@ typedef struct
 typedef struct
 {
     char board[MAX_ROW][MAX_COL]; // declaring board
-    int turn;                     // this will be either 1 or 2 according to respecitve player
+    int turn; // this will be either 1 or 2 according to respecitve player
     //stores scores for player 1 and 2 (for undo and redo)
     int scoreP1;
     int scoreP2;
+    POS currPos;
     /* data */
 } board;
 
@@ -47,7 +48,6 @@ typedef struct
 
 extern int current_bd;
 extern board bd[MAX_STEP]; // like book of 42 pages each page has move (max moves 42)
-extern player pl[PLAYERS]; // declaring 2 players
-extern POS turn;
+extern player pl[PLAYERS]; // declaring 2 players pl[0] = player 1 and pl[1] = player 2
 
 #endif
