@@ -40,7 +40,7 @@ typedef struct
 typedef struct
 {
     int row; // row where current move was played (0-5)
-    int col;
+    int col; // column where current move was played (0-6)
     int currMove; // which board are you at (current step/move you are at) RANGE 0 - 41
     /* data */
 } POS;

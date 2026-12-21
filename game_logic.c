@@ -4,6 +4,8 @@
 
 #include "variables.h"
 
+int redoCredit = 0;
+
 int put_X_O(board *b, int col, char symbol)
 {
     // checks for the col selected if in range of (0->6)
@@ -26,12 +28,10 @@ int put_X_O(board *b, int col, char symbol)
 // counts direction have points
 int count_direction(board *b, POS pos, int drow, int dcol, char symbol)
 {
-    int row = pos.row;
-    int col = pos.col;
     int count = 0;
-    int r = row + drow;
-    int c = col + dcol;
-    while (r > 0 && c > 0 && c < MAX_COL && r < MAX_ROW && b->board[r][c] == symbol)
+    int r = pos.row + drow;
+    int c = pos.col + dcol;
+    while (r >= 0 && c >= 0 && c < MAX_COL && r < MAX_ROW && b->board[r][c] == symbol)
     {
         count += 1;
         r += drow;
@@ -92,7 +92,8 @@ int makeMove(player p, board *game_board, char move){
         printf("Column is full. Please choose another column.\n");
         return -1;
     }
-
+    
+    redoCredit = 0; // reset redo credit when a new move is made
     score(&tempBoard, turnPos, p.symbol); // update score
 
     tempBoard.turn = (tempBoard.turn == 1) ? 2 : 1; // switch turns
@@ -106,6 +107,7 @@ int makeMove(player p, board *game_board, char move){
 void undoMove(){
     if (turnPos.currMove > 0 && bd[turnPos.currMove - 1].turn != 0) {
         turnPos.currMove--;
+        redoCredit++; // increment redo credit when undoing a move
     }
     else{
         printf("No moves to undo.\n");
@@ -114,8 +116,9 @@ void undoMove(){
 }
 
 void redoMove(){
-    if (turnPos.currMove < MAX_STEP - 1 && bd[turnPos.currMove + 1].turn != 0) {
+    if (turnPos.currMove < MAX_STEP - 1 && bd[turnPos.currMove + 1].turn != 0 && redoCredit > 0) {
         turnPos.currMove++;
+        redoCredit--; // decrement redo credit when redoing a move
     }
     else{
         printf("No moves to redo.\n");
