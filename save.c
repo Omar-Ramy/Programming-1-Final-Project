@@ -182,3 +182,19 @@ char * loadgameMenuData(){
 
 
 }
+int loadGame(int gameID){
+    char filename[200] , buffer [1000];
+    sprintf(filename , "%d.txt" , gameID);
+    FILE * gamefp = fopen(filename , "r+");
+    if(gamefp == NULL)
+        return -1;
+    
+    fgets(buffer , 1000 , gamefp);
+    fgets(buffer , 1000 , gamefp);
+
+    
+    
+
+
+
+}

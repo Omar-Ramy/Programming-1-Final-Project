@@ -21,7 +21,9 @@ typedef struct
 {
     char board[MAX_ROW][MAX_COL]; // declaring board
     int turn;                     // this will be either 1 or 2 according to respecitve player
-
+    //stores scores for player 1 and 2 (for undo and redo)
+    int scoreP1;
+    int scoreP2;
     /* data */
 } board;
 
