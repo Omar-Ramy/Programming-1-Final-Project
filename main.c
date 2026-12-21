@@ -20,6 +20,7 @@ int main()
     // put_X_O(&test, 1, 'x');
     // put_X_O(&test, 0, '0');
     // printBoard(test.board);
+    choose();
 
     return 0;
 }

@@ -11,5 +11,6 @@ void showCursor();
 // Intital Display Functions
 void setInitialWindowSize();
 void introScreen();
+void choose();
 
 #endif

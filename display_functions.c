@@ -2,6 +2,7 @@
 #include <conio.h>
 #include <windows.h>
 #include "display_functions.h"
+#include "variables.h"
 
 void clearScreen() {
     printf("\033[H\033[2J\033[3J"); // ANSI Escape codes for clearing the terminal
@@ -62,4 +63,51 @@ void introScreen(){
     _getch(); //wait for input from user to start
     printf("\nworking");
     Sleep(200); // pause to check it is working
+}
+void choose()
+{
+    printf("\nplease select an option:\n");
+    char *options[3][2]={{"[1] pvp","[2]pvc"},{"[3]Load game","[4]Leaderboard"},{"[5]rules","[6]Exit"}};
+    int selectedrow=0,selectedcol=0;
+
+    hideCursor();
+    while(1)
+    {
+    moveCursor(0,93);
+        for(int i=0;i<3;i++)
+    {
+        for(int j=0;j<2;j++)
+        {
+            if(selectedrow==i && selectedcol==j)
+           {
+            printf(GREEN"%-20s",options[i][j]);
+            printf(RESET);
+           } 
+           else
+           {
+            printf("%-20s",options[i][j]);
+           }
+        }
+        printf("\n");
+    }
+        fflush(stdout);
+        printf("use arrow keys to navigate:-\n");
+        int nav=_getch();
+        if (nav==0 || nav==224)
+        {
+            nav=_getch();
+        if(nav==72)
+        {
+            if(selectedrow>0)
+            {
+                selectedrow--;
+            }
+
+        }
+        }
+        
+
+    }
+
+
 }
