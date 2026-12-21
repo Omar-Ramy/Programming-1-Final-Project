@@ -250,7 +250,6 @@ int savePlayer(){
         int after = ftell(playerfp) , j , fail = 0;
         fseek(playerfp , before-  after, SEEK_CUR);//return to start of record
         char * tok;
-        char newRec[1000];
         for (j = 0; j < 2; j++)
         {
             strcpy(temp , nameBuff);
