@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <time.h>
 
+
 #include "connect4board.h"
 #include "game_logic.h"
 #include "save.h"
@@ -16,6 +17,7 @@ int main()
     board test;
     initBoard(&test);
     printBoard(test.board);
+    generateID();
 
     return 0;
 }
