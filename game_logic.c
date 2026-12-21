@@ -71,5 +71,5 @@ int score(board *b, int row, int col, char symbol)
         }
     }
 
-    return score;
+    return score_total;
 }
