@@ -20,6 +20,9 @@ typedef struct
     char name[MAX_NAME];
     int age;
     char symbol;
+
+   int score;
+
 } player;
 
 // struct for board (has built in redo uno)
@@ -38,6 +41,7 @@ typedef struct
     int row;
     int col;
     /* data */
+    
 } POS;
 
 extern board bd[MAX_STEP]; // like book of 42 pages each page has move (max moves 42)

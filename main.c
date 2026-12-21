@@ -21,10 +21,12 @@ int main()
     player p2 = {"Farouk",19, 'O', 0};
     board test;
 
-    
+
     initBoard(&test);
     printBoardNames(1001, p1, p2, 0, 1);
     printBoard(test.board);
+
+    
 
     scanf("%d");
 

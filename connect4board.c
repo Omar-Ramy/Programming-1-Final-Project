@@ -1,4 +1,6 @@
 #include <stdio.h>
+#include <conio.h>
+
 #include "connect4board.h"
 #include "display_functions.h"
 
@@ -32,5 +34,5 @@ void printBoardNames(int gameID, player p1, player p2, int mode, int round){
     printf("Player 2 (%c): %s (Age: %d)\t\t Score: %d\n"RESET,p2.symbol ,p2.name, p2.age, p2.score);
     printf(YELLOW"Current Turn: %s [%c]\n"RESET, (!(round%2))?p1.name:p2.name, (!(round%2))?p1.symbol:p2.symbol);
 
-    
 }
+
