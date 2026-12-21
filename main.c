@@ -7,15 +7,19 @@
 #include "save.h"
 #include "variables.h"
 #include "Leaderboard_Query.h"
+#include "display_functions.h"
 
 int main()
 {
-    printf("Ben\n");
-    
+    int flag = 0;
+    introScreen();
 
-    board test;
-    initBoard(&test);
-    printBoard(test.board);
+    // board test;
+    // initBoard(&test);
+    // put_X_O(&test, 0, 'x');
+    // put_X_O(&test, 1, 'x');
+    // put_X_O(&test, 0, '0');
+    // printBoard(test.board);
 
     return 0;
 }
