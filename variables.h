@@ -24,8 +24,6 @@ typedef struct
     int win;//if win = 1 if lose = -1 draw = 0
     char symbol;
 
-   int score;
-
 } player;
 
 // struct for board (has built in redo uno)

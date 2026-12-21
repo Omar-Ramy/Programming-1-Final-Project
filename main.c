@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <conio.h>
 #include <time.h>
 #include <string.h>
 
@@ -13,47 +14,56 @@
 int main()
 {
     //int flag = 0;
-    //introScreen();
+    setInitialWindowSize();
+    introScreen();
 
 
     clearScreen();
     
-    player p1 = {"Deyaa",19, 'X', 0};
-    player p2 = {"Farouk",19, 'O', 0};
+    player p1 = {"Deyaa",19,0,0,0,'X'};
+    player p2 = {"Farouk",19,0,0,0,'O'};
     board test;
+    char move;
+    int round = 0;
 
 
     initBoard(&test);
-    printBoardNames(1001, p1, p2, 0, 1);
-    printBoard(test.board);
+    printFullBoard(test, 1001, p1, p2, 0);
+    printf("\nRound: %d", round);
+
+    while((move = _getch()) != 'q'){
+        makeMove((round%2)?p1:p2, &test, move);
+        clearScreen();
+        printFullBoard(test, 1001, p1, p2, 0);
+        round++;
+        printf("\nRound: %d", round);
+    }
 
     
+    // initBoard(&bd[0]);
+    // printBoard(bd[0].board);
+    // //Initialising test data
+    // strcpy(pl[0].name , "Dodo");
+    // pl[0].playerType=10;
+    // pl[0].score=10;
+    // strcpy(pl[1].name , "Computers");
+    // pl[1].score = 2500;
+    // pl[1].playerType = 1;
+    // turnPos.currMove = 0;
 
-    
-    initBoard(&bd[0]);
-    printBoard(bd[0].board);
-    //Initialising test data
-    strcpy(pl[0].name , "Dodo");
-    pl[0].playerType=10;
-    pl[0].score=10;
-    strcpy(pl[1].name , "Computers");
-    pl[1].score = 2500;
-    pl[1].playerType = 1;
-    turnPos.currMove = 0;
-
-    // testing save
-    //saveGame(generateID());
-    //testing recieving of menue data
-    //char * menu = loadgameMenuData();
-    //printf("\n%s" , menu);
-    //free(menu);
-    //testing game loading
-    loadGame(1903);
-    printBoard(bd[0].board);
-    saveGame(1111);
-    pl[0].win = 1;
-    pl[1].win = -1;
-    savePlayer();
+    // // testing save
+    // //saveGame(generateID());
+    // //testing recieving of menue data
+    // //char * menu = loadgameMenuData();
+    // //printf("\n%s" , menu);
+    // //free(menu);
+    // //testing game loading
+    // loadGame(1903);
+    // printBoard(bd[0].board);
+    // saveGame(1111);
+    // pl[0].win = 1;
+    // pl[1].win = -1;
+    // savePlayer();
 
     return 0;
 }

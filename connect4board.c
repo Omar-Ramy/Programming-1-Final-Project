@@ -28,11 +28,13 @@ void initBoard(board *b) {
     b->turn = 1;
 }
 
-void printBoardNames(int gameID, player p1, player p2, int mode, int round){
+void printFullBoard(board b, int gameID, player p1, player p2, int mode){
     printf("CONNECT 4  |  Game ID: #%04d  |  Mode:%s\n", gameID, (mode?"PvC":"PvP"));
-    printf(BLUE"Player 1 (%c): %s (Age: %d)\t\t Score: %d\n",p1.symbol,p1.name, p1.age, p1.score);
-    printf("Player 2 (%c): %s (Age: %d)\t\t Score: %d\n"RESET,p2.symbol ,p2.name, p2.age, p2.score);
-    printf(YELLOW"Current Turn: %s [%c]\n"RESET, (!(round%2))?p1.name:p2.name, (!(round%2))?p1.symbol:p2.symbol);
+    printf(BLUE"Player 1 (%c): %s (Age: %d)\t\t Score: %d\n",p1.symbol,p1.name, p1.age, b.scoreP1);
+    printf("Player 2 (%c): %s (Age: %d)\t\t Score: %d\n"RESET,p2.symbol ,p2.name, p2.age, b.scoreP2);
+    printf(YELLOW"Current Turn: %s [%c]\n"RESET, (!((b.turn)%2))?p1.name:p2.name, (!((b.turn)%2))?p1.symbol:p2.symbol);
+    printf("\n");
+    printBoard(b.board);
 
 }
 

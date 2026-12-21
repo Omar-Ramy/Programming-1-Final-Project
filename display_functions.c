@@ -61,5 +61,11 @@ void introScreen(){
     fflush(stdout);
     _getch(); //wait for input from user to start
     printf("\nworking");
-    Sleep(200); // pause to check it is working
+    Sleep(100); // pause to check it is working
+    printf(".");
+    Sleep(75);
+    printf(".");
+    Sleep(75);
+    printf(".");
+    Sleep(75);
 }
