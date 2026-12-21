@@ -15,7 +15,6 @@ int main()
     
 
     board test;
-    current_bd = 0;
     initBoard(&test);
     printBoard(test.board);
 
@@ -28,7 +27,7 @@ int main()
     strcpy(pl[1].name , "Computers");
     pl[1].score = 2500;
     pl[1].playerType = 1;
-    turn.currMove = 0;
+    turnPos.currMove = 0;
 
     // testing save
     //saveGame(generateID());

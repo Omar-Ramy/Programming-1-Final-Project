@@ -9,7 +9,7 @@ int put_X_O(board *b, int col, char symbol)
     // checks for the col selected if in range of (0->6)
     if (col < 0 || col >= MAX_COL)
     {
-        return 0;
+        return -1; // if the input is outside the range return -1
     }
     // loops in the rows(elements) in selected col if there is free space to put symbol
     for (int row = MAX_ROW - 1; row >= 0; row--)
@@ -17,11 +17,10 @@ int put_X_O(board *b, int col, char symbol)
         if (b->board[row][col] == ' ')
         {
             b->board[row][col] = symbol;
-            return row;
+            return 0;
         }
     }
-    // if failed to find a empty row in col that dont contain (X - O)
-    return 0;
+    return -2; // if the column is full return -2
 }
 
 // counts direction have points
@@ -76,44 +75,50 @@ void score(board *b, POS pos, char symbol)
     }
 
     if(symbol == 'X') {
-        b->scoreP1 = score_total;
+        b->scoreP1 += score_total;
     } else {
-        b->scoreP2 = score_total;
+        b->scoreP2 += score_total;
     }
 }
 
-void makeMove(player p, board *game_board, char move){
-    while(move < '1' || move > '7'){
+int makeMove(player p, board *game_board, char move){
+    board tempBoard = *game_board; // create a temporary board to store the current state
+    if(put_X_O(&tempBoard, move - '1', p.symbol) == -1){
         printf("Invalid move. Please enter a number between 1 and 7.\n");
-        move = getchar();
+        return -1;
+    } // place the symbol on the board
+    else if(put_X_O(&tempBoard, move - '1', p.symbol) == -2){
+        printf("Column is full. Please choose another column.\n");
+        return -1;
     }
-    put_X_O(game_board, move - '1', p.symbol); // place the symbol on the board
 
-    score(game_board, game_board->currPos, p.symbol); // update score
-    game_board->turn = (game_board->turn == 1) ? 2 : 1; // switch turns
-    current_bd++; // increment current board index
-    bd[current_bd] = *game_board; // save the current board state
-    printBoard(bd[current_bd]); // display the current board state
+    score(&tempBoard, turnPos, p.symbol); // update score
+
+    tempBoard.turn = (tempBoard.turn == 1) ? 2 : 1; // switch turns
+
+    turnPos.currMove++; // increment current board index
+    bd[turnPos.currMove] = tempBoard; // save the current board state
+    
+    return 0; // display the current board state
 }
 
-void undoMove(board *game_board){
-    if (current_bd > 0 && bd[current_bd - 1].turn != 0) {
-        current_bd--;
-        game_board->turn = (game_board->turn == 1) ? 2 : 1; // switch turns
+void undoMove(){
+    if (turnPos.currMove > 0 && bd[turnPos.currMove - 1].turn != 0) {
+        turnPos.currMove--;
     }
     else{
         printf("No moves to undo.\n");
     }
-    printBoard(bd[current_bd]); // display the previous board state
+    printBoard(bd[turnPos.currMove]); // display the previous board state
 }
 
-void redoMove(board *game_board){
-    if (current_bd < MAX_STEP - 1 && bd[current_bd + 1].turn != 0) {
-        current_bd++;
-        game_board->turn = (game_board->turn == 1) ? 2 : 1; // switch turns
+void redoMove(){
+    if (turnPos.currMove < MAX_STEP - 1 && bd[turnPos.currMove + 1].turn != 0) {
+        turnPos.currMove++;
     }
     else{
         printf("No moves to redo.\n");
     }
-    printBoard(bd[current_bd]); // display the next board state
+    printBoard(bd[turnPos.currMove]); // display the next board state
 }
+

@@ -79,7 +79,7 @@ int saveGame(int gameID){
     struct tm * t = localtime(&now);
     fprintf(fp , "TIMESTAMP: %04d-%02d-%02d %02d:%02d:%02d\n",t ->tm_year + 1900, t ->tm_mon + 1, t->tm_mday , t->tm_hour , t ->tm_min , t ->tm_sec );
     //turn
-    fprintf(fp ,"TURN: %d\n" ,bd[turn.currMove].turn);
+    fprintf(fp ,"TURN: %d\n" ,bd[turnPos.currMove].turn);
     //players 1 2 data 
     fprintf(fp ,"Player_1_Name: %s\n" , pl[0].name);
     fprintf(fp ,"Player_1_Score: %d\n" , pl[0].score);
@@ -92,13 +92,13 @@ int saveGame(int gameID){
         for (int j = 0; j < MAX_COL; j++)
         {
 
-            if(bd[turn.currMove].board[i][j] == ' '){
+            if(bd[turnPos.currMove].board[i][j] == ' '){
                 fprintf(fp , ".\t");
                 count++;
             }
                 
             else
-                fprintf(fp , "%c\t" , bd[turn.currMove].board[i][j]);
+                fprintf(fp , "%c\t" , bd[turnPos.currMove].board[i][j]);
         }
         fprintf(fp , "\n");
         
