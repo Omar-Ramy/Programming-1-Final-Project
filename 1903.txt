@@ -7,8 +7,8 @@ Player_1_Score: 0
 Player_2_Name: Computer
 Player_2_Score: 1
 x	x	x	x	x	x	x	
-x	x	x	x	x	x	x	
-x	x	x	x	x	x	x	
-x	x	x	x	x	x	x	
+x	H	I	x	x	x	x	
+x	b	a	7	e	b	x	
+x	y	a	s	s	i	n	
 x	x	x	x	x	x	x	
 x	x	x	x	x	x	x	

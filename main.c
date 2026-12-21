@@ -27,10 +27,14 @@ int main()
     turn.currMove = 0;
 
     // testing save
-    saveGame(generateID());
+    //saveGame(generateID());
     //testing recieving of menue data
-    char * menu = loadgameMenuData();
-    printf("\n%s" , menu);
-    free(menu);
+    //char * menu = loadgameMenuData();
+    //printf("\n%s" , menu);
+    //free(menu);
+
+    loadGame(1903);
+    printBoard(bd[0].board);
+
     return 0;
 }

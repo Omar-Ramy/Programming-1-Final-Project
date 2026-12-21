@@ -187,10 +187,27 @@ int loadGame(int gameID){
     sprintf(filename , "%d.txt" , gameID);
     FILE * gamefp = fopen(filename , "r+");
     if(gamefp == NULL)
+       {
+        printf("Error Opening File");
         return -1;
+       }
     
     fgets(buffer , 1000 , gamefp);
     fgets(buffer , 1000 , gamefp);
+    fgets(buffer , 1000 , gamefp);
+    fscanf(gamefp , "TURN: %d" ,&bd[0].turn);
+    fscanf(gamefp , " Player_1_Name: %200[^\n]\n" , pl[0].name);
+    fscanf(gamefp , " Player_1_Score: %d\n" , &pl[0].score);
+    fscanf(gamefp , " Player_2_Name: %200[^\n]\n" , pl[1].name);
+    fscanf(gamefp , " Player_2_Score: %d\n" , &pl[1].score);
+    for (int i = 0; i < 6; i++)
+    {
+        fscanf(gamefp , "%c\t%c\t%c\t%c\t%c\t%c\t%c\t\n" , &bd[0].board[i][0], &bd[0].board[i][1], &bd[0].board[i][2], &bd[0].board[i][3], &bd[0].board[i][4], &bd[0].board[i][5], &bd[0].board[i][6]);
+    }
+ 
+
+    return 1;
+    
 
     
     
