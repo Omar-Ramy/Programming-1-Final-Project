@@ -9,9 +9,11 @@
 // Struct for players
 typedef struct
 {
-    char name[MAX_NAME];
+    char name[MAX_NAME];//becomes "Computer" if PVC (player type = 1)
     int age;
-    char symbol;
+    char symbol;//symbol used in board (for fun ig yk having custom symbol :)
+    int playerType;//0 if real person 1 if computer
+    int score;
 } player;
 
 // struct for board (has built in redo uno)
@@ -29,6 +31,7 @@ typedef struct
 {
     int row;
     int col;
+    int currMove; // which board are you at (current step/move you are at) RANGE 0 - 41
     /* data */
 } POS;
 

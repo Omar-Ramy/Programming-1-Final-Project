@@ -2,7 +2,7 @@
 #define SAVE_H
 
 int generateID();
-
+int SaveGame(int gameID);
 
 
 

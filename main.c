@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
-
+#include <string.h>
 
 #include "connect4board.h"
 #include "game_logic.h"
@@ -14,10 +14,18 @@ int main()
     printf("Ben\n");
     
 
-    board test;
-    initBoard(&test);
-    printBoard(test.board);
-    generateID();
+
+    initBoard(&bd[0]);
+    printBoard(bd[0].board);
+
+    strcpy(pl[0].name , "Dodo");
+    pl[0].playerType=0;
+    pl[0].score=0;
+    strcpy(pl[1].name , "Computer");
+    pl[1].score = 1;
+    pl[1].playerType = 1;
+    turn.currMove = 0;
+    SaveGame(generateID());
 
     return 0;
 }
