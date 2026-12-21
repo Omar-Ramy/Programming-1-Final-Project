@@ -6,6 +6,7 @@
 #define BLUE  "\033[94m"   // player names, ages, player headers
 #define WHITE "\033[97m"   // X and O pieces
 #define YELLOW "\033[93m"
+#define GREEN "\033[32m" // Option Chosen
 
 #define MAX_NAME 200
 #define MAX_ROW 6
