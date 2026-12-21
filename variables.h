@@ -1,5 +1,12 @@
 #ifndef VARIABLES_H
 #define VARIABLES_H
+//Colors
+#define RESET "\033[0m"
+#define RED   "\033[91m"   // grid lines, borders, dividers
+#define BLUE  "\033[94m"   // player names, ages, player headers
+#define WHITE "\033[97m"   // X and O pieces
+#define YELLOW "\033[93m"
+
 #define MAX_NAME 200
 #define MAX_ROW 6
 #define MAX_COL 7
