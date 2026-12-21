@@ -17,8 +17,11 @@
 // Struct for players
 typedef struct
 {
-    char name[MAX_NAME];
+    char name[MAX_NAME];//becomes "Computer" if PVC (player type = 1)
     int age;
+    int playerType;//0 if real person 1 if computer
+    int score;
+    int win;//if win = 1 if lose = -1 draw = 0
     char symbol;
 
    int score;
@@ -29,8 +32,10 @@ typedef struct
 typedef struct
 {
     char board[MAX_ROW][MAX_COL]; // declaring board
-    int turn;                     // this will be either 1 or 2 according to respecitve player
-
+    int turn; // this will be either 1 or 2 according to respecitve player
+    //stores scores for player 1 and 2 (for undo and redo)
+    int scoreP1;
+    int scoreP2;
     /* data */
 } board;
 
@@ -38,14 +43,15 @@ typedef struct
 
 typedef struct
 {
-    int row;
-    int col;
+    int row; // row where current move was played (0-5)
+    int col; // column where current move was played (0-6)
+    int currMove; // which board are you at (current step/move you are at) RANGE 0 - 41
     /* data */
     
 } POS;
 
 extern board bd[MAX_STEP]; // like book of 42 pages each page has move (max moves 42)
-extern player pl[PLAYERS]; // declaring 2 players
-extern POS turn;
+extern player pl[PLAYERS]; // declaring 2 players pl[0] = player 1 and pl[1] = player 2
+extern POS turnPos; // current turn position (row and col) and current move (which board you are at)
 
 #endif
