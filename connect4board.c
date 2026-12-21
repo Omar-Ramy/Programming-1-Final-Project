@@ -3,15 +3,18 @@
 #include "display_functions.h"
 
 void printBoard(char board[MAX_ROW][MAX_COL]){
-    printf(RED"+---+---+---+---+---+---+---+\n");
+    printf("\t\t  1   2   3   4   5   6   7 \t\t\n");
+    printf(RED"\t\t+---+---+---+---+---+---+---+\t\t\n");
     for(int r = 0; r < MAX_ROW; r++){
-        printf("|");
+        printf("\t\t|");
         for(int c = 0; c < MAX_COL; c++) {
             printf(RESET WHITE" %c"RESET RED" |", board[r][c]);
         }
-        printf("\n+---+---+---+---+---+---+---+\n");
+        printf("\n\t\t+---+---+---+---+---+---+---+\t\t\n");
     }
     printf(RESET);
+
+    printf(GREEN"[1-7] Drop | [U] Undo | [R] Redo | [N] Restart | [S] Save | [Q] Quit"RESET);
 }
 
 void initBoard(board *b) {
@@ -21,4 +24,13 @@ void initBoard(board *b) {
         }
     }
     b->turn = 1;
+}
+
+void printBoardNames(int gameID, player p1, player p2, int mode, int round){
+    printf("CONNECT 4  |  Game ID: #%04d  |  Mode:%s\n", gameID, (mode?"PvC":"PvP"));
+    printf(BLUE"Player 1 (%c): %s (Age: %d)\t\t Score: %d\n",p1.symbol,p1.name, p1.age, p1.score);
+    printf("Player 2 (%c): %s (Age: %d)\t\t Score: %d\n"RESET,p2.symbol ,p2.name, p2.age, p2.score);
+    printf(YELLOW"Current Turn: %s [%c]\n"RESET, (!(round%2))?p1.name:p2.name, (!(round%2))?p1.symbol:p2.symbol);
+
+    
 }

@@ -11,15 +11,22 @@
 
 int main()
 {
-    int flag = 0;
-    introScreen();
+    //int flag = 0;
+    //introScreen();
 
-    // board test;
-    // initBoard(&test);
-    // put_X_O(&test, 0, 'x');
-    // put_X_O(&test, 1, 'x');
-    // put_X_O(&test, 0, '0');
-    // printBoard(test.board);
+
+    clearScreen();
+    
+    player p1 = {"Deyaa",19, 'X', 0};
+    player p2 = {"Farouk",19, 'O', 0};
+    board test;
+
+    
+    initBoard(&test);
+    printBoardNames(1001, p1, p2, 0, 1);
+    printBoard(test.board);
+
+    scanf("%d");
 
     return 0;
 }
