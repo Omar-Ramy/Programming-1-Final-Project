@@ -74,8 +74,7 @@ int score(board *b, int row, int col, char symbol)
     return score_total;
 }
 
-void makeMove(player p, board *game_board){
-    char move = getchar(); // character (number from 1 to 7)
+void makeMove(player p, board *game_board, char move){
     while(move < '1' || move > '7'){
         printf("Invalid move. Please enter a number between 1 and 7.\n");
         move = getchar();
@@ -89,4 +88,30 @@ void makeMove(player p, board *game_board){
         case 5: put_X_O(&game_board, 5, p.symbol); break;
         case 6: put_X_O(&game_board, 6, p.symbol); break;
     }
+    game_board->turn = (game_board->turn == 1) ? 2 : 1; // switch turns
+    current_bd++; // increment current board index
+    bd[current_bd] = *game_board; // save the current board state
+    printBoard(bd[current_bd]); // display the current board state
+}
+
+void undoMove(board *game_board){
+    if (current_bd > 0) {
+        current_bd--;
+        game_board->turn = (game_board->turn == 1) ? 2 : 1; // switch turns
+    }
+    else{
+        printf("No moves to undo.\n");
+    }
+    printBoard(bd[current_bd]); // display the previous board state
+}
+
+void redoMove(board *game_board){
+    if (current_bd < MAX_STEP - 1 && bd[current_bd + 1].turn != 0) {
+        current_bd++;
+        game_board->turn = (game_board->turn == 1) ? 2 : 1; // switch turns
+    }
+    else{
+        printf("No moves to redo.\n");
+    }
+    printBoard(bd[current_bd]); // display the next board state
 }

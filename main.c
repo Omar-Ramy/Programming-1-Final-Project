@@ -14,6 +14,7 @@ int main()
     
 
     board test;
+    current_bd = 0;
     initBoard(&test);
     printBoard(test.board);
 
