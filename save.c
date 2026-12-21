@@ -57,7 +57,7 @@ int generateID(){
 
 
 //saves game into txt file and returns game id , if fails returns -1
-int SaveGame(int gameID){
+int saveGame(int gameID){
     
     char filename[200];
     sprintf(filename , "%d.txt" , gameID);//formatting file name
@@ -106,7 +106,7 @@ int SaveGame(int gameID){
     
      if (count == MAX_COL * MAX_ROW) // board is empty 
     {
-        //printf("\nCant save empty game , Make atleast one move\n");
+        printf("\nCant save empty game , Make atleast one move\n");
         // deleting last added id
         FILE * idfp = fopen(IDFN , "r+");//open id file
         if(idfp == NULL){

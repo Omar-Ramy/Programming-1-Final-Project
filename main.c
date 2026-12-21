@@ -25,7 +25,7 @@ int main()
     pl[1].score = 1;
     pl[1].playerType = 1;
     turn.currMove = 0;
-    SaveGame(generateID());
+    saveGame(generateID());
 
     return 0;
 }

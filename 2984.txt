@@ -1,0 +1,14 @@
+Game ID: 2984
+Mode: PVC
+TIMESTAMP: 2026-12-21 10:51:08
+TURN: 1
+Player_1_Name: Dodo
+Player_1_Score: 0
+Player_2_Name: Computer
+Player_2_Score: 1
+x	x	x	x	x	x	x	
+x	x	x	x	x	x	x	
+x	x	x	x	x	x	x	
+x	x	x	x	x	x	x	
+x	x	x	x	x	x	x	
+x	x	x	x	x	x	x	
