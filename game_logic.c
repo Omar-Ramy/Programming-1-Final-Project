@@ -9,9 +9,9 @@ int put_X_O(board *b, int col, char symbol)
     // checks for the col selected if in range of (0->6)
     if (col < 0 || col >= MAX_COL)
     {
-        return -1;
+        return 0;
     }
-    // loops in a the rows in selected col if there is free space to put symbol
+    // loops in the rows(elements) in selected col if there is free space to put symbol
     for (int row = MAX_ROW - 1; row >= 0; row--)
     {
         if (b->board[row][col] == ' ')
@@ -21,7 +21,7 @@ int put_X_O(board *b, int col, char symbol)
         }
     }
     // if failed to find a empty row in col that dont contain (X - O)
-    return -1;
+    return 0;
 }
 
 // counts direction have points
@@ -72,4 +72,21 @@ int score(board *b, int row, int col, char symbol)
     }
 
     return score_total;
+}
+
+void makeMove(player p, board *game_board){
+    char move = getchar(); // character (number from 1 to 7)
+    while(move < '1' || move > '7'){
+        printf("Invalid move. Please enter a number between 1 and 7.\n");
+        move = getchar();
+    }
+    switch (move-'1'){
+        case 0: put_X_O(&game_board, 0, p.symbol); break;
+        case 1: put_X_O(&game_board, 1, p.symbol); break;
+        case 2: put_X_O(&game_board, 2, p.symbol); break;
+        case 3: put_X_O(&game_board, 3, p.symbol); break;
+        case 4: put_X_O(&game_board, 4, p.symbol); break;
+        case 5: put_X_O(&game_board, 5, p.symbol); break;
+        case 6: put_X_O(&game_board, 6, p.symbol); break;
+    }
 }
