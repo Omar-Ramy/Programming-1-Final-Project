@@ -83,11 +83,12 @@ void score(board *b, POS pos, char symbol)
 
 int makeMove(player p, board *game_board, char move){
     board tempBoard = *game_board; // create a temporary board to store the current state
-    if(put_X_O(&tempBoard, move - '1', p.symbol) == -1){
+    int status = put_X_O(&tempBoard, move - '1', p.symbol); // putting move in board
+    if(status == -1){ // If input is outside range
         printf("Invalid move. Please enter a number between 1 and 7.\n");
         return -1;
-    } // place the symbol on the board
-    else if(put_X_O(&tempBoard, move - '1', p.symbol) == -2){
+    } 
+    else if(status == -2){ // If column is full
         printf("Column is full. Please choose another column.\n");
         return -1;
     }
@@ -109,7 +110,7 @@ void undoMove(){
     else{
         printf("No moves to undo.\n");
     }
-    printBoard(bd[turnPos.currMove]); // display the previous board state
+    //printBoard(bd[turnPos.currMove]); // display the previous board state
 }
 
 void redoMove(){
@@ -119,6 +120,6 @@ void redoMove(){
     else{
         printf("No moves to redo.\n");
     }
-    printBoard(bd[turnPos.currMove]); // display the next board state
+    //printBoard(bd[turnPos.currMove]); // display the next board state
 }
 
