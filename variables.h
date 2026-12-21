@@ -14,6 +14,7 @@ typedef struct
     int playerType;//0 if real person 1 if computer
     int score;
     int win;//if win = 1 if lose = -1 draw = 0
+    char symbol;
 } player;
 
 // struct for board (has built in redo uno)
