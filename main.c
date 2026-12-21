@@ -32,9 +32,9 @@ int main()
     //char * menu = loadgameMenuData();
     //printf("\n%s" , menu);
     //free(menu);
-
+    //testing game loading
     loadGame(1903);
     printBoard(bd[0].board);
-
+    saveGame(1111);
     return 0;
 }

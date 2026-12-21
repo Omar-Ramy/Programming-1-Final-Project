@@ -3,8 +3,8 @@
 #include <stdlib.h>
 #include <time.h>
 #include <string.h>
-#define IDFN "gameid.txt" // ID file name
-#define TEMPFN "temp.txt" // temp file name
+#define IDFN "players/gameid.txt" // ID file name
+#define TEMPFN "players/temp.txt" // temp file name
 
 
 int generateID(){
@@ -60,7 +60,7 @@ int generateID(){
 int saveGame(int gameID){
     
     char filename[200];
-    sprintf(filename , "%d.txt" , gameID);//formatting file name
+    sprintf(filename , "players/%d.txt" , gameID);//formatting file name
     FILE * fp = fopen(filename , "w+");
     if (fp == NULL)
     {
@@ -184,7 +184,7 @@ char * loadgameMenuData(){
 }
 int loadGame(int gameID){
     char filename[200] , buffer [1000];
-    sprintf(filename , "%d.txt" , gameID);
+    sprintf(filename , "players/%d.txt" , gameID);
     FILE * gamefp = fopen(filename , "r+");
     if(gamefp == NULL)
        {
