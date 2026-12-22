@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <time.h>
 #include <string.h>
+#include "display_functions.h"
 #define IDFN "players/gameid.txt" // ID file name
 #define TEMPFN "players/temp.txt" // temp file name
 #define PLAYERFN "players/players.txt" // players file name
@@ -16,7 +17,7 @@ int generateID(){
         printf("Fatal Error ID file Not Found....");
         return -1;
     }
-    
+
 
     srand(time(NULL));//seeding random gen with time as a seed
     int numOfId = 0 , found = 1 , newID , readID;
@@ -108,7 +109,7 @@ int saveGame(int gameID){
     
      if (count == MAX_COL * MAX_ROW) // board is empty 
     {
-        printf("\nCant save empty game , Make atleast one move\n");
+        Alert("\nCannot save empty game, please make at least one move\n");
         // deleting last added id
         FILE * idfp = fopen(IDFN , "r+");//open id file
         if(idfp == NULL){

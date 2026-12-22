@@ -15,60 +15,21 @@
 
 int main()
 {
-
     int flag =0 ;
     setInitialWindowSize();
     introScreen();
 
-    flag=choose();
-    switch(flag){
-        case 1: optionPvP();            break; // Start PvP board
-        case 2: optionPvC();            break; // Start PvC board
-        case 3: optionLoadGame();       break; // Start Load Game
-        case 4: optionLeaderboard();    break; // Open Leaderboard Options
-        case 5: optionRules();          break; // Open Rules Menu
-        case 6: return 0;               break; // Exits Program
-        default: break;
-    }
-
-    clearScreen();
-    
-    player p1 = {"Deyaa",19,0,0,0,'X'};
-    player p2 = {"Farouk",19,0,0,0,'O'};
-    int move;
-    int round = 0;
-
-
-    initBoard(&bd[0]);
-    printFullBoard(bd[0], 1001, p1, p2, 0);
-    printf("\nRound: %d", round);
-
-    while((move = tolower(_getch())) != 'q'){
-        switch (move)
-        {
-        case 'u':
-            if(!undoMove()) round--;
-            break;
-        case 'r':
-            if(!redoMove()) round++;
-            break;
-        case 'n':
-            restart_game();
-            round = 0;
-            break;
-        default:
-            if(!makeMove((round%2)?p1:p2, &bd[round], move)) round++;
-            break;
+    while(flag=choose()){
+        switch(flag){
+            case 1: optionPvP();            break; // Start PvP board
+            case 2: optionPvC();            break; // Start PvC board
+            case 3: optionLoadGame();       break; // Start Load Game
+            case 4: optionLeaderboard();    break; // Open Leaderboard Options
+            case 5: optionRules();          break; // Open Rules Menu
+            case 6: return 0;               break; // Exits Program
+            default: break;
         }
-        clearScreen();
-        printFullBoard(bd[turnPos.currMove], 1001, p1, p2, 0);
-        if(move == 'f'){
-            Alert("Ello i am test thing\nDeyaa <3\nHAHA multiline WORKS");
-        }
-        
-        printf("\nRound: %d", round);
     }
-
     
     //free(matchHistory);    
 
