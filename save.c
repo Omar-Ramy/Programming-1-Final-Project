@@ -6,6 +6,8 @@
 #define IDFN "players/gameid.txt" // ID file name
 #define TEMPFN "players/temp.txt" // temp file name
 #define PLAYERFN "players/players.txt" // players file name
+#define HISTORYFN "players/match_history.txt" // match history txt file
+
 
 int generateID(){
     FILE * idfp = fopen(IDFN , "r+");
@@ -371,4 +373,51 @@ int savePlayer(){
 
     fclose(playerfp);
     return 0 ;
+}
+
+
+int saveMatch(int gameID){
+    FILE * fp = fopen(HISTORYFN , "r+");
+    if (fp == NULL)
+    {
+        printf("Fatal Error History File Not Found.....");
+        return -1;
+    }
+    char numOfEl[4];
+    fgets(numOfEl , 4 , fp);
+    int num = atoi(numOfEl);
+    rewind(fp);
+    fprintf(fp , "%d\n" , ++num);
+    fprintf(fp , "Game ID: %d\n", gameID);//storing game id
+     //time stamp
+    time_t now = time(NULL);
+    struct tm * t = localtime(&now);
+    fprintf(fp , "TIMESTAMP: %04d-%02d-%02d %02d:%02d:%02d\n",t ->tm_year + 1900, t ->tm_mon + 1, t->tm_mday , t->tm_hour , t ->tm_min , t ->tm_sec );
+    //storing mode
+    if(pl[0].playerType == 1 || pl[1].playerType == 1)
+        fprintf(fp , "Mode: PVC\n");
+    else
+        fprintf(fp , "Mode: PVP\n");
+    //players 1 2 data 
+    fprintf(fp ,"Player_1_Name: %s\n" , pl[0].name);
+    fprintf(fp ,"Player_1_Score: %d\n" , pl[0].score);
+    fprintf(fp ,"Player_2_Name: %s\n" , pl[1].name);
+    fprintf(fp ,"Player_2_Score: %d\n" , pl[1].score);
+    switch (pl[0].win)
+    {
+    case 1:
+        fprintf(fp ,"Player 1 Win!\n");
+        break;
+    case 0:
+        fprintf(fp ,"Draw! !\n");
+        break;
+    case -1:
+        fprintf(fp ,"Player 2 Win!\n");
+        break;
+    default:
+        break;
+    }
+
+
+    return 0;
 }

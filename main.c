@@ -16,7 +16,7 @@ int main()
 
     
     initBoard(&bd[0]);
-    printBoard(bd[0].board);
+    //printBoard(bd[0].board);
     //Initialising test data
     strcpy(pl[0].name , "Dodo");
     pl[0].playerType=10;
@@ -38,6 +38,7 @@ int main()
     saveGame(1111);
     pl[0].win = 1;
     pl[1].win = -1;
+    saveMatch(1903);
     savePlayer();
 
     return 0;

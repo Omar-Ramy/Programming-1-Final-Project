@@ -7,4 +7,5 @@ char * loadgameMenuData();   // make sure to free pointer , returns char array w
 int loadGame(int gameID);
 int deleteGame(int gameID); // return 0 if success 1 if fail
 int savePlayer();
+int saveMatch(int gameID);
 #endif
