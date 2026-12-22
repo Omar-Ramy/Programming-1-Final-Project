@@ -58,8 +58,8 @@ int main()
     
     //free(matchHistory);    
 
-    //prof * test = highScore(&num); 
-    //printf("success");
+    // prof * test = highScore(&num);
+    // printf("success");
 
     //free(test);
 

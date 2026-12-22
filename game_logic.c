@@ -4,6 +4,7 @@
 
 #include "variables.h"
 #include "game_logic.h"
+#include "connect4board.h"
 
 int redoCredit = 0;
 
@@ -150,4 +151,80 @@ void redoMove()
         printf("No moves to redo.\n");
     }
     // printBoard(bd[turnPos.currMove]); // display the next board state
+}
+
+void restart_game()
+{
+    // resets board to restart game
+    initBoard(&bd[0]);
+    // reset score of the board
+    bd[0].scoreP1 = 0;
+    bd[0].scoreP2 = 0;
+    // reset score of the players
+    pl[0].score = 0;
+    pl[1].score = 0;
+    // reset wins/loses/draws of players
+    pl[0].win = 5; // 5 as we flag a win = 1 , lose = -1 , draw = 0
+    pl[1].win = 5; // 5 as we flag a win = 1 , lose = -1 , draw = 0
+    // reset turnPos.col/turnPos.row/turnPos.currMove
+    turnPos.row = 0;
+    turnPos.col = 0;
+    turnPos.currMove = 0;
+    // reset the credit of redo/undo
+    redoCredit = 0;
+    // reset turns
+    for (int i = 1; i < MAX_STEP; i++)
+    {
+        bd[i].turn = 0;
+    }
+}
+
+int is_board_full(board *b)
+{ // checks the row index 0 only as if it is full will exit
+    for (int col = 0; col < MAX_COL; col++)
+    {
+        if (b->board[0][col] == ' ')
+        {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+int computer_move(player comp, board *b)
+{
+    // checks if the board is full
+    if (is_board_full(b) == 1)
+    {
+        return -1;
+    }
+
+    int col;
+    // checks if there is a free space in the random col choosen
+    do
+    {
+        col = rand() % MAX_COL;
+
+    } while (b->board[0][col] != ' ');
+
+    return makeMove(comp, b, col + 1);
+}
+
+void checkwin()
+{
+    if (pl[0].score > pl[1].score)
+    {
+        pl[0].win = 1;
+        pl[1].win = -1;
+    }
+    else if (pl[0].score < pl[1].score)
+    {
+        pl[0].win = -1;
+        pl[1].win = 1;
+    }
+    else
+    {
+        pl[0].win = 0;
+        pl[1].win = 0;
+    }
 }

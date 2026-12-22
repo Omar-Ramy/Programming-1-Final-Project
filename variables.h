@@ -21,7 +21,7 @@ typedef struct
     int age;
     int playerType; // 0 if real person 1 if computer
     int score;
-    int win; // if win = 1 if lose = -1 draw = 0
+    int win; // if win = 1 if lose = -1 draw = 0 and 5 for still in progress
     char symbol;
 
 } player;
@@ -51,5 +51,5 @@ typedef struct
 extern board bd[MAX_STEP]; // like book of 43 (include the intial zero board) pages each page has move (max moves 42)
 extern player pl[PLAYERS]; // declaring 2 players pl[0] = player 1 and pl[1] = player 2
 extern POS turnPos;        // current turn position (row and col) and current move (which board you are at)
-
+extern POS chain[6];       // array for highlight position
 #endif
