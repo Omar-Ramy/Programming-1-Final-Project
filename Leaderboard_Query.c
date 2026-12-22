@@ -118,7 +118,7 @@ int searchPlayer(char * playerName , prof * profile )
     {
         for (int i = 0; i < 8; i++)
         {
-        fgets(matchData[i],300,matchfp);//stores match data in array of strings 1. id 2.time 3.mode 4.p1 name 5.p1 score 6.p2 name 7.p2 score 8.game result
+        fgets(matchData[i],300,matchfp);//stores match data in array of strings 1. id 2.time 3.year 4.p1 name 5.p1 score 6.p2 name 7.p2 score 8.game result
         }
         char * n1 , * n2 , name1[200] , name2[200];
         strcpy(name1 , matchData[3]);
@@ -159,7 +159,7 @@ prof * highScore(int * returnNumOfPlayers){
     FILE * playerfp = fopen(PLAYERFN , "r+");
     if (playerfp == NULL)
     {
-        printf("Fatal Error History File Not Found.....");
+        printf("Fatal Error Player File Not Found.....");
         return NULL;
     }
     //get number of players
@@ -208,6 +208,18 @@ prof * highScore(int * returnNumOfPlayers){
                 result[i] = result[i+1];
                 result[i+1] = temp;
             }
+            // tie breaker
+            if (result[i].highestScore = result[i+1].highestScore)
+            {
+                if (result[i].win < result[i+1].win)
+                {
+                    notordered = 1;
+                    temp = result[i];
+                    result[i] = result[i+1];
+                    result[i+1] = temp;
+                }
+            }
+            
         }
         
         
@@ -251,7 +263,7 @@ HighestData * highestGame(char * playerName){
         result ->timstamp = malloc(21);
         sscanf(tok ,"TIMESTAMP:  %s\n" , result ->timstamp);
 
-        strtok(NULL , "\n");//mode
+        strtok(NULL , "\n");//year
 
         tok = strtok(NULL , "\n");//p1 name
         sscanf(tok , "Player_1_Name: %s" , nameCmp);
@@ -313,3 +325,82 @@ HighestData * highestGame(char * playerName){
     
 
 }
+
+char * fecthGamesSorted(int year, int month , int day){//year = 0 , top 5 , year != 1 filter
+    
+    //getting match history chronologically (no need to sort it is already stored sorted)
+    FILE * matchfp = fopen(HISTORYFN , "r+");
+
+    if (matchfp == NULL)
+    {
+        printf("Fatal Error History File Not Found.....");
+        return NULL;
+    }
+    char * result;
+    char numOfMatch[4];
+    fgets(numOfMatch , 4 , matchfp);
+    int matchCount = atoi(numOfMatch);
+
+    result = malloc(5 * 8 * 300);//allocates array of 8 strings each of size 300
+    strcpy(result , "");
+    char matchData[matchCount][8][300];
+    for (int i = matchCount-1; i >=0; i--)
+        {   //get 8 match entries of single game
+            for (int j = 0; j < 8; j++)
+            {
+                fgets(matchData[i][j],300,matchfp);//stores match data in array of strings 1. id 2.time 3.year 4.p1 name 5.p1 score 6.p2 name 7.p2 score 8.game result
+            }
+        }
+
+        //condition for filter or top 5
+    if (year <0)//top 5
+    {
+        
+        for (int i = 0; i < 5; i++)
+        {
+            for (int j = 0; j < 8; j++)
+            {
+                //stores latest 5 games into result same format as comment above
+                strcat(result , matchData[i][j]);
+            }
+        }
+        
+
+
+
+    }
+    else{//filter
+        int targetDate = year * 10000 + month*100 + day;
+        int storedCount = 0;
+        for (int i = 0 ; i < matchCount; i++)
+        {   
+            
+                    int yearCur , monthCur , dayCur;
+                    sscanf(matchData[i][1] , " TIMESTAMP: %04d-%02d-%02d %*02d:%*02d:%*02d\n" , &yearCur , &monthCur , &dayCur);
+                    int currDate = yearCur * 10000 + monthCur*100 + dayCur;
+                    if (currDate <= targetDate)
+                    {
+                        storedCount++;
+                        //stores elligable match
+                        for (int j = 0; j < 8; j++)
+                        {
+                            strcat(result , matchData[i][j]);//stores filtered games
+                        }
+                    }
+                    
+                
+            }
+            /* code */
+        }
+        
+        
+        return result;
+    }
+    
+    //store 5 latest games
+    
+
+
+
+
+
