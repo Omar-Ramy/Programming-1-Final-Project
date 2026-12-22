@@ -43,6 +43,7 @@ int main()
         round++;
         printf("\nRound: %d", round);
     }
+
     
     //free(matchHistory);    
 
@@ -76,6 +77,12 @@ int main()
     // pl[0].win = 1;
     // pl[1].win = -1;
     // savePlayer();
+    
+    // HighestData * test;
+    // char nameTest[] = "Dodo";
+    // test = highestGame(nameTest);
+    // free(test);
 
+    
     return 0;
 }

@@ -16,12 +16,15 @@ typedef struct
 
 typedef struct 
 {
+    //target player highest game data
     int maxGameId;
     char * op;
     char * timstamp;//free it
-
+    int maxScore;
+    //contains all of the target player data
+    prof playerData;
     /* data */
-}Leaderboard_Query;
+}HighestData;//struct for getting data of highest match
 
 
 
@@ -32,8 +35,8 @@ int searchPlayer(char * playerName , prof * returnData);//MAKE SURE TO FREE POIN
 //match history is to be sent as pointer of type char and NOT allocated any memory , memory is allocated in fn
 
 //fn returns data of all players sorted in decending by score
-prof * highScore(int * returnNumOfPlayers);//make sure to free return Pointer 
-
+prof * highScore(int * returnNumOfPlayers);//MAKE SURE TO FREE RETURN POINTER
+HighestData * highestGame(char * playerName);//MAKE SURE TO FREE RETURN POINTER
 extern prof * Players;
 
 
