@@ -43,8 +43,8 @@ int main()
     prof test ;
     char * matchHistory = NULL;
     char name[] = "dodo";
-    int status= searchPlayer(name , &test , &matchHistory);
-    printf("%s" , matchHistory);
+    int status= searchPlayer(name , &test);
+    printf("%s" , test.matchHistory);
     if (status)
     {
         printf("Fail");

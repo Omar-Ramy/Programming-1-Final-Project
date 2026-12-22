@@ -28,7 +28,7 @@ void toUpper(char * str){
 
 
 
-int searchPlayer(char * playerName , prof * profile , char ** matchHisotry)
+int searchPlayer(char * playerName , prof * profile )
 {
     toUpper(playerName);
 
@@ -110,9 +110,9 @@ int searchPlayer(char * playerName , prof * profile , char ** matchHisotry)
     char numOfMatch[4];
     fgets(numOfMatch , 4 , matchfp);
     int matchCount = atoi(numOfMatch);
-    *matchHisotry = malloc(matchCount * 8 * 300);
+    profile -> matchHistory = malloc(matchCount * 8 * 300);
     char matchData[8][300];
-    strcpy(*matchHisotry , "No Matches Found");//initialising match history
+    strcpy(profile -> matchHistory , "No Matches Found");//initialising match history
     int foundPlayer = 0;
     for (int j = 0; j < matchCount; j++)
     {
@@ -134,14 +134,14 @@ int searchPlayer(char * playerName , prof * profile , char ** matchHisotry)
             foundPlayer++;
             if (foundPlayer == 1)
             {
-                strcpy(*matchHisotry , "");//clearing it for storing data (happens only once)
+                strcpy(profile -> matchHistory , "");//clearing it for storing data (happens only once)
             }
             
             //storing match in match history
             
             for (int i = 0; i < 8; i++)
             {
-                strcat(*matchHisotry , matchData[i]);
+                strcat(profile -> matchHistory , matchData[i]);
             }
             
             
