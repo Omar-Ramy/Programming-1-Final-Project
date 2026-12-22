@@ -18,6 +18,6 @@ void Alert(const char *str);
 // Intital Display Functions
 void setInitialWindowSize();
 void introScreen();
-void choose();
+int choose();
 
 #endif
