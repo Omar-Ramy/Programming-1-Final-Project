@@ -19,5 +19,6 @@ void Alert(const char *str);
 void setInitialWindowSize();
 void introScreen();
 int choose();
+void makebutton();
 
 #endif

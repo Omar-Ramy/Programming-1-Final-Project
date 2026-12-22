@@ -8,6 +8,8 @@
 #define LEFT 75
 #define RIGHT 77
 #define ENTER 13
+#define BTN_WIDTH 20
+#define BTN_HEIGHT 5
 
 
 void clearScreen() {
@@ -148,32 +150,28 @@ void printLeaderboard(){
 int choose()
 {
     int choice[3][2]={{1,2},{3,4},{5,6}};
-    printf("\nplease select an option:\n");
     char *options[3][2]={{"[1] pvp","[2]pvc"},{"[3]Load game","[4]Leaderboard"},{"[5]rules","[6]Exit"}};
     int selectedrow=0,selectedcol=0;
-
     hideCursor();
+    clearScreen();
+    int gapx=4,gapy=1,startrow=6,startcol=38;
+    moveCursor(startrow-2,startcol);
+    printf("please select an option:\n");
+    moveCursor(startrow+3*(BTN_HEIGHT+gapy),startcol);
+    printf("use arrow keys to navigate:-\n");
     while(1)
     {
-        clearScreen();
         for(int i=0;i<3;i++)
     {
         for(int j=0;j<2;j++)
         {
-            if(selectedrow==i && selectedcol==j)
-           {
-            printf(GREEN"%-20s",options[i][j]);
-            printf(RESET);
-           } 
-           else
-           {
-            printf("%-20s",options[i][j]);
-           }
+         int btnrow=startrow+i*(BTN_HEIGHT+gapy);
+         int btncol=startcol+j*(BTN_WIDTH+gapx);
+         makebutton(btnrow,btncol,options[i][j],(selectedrow==i && selectedcol==j));
         }
-        printf("\n");
     }
         fflush(stdout);
-        printf("use arrow keys to navigate:-\n");
+        
         int nav=_getch();
         if (nav==0 || nav==224)
         {
@@ -217,6 +215,46 @@ int choose()
         }
     }
         
+void makebutton(int row,int col,char *data,int isSelected)
+{
+    int batates=BTN_WIDTH-2;
+    if(isSelected)
+    {
+        printf(GREEN);
+    }
+    moveCursor(row,col);
+    printf("+");
+    for(int i=0;i<BTN_WIDTH-2;i++)
+    {
+        printf("-");
+    }
+    printf("+");
+    for(int i=1;i<BTN_HEIGHT-1;i++)
+    {
+        moveCursor(row+i,col);
+        if(i==BTN_HEIGHT/2)
+        {
+            printf("|%-*s|",batates,data);
+        }
+        else
+        {
+            printf("|%-*s|",batates,"");
+        }
+    }
+    moveCursor(row+BTN_HEIGHT-1,col);
+    printf("+");
+    for(int i=0;i<BTN_WIDTH-2;i++)
+    {
+        printf("-");
+    }
+    printf("+");
+    if(isSelected)
+    {
+        printf(RESET);
+    }
 
+
+
+}
 
 
