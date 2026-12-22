@@ -40,8 +40,8 @@ int main()
     //pl[1].win = -1;
     //saveMatch(1903);
     //savePlayer();
-    prof test ;
-    char * matchHistory = NULL;
+    //prof test ;
+    /*char * matchHistory = NULL;
     char name[] = "dodo";
     int status= searchPlayer(name , &test);
     printf("%s" , test.matchHistory);
@@ -50,6 +50,13 @@ int main()
         printf("Fail");
     }
     
-    free(matchHistory);     
+    free(matchHistory);    */
+    int num;
+    //prof * test = highScore(&num); 
+    //printf("success");
+
+    //free(test);
+
+    
     return 0;
 }
