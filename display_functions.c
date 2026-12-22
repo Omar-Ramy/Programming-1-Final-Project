@@ -96,12 +96,16 @@ void choose()
         if (nav==0 || nav==224)
         {
             nav=_getch();
-        if(nav==72)
-        {
-            if(selectedrow>0)
+            if(nav==72)
             {
-                selectedrow--;
+                if(selectedrow>0)
+                {
+                    selectedrow--;
+                }
+
             }
+            else if (nav==80)
+        {
 
         }
         }
