@@ -21,6 +21,63 @@ void showCursor(){
     printf("\033[?25h"); // ANSI escape code for showing the cursor
 }
 
+void Alert(const char *str){
+    // count the lines and find the longest one
+    int lines = 1, maxLen = 0, curLen = 0;
+    for (const char *p = str; *p; p++) {
+        if (*p == '\n') {
+            lines++;
+            curLen = 0;
+        } else {
+            curLen++;
+            if (curLen > maxLen) maxLen = curLen;
+        }
+    }
+
+    int w = maxLen + 4;   // +4 because of the 4 extra characters here : "| " + text + " |"
+
+    int cols, rows;
+    getScreenSize(&cols, &rows);
+
+    int x = (cols - w) / 2 + 1;
+    int y = (rows - (lines + 2)) / 2 + 1;   // text lines + top and bottom border
+
+     // top border
+    moveCursor(x, y);
+    putchar('+');
+    for (int i = 0; i < w - 2; i++) putchar('-');
+    putchar('+');
+
+    // text
+    const char *p = str;
+    for (int i = 0; i < lines; i++) {
+        int len = 0;
+        while (p[len] && p[len] != '\n') len++;   
+
+        moveCursor(x, y + 1 + i);
+        printf("| %-*.*s |", maxLen, len, p);    
+
+        p += len;
+        if (*p == '\n') p++;                      
+    }
+
+    // bottom border
+    moveCursor(x, y + lines + 1);
+    putchar('+');
+    for (int i = 0; i < w - 2; i++) putchar('-');
+    putchar('+');
+
+    fflush(stdout);
+}
+
+void getScreenSize(int *cols, int *rows){
+    CONSOLE_SCREEN_BUFFER_INFO csbi;    // struct contatining terminal info like size and other stuff
+    GetConsoleScreenBufferInfo(GetStdHandle(STD_OUTPUT_HANDLE), &csbi);  // getstdhandle gets a handle on the terminal output like a pointer of some sort
+    // GetConsoleScreenBufferInfo(handle, &csbi) gets the handle and puts the answer in csbi so i can get the terminal x and y from it
+    *cols = csbi.srWindow.Right  - csbi.srWindow.Left + 1;
+    *rows = csbi.srWindow.Bottom - csbi.srWindow.Top  + 1;
+}
+
 void setInitialWindowSize(){ // this function just simulates the alt + enter keys to make the window fullscreen
     INPUT inputs[4] = {0};
 
@@ -43,24 +100,31 @@ void setInitialWindowSize(){ // this function just simulates the alt + enter key
     inputs[3].ki.dwFlags = KEYEVENTF_KEYUP;
 
     SendInput(4, inputs, sizeof(INPUT));
-    Sleep(100);
+    Sleep(300); // Long Wait for the getScreenSize function to get the size
+    // when it was 100 it wouldn't work
 }
 
 void introScreen(){
-   
+    int cols, rows;
+    getScreenSize(&cols, &rows);
 
+    int x = (cols - 47) / 2 + 1;   // the logo is 47 char
+    int y = (rows - 8) / 2 + 1;    // 6 logo rows + 1 blank row + 1 prompt row
 
     hideCursor();
-    moveCursor(70,90);
-    printf("\033[10;70H _____                             _       ___"
-           "\n\033[70G/  __ \\                           | |     /   |"
-           "\n\033[70G| /  \\/ ___  _ __  _ __   ___  ___| |_   / /| |"
-           "\n\033[70G| |    / _ \\| '_ \\| '_ \\ / _ \\/ __| __| / /_| |"
-           "\n\033[70G| \\__/\\ (_) | | | | | | |  __/ (__| |_  \\___  |"
-           "\n\033[70G \\____/\\___/|_| |_|_| |_|\\___|\\___|\\__|     |_/"
-           "\n\n\033[82GPress any button to start");
+
+    moveCursor(x, y);     printf(RED " _____                             _       " YELLOW "___");
+    moveCursor(x, y + 1); printf(RED "/  __ \\                           | |     " YELLOW "/   |");
+    moveCursor(x, y + 2); printf(RED "| /  \\/ ___  _ __  _ __   ___  ___| |_   " YELLOW "/ /| |");
+    moveCursor(x, y + 3); printf(RED "| |    / _ \\| '_ \\| '_ \\ / _ \\/ __| __| " YELLOW "/ /_| |");
+    moveCursor(x, y + 4); printf(RED "| \\__/\\ (_) | | | | | | |  __/ (__| |_  " YELLOW "\\___  |");
+    moveCursor(x, y + 5); printf(RED " \\____/\\___/|_| |_|_| |_|\\___|\\___|\\__|     " YELLOW "|_/");
+
+    moveCursor(x + 11, y + 7);     // (47 - 25) / 2 = 11 centers the prompt under the logo
+    printf(RESET "Press any button to start");
     fflush(stdout);
-    _getch(); //wait for input from user to start
+
+    _getch(); // wait for input from user to start
     printf("\nworking");
     Sleep(200); // pause to check it is working
 }
