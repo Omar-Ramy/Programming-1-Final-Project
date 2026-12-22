@@ -22,7 +22,8 @@ void printLeaderboard();
 // Intital Display Functions
 void setInitialWindowSize();
 void introScreen();
+void makebutton(int row,int col,char *data,int isSelected);
 int choose();
-void makebutton();
+
 
 #endif

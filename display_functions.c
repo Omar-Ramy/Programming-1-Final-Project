@@ -174,9 +174,9 @@ int choose()
     hideCursor();
     clearScreen();
     int gapx=4,gapy=1,startrow=6,startcol=38;
-    moveCursor(startrow-2,startcol);
+    moveCursor(startcol,startrow-2);
     printf("please select an option:\n");
-    moveCursor(startrow+3*(BTN_HEIGHT+gapy),startcol);
+    moveCursor(startcol,startrow+3*(BTN_HEIGHT+gapy));
     printf("use arrow keys to navigate:-\n");
     while(1)
     {
@@ -241,7 +241,7 @@ void makebutton(int row,int col,char *data,int isSelected)
     {
         printf(GREEN);
     }
-    moveCursor(row,col);
+    moveCursor(col,row);
     printf("+");
     for(int i=0;i<BTN_WIDTH-2;i++)
     {
@@ -250,7 +250,7 @@ void makebutton(int row,int col,char *data,int isSelected)
     printf("+");
     for(int i=1;i<BTN_HEIGHT-1;i++)
     {
-        moveCursor(row+i,col);
+        moveCursor(col,row+i);
         if(i==BTN_HEIGHT/2)
         {
             printf("|%-*s|",batates,data);
@@ -260,7 +260,7 @@ void makebutton(int row,int col,char *data,int isSelected)
             printf("|%-*s|",batates,"");
         }
     }
-    moveCursor(row+BTN_HEIGHT-1,col);
+    moveCursor(col,row+BTN_HEIGHT-1);
     printf("+");
     for(int i=0;i<BTN_WIDTH-2;i++)
     {
