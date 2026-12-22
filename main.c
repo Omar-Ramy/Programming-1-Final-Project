@@ -32,9 +32,13 @@ int main()
     printf("\nRound: %d", round);
 
     while((move = _getch()) != 'q'){
+        
         makeMove((round%2)?p1:p2, &test, move);
         clearScreen();
         printFullBoard(test, 1001, p1, p2, 0);
+        if(move == 'f'){
+            Alert("Ello i am test thing\n Deyaa <3");
+        }
         round++;
         printf("\nRound: %d", round);
     }
