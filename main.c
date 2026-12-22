@@ -8,7 +8,7 @@
 #include "game_logic.h"
 #include "save.h"
 #include "variables.h"
-//#include "Leaderboard_Query.h"
+#include "Leaderboard_Query.h"
 #include "display_functions.h"
 
 int main()
@@ -43,6 +43,13 @@ int main()
         round++;
         printf("\nRound: %d", round);
     }
+    
+    //free(matchHistory);    
+
+    //prof * test = highScore(&num); 
+    //printf("success");
+
+    //free(test);
 
     
     // initBoard(&bd[0]);

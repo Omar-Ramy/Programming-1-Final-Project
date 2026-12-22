@@ -18,7 +18,7 @@ typedef struct
 {
     int maxGameId;
     char * op;
-    char * timstamp;
+    char * timstamp;//free it
 
     /* data */
 }Leaderboard_Query;
