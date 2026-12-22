@@ -10,5 +10,6 @@ int makeMove(player p, board *game_board, char move);
 void undoMove();
 void redoMove();
 void restart_game();
+int is_boradfull(board *b);
 
 #endif

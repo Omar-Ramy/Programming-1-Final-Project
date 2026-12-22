@@ -178,3 +178,18 @@ void restart_game()
         bd[i].turn = 0;
     }
 }
+
+int is_boradfull(board *b)
+{
+    for (int col = 0; col < MAX_COL; col++)
+    {
+        if (b->board[0][col] == ' ')
+        {
+            return 0;
+        }
+        else
+        {
+            return 1;
+        }
+    }
+}
