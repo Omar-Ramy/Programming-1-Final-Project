@@ -48,5 +48,5 @@ typedef struct
 extern board bd[MAX_STEP]; // like book of 43 (include the intial zero board) pages each page has move (max moves 42)
 extern player pl[PLAYERS]; // declaring 2 players pl[0] = player 1 and pl[1] = player 2
 extern POS turnPos;        // current turn position (row and col) and current move (which board you are at)
-
+extern POS chain[6];       // array for highlight position
 #endif
