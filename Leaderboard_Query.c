@@ -228,29 +228,88 @@ prof * highScore(int * returnNumOfPlayers){
 }
 
 
-int highestGame(char * playerName){
+HighestData * highestGame(char * playerName){
     prof target;
     searchPlayer(playerName , &target);
-    int found = 0;
-    char datatemp[3000];
+    int found = 0 , currScore;
+    char datatemp[3000] , nameCmp[200];
     strcpy(datatemp , target.matchHistory);
-    Leaderboard_Query result;
+    HighestData * result = malloc(sizeof(HighestData));
+    char * tok = strtok(datatemp , "\n");//id
+    int moreThanOneIteration = 0;
     while (!found)
     {
-        char * tok = strtok(datatemp , "\n");//id
-        sscanf(tok , "Game ID: %d\n" , &result.maxGameId);
-        tok = strtok(NULL , "\n");//time
-        result.timstamp = malloc(22);
-        sscanf(tok ,"TIMESTAMP:  %20[^\n]\n" , result.timstamp);
-        strtok(NULL , "\n");//mode
-        tok = strtok(NULL , "\n");//p1 name
-
-        tok = strtok(NULL , "\n");//p1 score
-        tok = strtok(NULL , "\n");//p2 name
-        tok = strtok(NULL , "\n");//p2 score
+        currScore = -1;
+        if (moreThanOneIteration)
+        {
+            tok = strtok(NULL , "\n");//in case not first game doesnt reset strtok
+        }
         
+        sscanf(tok , "Game ID: %d\n" , &(result ->maxGameId));
+
+        tok = strtok(NULL , "\n");//time
+        result ->timstamp = malloc(21);
+        sscanf(tok ,"TIMESTAMP:  %s\n" , result ->timstamp);
+
+        strtok(NULL , "\n");//mode
+
+        tok = strtok(NULL , "\n");//p1 name
+        sscanf(tok , "Player_1_Name: %s" , nameCmp);
+        //compare if names are equal (if not then op)
+        toUpper(nameCmp);
+        if (strcmp(nameCmp , playerName) != 0)
+        {
+            result ->op = malloc(strlen(nameCmp) + 1);
+            strcpy(result ->op , nameCmp);
+            strtok(NULL , "\n");//skip op score
+            /* code */
+        }
+        else{
+            sscanf(strtok(NULL , "\n") , "Player_1_Score: %d" , &currScore);//p1 score
+            if (currScore == target.highestScore)
+            {
+            found = 1;
+            /* code */
+            }
+        }
+            
+        
+        
+        tok = strtok(NULL , "\n");//p2 name
+        
+        sscanf(tok , "Player_2_Name: %s" , nameCmp);
+        //compare if names are equal (if not then op)
+        toUpper(nameCmp);
+        if (strcmp(nameCmp , playerName) != 0)
+        {
+            result ->op = malloc(strlen(nameCmp) + 1);
+            strcpy(result ->op , nameCmp);
+            strtok(NULL , "\n");//skip op score
+            /* code */
+        }
+        else{
+            sscanf(strtok(NULL , "\n") , "Player_2_Score: %d" , &currScore);//p2 score
+            if (currScore == target.highestScore)
+            {
+            found = 1;
+            /* code */
+            }
+        }
+        strtok(NULL , "\n");//skip match result
+        
+        moreThanOneIteration++;
     }
-    return 0;
+    free(tok);
+    if (found)
+    {
+        result ->maxScore = target.highestScore;
+        result ->playerData = target;
+        return  result;
+        /* code */
+    }
+    else
+    return NULL;
+    
     
 
 }
