@@ -1,8 +1,5 @@
 #include <stdio.h>
-#include <stdlib.h>
 #include <conio.h>
-#include <time.h>
-#include <string.h>
 #include <ctype.h>
 
 #include "connect4board.h"
@@ -13,43 +10,51 @@
 #include "display_functions.h"
 #include "options.h"
 
-void optionPvP() 
+void optionPvP(int id) 
 { 
     clearScreen();
     
     player p1 = {"Deyaa",19,0,0,0,'X'};
     player p2 = {"Farouk",19,0,0,0,'O'};
     int move;
-    int round = 0;
+    int round;
 
 
-    initBoard(&bd[0]);
-    int id = generateID();
+    
+    if (id == 0){ 
+        initBoard(&bd[0]);
+        id = generateID();
+        round = 0;
+    }
+    else round = bd[0].turn;
+
     printFullBoard(bd[0], id, p1, p2, 0);
     printf("\nRound: %d", round);
 
     while((move = tolower(_getch())) != 'q'){
         switch (move)
         {
-        case 'u':
-            if(!undoMove()) round--;
-            break;
-        case 'r':
-            if(!redoMove()) round++;
-            break;
-        case 'n':
-            restart_game();
-            round = 0;
-            break;
-        case 's':
-            saveGame(id);
-            break;
-        default:
-            if(!makeMove((round%2)?p1:p2, &bd[round], move)) round++;
-            break;
+            case 'u':
+                if(!undoMove()) round--;
+                break;
+            case 'r':
+                if(!redoMove()) round++;
+                break;
+            case 'n':
+                restart_game();
+                round = 0;
+                break;
+            case 's':
+                saveGame(id);
+                break;
+            default:
+                if(!makeMove((round%2)?p1:p2, &bd[round], move)) round++;
+                break;
         }
         clearScreen();
         printFullBoard(bd[turnPos.currMove], id, p1, p2, 0);
+
+        bd[turnPos.currMove].turn = round;
 
         if(round==42){
             saveMatch(id);
@@ -68,7 +73,8 @@ void optionPvC()
 }
 void optionLoadGame() 
 { 
-    
+    loadGame(10010);
+    optionPvP(10010);
     return ;
 }
 void optionLeaderboard() 
@@ -76,7 +82,7 @@ void optionLeaderboard()
     printLeaderboard();
     return ;
 }
-void optionRules() 
+void optionRules()
 { 
     
     return ;

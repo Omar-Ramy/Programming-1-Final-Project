@@ -19,9 +19,9 @@ int main()
     setInitialWindowSize();
     introScreen();
 
-    while(flag=choose()){
+    while((flag=choose())){
         switch(flag){
-            case 1: optionPvP();            break; // Start PvP board
+            case 1: optionPvP(0);            break; // Start PvP board
             case 2: optionPvC();            break; // Start PvC board
             case 3: optionLoadGame();       break; // Start Load Game
             case 4: optionLeaderboard();    break; // Open Leaderboard Options
