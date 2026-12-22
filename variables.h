@@ -20,7 +20,7 @@ typedef struct
     int age;
     int playerType; // 0 if real person 1 if computer
     int score;
-    int win; // if win = 1 if lose = -1 draw = 0
+    int win; // if win = 1 if lose = -1 draw = 0 and 5 for still in progress
     char symbol;
 } player;
 

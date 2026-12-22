@@ -9,5 +9,6 @@ void score(board *b, POS pos, char symbol);
 int makeMove(player p, board *game_board, char move);
 void undoMove();
 void redoMove();
+void restart_game();
 
 #endif
