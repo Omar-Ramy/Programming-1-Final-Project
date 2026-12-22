@@ -22,23 +22,47 @@ void showCursor(){
 }
 
 void Alert(const char *str){
-    int w = strlen(str) + 4;   // +4 because of the 4 extra characters here : "| " + text + " |"
+    // count the lines and find the longest one
+    int lines = 1, maxLen = 0, curLen = 0;
+    for (const char *p = str; *p; p++) {
+        if (*p == '\n') {
+            lines++;
+            curLen = 0;
+        } else {
+            curLen++;
+            if (curLen > maxLen) maxLen = curLen;
+        }
+    }
+
+    int w = maxLen + 4;   // +4 because of the 4 extra characters here : "| " + text + " |"
 
     int cols, rows;
     getScreenSize(&cols, &rows);
 
     int x = (cols - w) / 2 + 1;
-    int y = (rows - 3) / 2 + 1;
+    int y = (rows - (lines + 2)) / 2 + 1;   // text lines + top and bottom border
 
+     // top border
     moveCursor(x, y);
     putchar('+');
     for (int i = 0; i < w - 2; i++) putchar('-');
     putchar('+');
 
-    moveCursor(x, y + 1);
-    printf("| %s |", str);
+    // text
+    const char *p = str;
+    for (int i = 0; i < lines; i++) {
+        int len = 0;
+        while (p[len] && p[len] != '\n') len++;   
 
-    moveCursor(x, y + 2);
+        moveCursor(x, y + 1 + i);
+        printf("| %-*.*s |", maxLen, len, p);    
+
+        p += len;
+        if (*p == '\n') p++;                      
+    }
+
+    // bottom border
+    moveCursor(x, y + lines + 1);
     putchar('+');
     for (int i = 0; i < w - 2; i++) putchar('-');
     putchar('+');

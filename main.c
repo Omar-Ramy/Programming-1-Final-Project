@@ -37,7 +37,7 @@ int main()
         clearScreen();
         printFullBoard(test, 1001, p1, p2, 0);
         if(move == 'f'){
-            Alert("Ello i am test thing\n Deyaa <3");
+            Alert("Ello i am test thing\nDeyaa <3\nHAHA multiline WORKS");
         }
         round++;
         printf("\nRound: %d", round);
