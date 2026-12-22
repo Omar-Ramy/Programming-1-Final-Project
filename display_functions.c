@@ -134,3 +134,7 @@ void introScreen(){
     printf(".");
     Sleep(75);
 }
+
+void printLeaderboard(){
+    
+}

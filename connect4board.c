@@ -25,6 +25,8 @@ void printBoard(char board[MAX_ROW][MAX_COL], int x, int y){
 }
 
 void initBoard(board *b) {
+    b->scoreP1 = 0;
+    b->scoreP2 = 0;
     for (int r = 0; r < MAX_ROW; r++) {
         for (int c = 0; c < MAX_COL; c++) {
             b->board[r][c] = ' ';
