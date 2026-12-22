@@ -153,62 +153,75 @@ void drawBorder(int x, int y, int w){
 }
 
 
-void printLeaderboard(){
-    int numofplayer, c;
-    prof *recieve = highScore(&numofplayer);
+void printLeaderboard(prof *recieve,int numofplayer){
+    int c;
     if(recieve == NULL){
         Alert("LeaderBoard Error - No File found");
+        _getch();               // keep the alert on screen until a key is pressed
+        return;
+    }
+    if(numofplayer <= 0){
+        free(recieve);
+        Alert("No players yet");
+        _getch();
         return;
     }
 
     int cols, rows;
     getScreenSize(&cols, &rows);
 
-    
-    int nameW = 11;
+    int nameW = 11;             // at least as wide as the "Player Name"
     for (int i = 0; i < numofplayer; i++) {
         int len = strlen(recieve[i].playerName);
         if (len > nameW) nameW = len;
     }
 
-    int boxW  = nameW + 46;           
-    int shown = numofplayer;         
-    if (shown > rows - 6) shown = rows - 6;
-    if (shown < 0) shown = 0;
+    int boxW  = nameW + 46;
+    int shown = numofplayer;
+    if (shown > rows - 11) shown = rows - 11;   // title + table + back button need 11 rows besides the players
+    if (shown < 1) shown = 1;
 
     int x = (cols - boxW) / 2 + 1;
-    int y = (rows - (shown + 6)) / 2 + 1;   
+    int y = (rows - (shown + 11)) / 2 + 1;
     if (x < 1) x = 1;
     if (y < 1) y = 1;
 
+    hideCursor();
     clearScreen();
 
-    drawBorder(x, y, boxW);
+    // title
+    moveCursor((cols - 11) / 2 + 1, y);
+    printf(YELLOW "LEADERBOARD" RESET);
 
-    moveCursor(x, y + 1);
+    // table
+    drawBorder(x, y + 1, boxW);
+
+    moveCursor(x, y + 2);
     printf("| %-4s | %-*s | %-10s | %-9s | %-7s |",
            "Rank", nameW, "Player Name", "High Score", "W-L-D", "Matches");
 
-    drawBorder(x, y + 2, boxW);
+    drawBorder(x, y + 3, boxW);
 
     for (int i = 0; i < shown; i++) {
         char rankStr[16], wld[32];
         snprintf(rankStr, sizeof rankStr, "#%d", recieve[i].rank);
-        snprintf(wld, sizeof wld, "%d-%d-%d",recieve[i].win, recieve[i].lose, recieve[i].draw);
+        snprintf(wld, sizeof wld, "%d-%d-%d", recieve[i].win, recieve[i].lose, recieve[i].draw);
 
-        moveCursor(x, y + 3 + i);
-        printf("| %-4s | %-*s | %-10d | %-9s | %-7d |",rankStr, nameW, recieve[i].playerName,recieve[i].highestScore, wld, recieve[i].MatchesPlayed);
+        moveCursor(x, y + 4 + i);
+        printf("| %-4s | %-*s | %-10d | %-9s | %-7d |",
+               rankStr, nameW, recieve[i].playerName,
+               recieve[i].highestScore, wld, recieve[i].MatchesPlayed);
     }
 
-    drawBorder(x, y + 3 + shown, boxW);
+    drawBorder(x, y + 4 + shown, boxW);
 
-    moveCursor((cols - 18) / 2 + 1, y + 5 + shown);
-    printf("Press q to go back");
+    // back button - done like farouk style
+    makebutton(y + 6 + shown, (cols - BTN_WIDTH) / 2 + 1, "[Q] Back", 1);
     fflush(stdout);
 
     do {
         c = tolower(_getch());
-    } while (c != 'q');
+    } while (c != 'q' && c != ENTER);
 
     free(recieve);
 }
