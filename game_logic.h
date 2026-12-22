@@ -11,5 +11,6 @@ void undoMove();
 void redoMove();
 void restart_game();
 int is_board_full(board *b);
+int computer_move(player comp, board *b);
 
 #endif

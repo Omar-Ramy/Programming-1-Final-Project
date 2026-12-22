@@ -180,7 +180,7 @@ void restart_game()
 }
 
 int is_board_full(board *b)
-{
+{ // checks the row index 0 only as if it is full will exit
     for (int col = 0; col < MAX_COL; col++)
     {
         if (b->board[0][col] == ' ')
@@ -189,4 +189,23 @@ int is_board_full(board *b)
         }
     }
     return 1;
+}
+
+int computer_move(player comp, board *b)
+{
+    // checks if the board is full
+    if (is_board_full(b) == 1)
+    {
+        return 1;
+    }
+
+    int col;
+    // checks if there is a free space in the random col choosen
+    do
+    {
+        int col = rand() % MAX_COL;
+
+    } while (b->board[0][col] == ' ');
+
+    return makeMove(comp, b, col);
 }
