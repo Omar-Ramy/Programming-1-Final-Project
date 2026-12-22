@@ -11,6 +11,7 @@ void setInitialWindowSize();
 void introScreen();
 int choose();
 
+void drawBorder(int x, int y, int w);
 void clearScreen();
 void moveCursor(int x, int y);
 void hideCursor();

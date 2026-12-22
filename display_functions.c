@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <conio.h>
 #include <windows.h>
+#include <ctype.h>
 #include "display_functions.h"
 #include "variables.h"
 #include "Leaderboard_Query.h"
@@ -142,24 +143,70 @@ void introScreen(){
     Sleep(75);
 }
 
+void drawBorder(int x, int y, int w){
+    moveCursor(x, y);
+    putchar('+');
+    for (int i = 0; i < w - 2; i++) putchar('-');
+    putchar('+');
+}
+
+
 void printLeaderboard(){
-    int numofplayer;
+    int numofplayer, c;
     prof *recieve = highScore(&numofplayer);
     if(recieve == NULL){
         Alert("LeaderBoard Error - No File found");
         return;
     }
-    while(1)
-    {
-        clearScreen();
-        
-        for (int i = 0; i < numofplayer; i++)
-        {   
-            printf("#%d - %s | %d | %d-%d-%d | %d", recieve[i].rank, recieve[i].playerName, recieve[i].highestScore, recieve[i].win, recieve[i].lose, recieve[i].draw, recieve[i].MatchesPlayed);
-        }
 
-        printf("Press q To Go back");
+    int cols, rows;
+    getScreenSize(&cols, &rows);
+
+    
+    int nameW = 11;
+    for (int i = 0; i < numofplayer; i++) {
+        int len = strlen(recieve[i].playerName);
+        if (len > nameW) nameW = len;
     }
+
+    int boxW  = nameW + 46;           
+    int shown = numofplayer;         
+    if (shown > rows - 6) shown = rows - 6;
+    if (shown < 0) shown = 0;
+
+    int x = (cols - boxW) / 2 + 1;
+    int y = (rows - (shown + 6)) / 2 + 1;   
+    if (x < 1) x = 1;
+    if (y < 1) y = 1;
+
+    clearScreen();
+
+    drawBorder(x, y, boxW);
+
+    moveCursor(x, y + 1);
+    printf("| %-4s | %-*s | %-10s | %-9s | %-7s |",
+           "Rank", nameW, "Player Name", "High Score", "W-L-D", "Matches");
+
+    drawBorder(x, y + 2, boxW);
+
+    for (int i = 0; i < shown; i++) {
+        char rankStr[16], wld[32];
+        snprintf(rankStr, sizeof rankStr, "#%d", recieve[i].rank);
+        snprintf(wld, sizeof wld, "%d-%d-%d",recieve[i].win, recieve[i].lose, recieve[i].draw);
+
+        moveCursor(x, y + 3 + i);
+        printf("| %-4s | %-*s | %-10d | %-9s | %-7d |",rankStr, nameW, recieve[i].playerName,recieve[i].highestScore, wld, recieve[i].MatchesPlayed);
+    }
+
+    drawBorder(x, y + 3 + shown, boxW);
+
+    moveCursor((cols - 18) / 2 + 1, y + 5 + shown);
+    printf("Press q to go back");
+    fflush(stdout);
+
+    do {
+        c = tolower(_getch());
+    } while (c != 'q');
 
     free(recieve);
 }
