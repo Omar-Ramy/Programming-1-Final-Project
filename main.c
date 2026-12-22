@@ -44,7 +44,6 @@ int main()
     }
 
     
-<<<<<<< HEAD
     // initBoard(&bd[0]);
     // printBoard(bd[0].board);
     // //Initialising test data
@@ -70,15 +69,5 @@ int main()
     // pl[1].win = -1;
     // savePlayer();
 
-=======
-    free(matchHistory);    */
-    int num;
-    //prof * test = highScore(&num); 
-    //printf("success");
-
-    //free(test);
-
-    
->>>>>>> 11ec991533e5c31de1e7779c2a360ed531e11897
     return 0;
 }
