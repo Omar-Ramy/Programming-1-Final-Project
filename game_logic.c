@@ -179,7 +179,7 @@ void restart_game()
     }
 }
 
-int is_boradfull(board *b)
+int is_board_full(board *b)
 {
     for (int col = 0; col < MAX_COL; col++)
     {
@@ -187,9 +187,6 @@ int is_boradfull(board *b)
         {
             return 0;
         }
-        else
-        {
-            return 1;
-        }
     }
+    return 1;
 }
