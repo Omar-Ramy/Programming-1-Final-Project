@@ -145,14 +145,23 @@ void introScreen(){
 void printLeaderboard(){
     int numofplayer;
     prof *recieve = highScore(&numofplayer);
-    
-    for (int i = 0; i < numofplayer; i++)
-    {   
-        printf("#%d - %s | %d | %d-%d-%d | %d", recieve[i].rank, recieve[i].playerName, recieve[i].highestScore, recieve[i].win, recieve[i].lose, recieve[i].draw, recieve[i].MatchesPlayed);
+    if(recieve == NULL){
+        Alert("LeaderBoard Error - No File found");
+        return;
+    }
+    while(1)
+    {
+        clearScreen();
+        
+        for (int i = 0; i < numofplayer; i++)
+        {   
+            printf("#%d - %s | %d | %d-%d-%d | %d", recieve[i].rank, recieve[i].playerName, recieve[i].highestScore, recieve[i].win, recieve[i].lose, recieve[i].draw, recieve[i].MatchesPlayed);
+        }
+
+        printf("Press q To Go back");
     }
 
     free(recieve);
-    
 }
 
 int choose()
