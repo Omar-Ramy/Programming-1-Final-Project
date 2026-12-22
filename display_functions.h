@@ -3,13 +3,21 @@
 
 #include <stdio.h>
 
+// Intital Display Functions
+void setInitialWindowSize();
+void introScreen();
+void getScreenSize(int *cols, int *rows);
+
 void clearScreen();
 void moveCursor(int x, int y);
 void hideCursor();
 void showCursor();
+void Alert(const char *str);
+
 
 // Intital Display Functions
 void setInitialWindowSize();
 void introScreen();
+int choose();
 
 #endif

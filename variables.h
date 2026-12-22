@@ -6,6 +6,7 @@
 #define BLUE "\033[94m"  // player names, ages, player headers
 #define WHITE "\033[97m" // X and O pieces
 #define YELLOW "\033[93m"
+#define GREEN "\033[32m" // Option Chosen
 
 #define MAX_NAME 200
 #define MAX_ROW 6
@@ -22,6 +23,7 @@ typedef struct
     int score;
     int win; // if win = 1 if lose = -1 draw = 0 and 5 for still in progress
     char symbol;
+
 } player;
 
 // struct for board (has built in redo uno)
@@ -43,6 +45,7 @@ typedef struct
     int col;      // column where current move was played (0-6)
     int currMove; // which board are you at (current step/move you are at) RANGE 0 - 41
     /* data */
+    
 } POS;
 
 extern board bd[MAX_STEP]; // like book of 43 (include the intial zero board) pages each page has move (max moves 42)
