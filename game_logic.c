@@ -196,16 +196,35 @@ int computer_move(player comp, board *b)
     // checks if the board is full
     if (is_board_full(b) == 1)
     {
-        return 1;
+        return -1;
     }
 
     int col;
     // checks if there is a free space in the random col choosen
     do
     {
-        int col = rand() % MAX_COL;
+        col = rand() % MAX_COL;
 
-    } while (b->board[0][col] == ' ');
+    } while (b->board[0][col] != ' ');
 
-    return makeMove(comp, b, col);
+    return makeMove(comp, b, col + 1);
+}
+
+void checkwin()
+{
+    if (pl[0].score > pl[1].score)
+    {
+        pl[0].win = 1;
+        pl[1].win = -1;
+    }
+    else if (pl[0].score < pl[1].score)
+    {
+        pl[0].win = -1;
+        pl[1].win = 1;
+    }
+    else
+    {
+        pl[0].win = 0;
+        pl[1].win = 0;
+    }
 }
