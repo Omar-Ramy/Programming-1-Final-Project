@@ -1,8 +1,6 @@
 #ifndef DISPLAY_FUNCTIONS_H
 #define DISPLAY_FUNCTIONS_H
 
-#include <stdio.h>
-
 // Intital Display Functions
 void setInitialWindowSize();
 void introScreen();

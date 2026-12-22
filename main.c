@@ -3,6 +3,7 @@
 #include <conio.h>
 #include <time.h>
 #include <string.h>
+#include <ctype.h>
 
 #include "connect4board.h"
 #include "game_logic.h"
@@ -34,24 +35,37 @@ int main()
     
     player p1 = {"Deyaa",19,0,0,0,'X'};
     player p2 = {"Farouk",19,0,0,0,'O'};
-    board test;
-    char move;
+    int move;
     int round = 0;
 
 
-    initBoard(&test);
-    printFullBoard(test, 1001, p1, p2, 0);
+    initBoard(&bd[0]);
+    printFullBoard(bd[0], 1001, p1, p2, 0);
     printf("\nRound: %d", round);
 
-    while((move = _getch()) != 'q'){
-        
-        makeMove((round%2)?p1:p2, &test, move);
+    while((move = tolower(_getch())) != 'q'){
+        switch (move)
+        {
+        case 'u':
+            if(!undoMove()) round--;
+            break;
+        case 'r':
+            if(!redoMove()) round++;
+            break;
+        case 'n':
+            restart_game();
+            round = 0;
+            break;
+        default:
+            if(!makeMove((round%2)?p1:p2, &bd[round], move)) round++;
+            break;
+        }
         clearScreen();
-        printFullBoard(test, 1001, p1, p2, 0);
+        printFullBoard(bd[turnPos.currMove], 1001, p1, p2, 0);
         if(move == 'f'){
             Alert("Ello i am test thing\nDeyaa <3\nHAHA multiline WORKS");
         }
-        round++;
+        
         printf("\nRound: %d", round);
     }
 

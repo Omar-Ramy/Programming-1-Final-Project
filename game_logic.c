@@ -120,7 +120,7 @@ int makeMove(player p, board *game_board, char move)
     return 0; // display the current board state
 }
 
-void undoMove()
+int undoMove()
 {
     int steps = (pl[1].playerType == 1) ? 2 : 1;
     if (turnPos.currMove >= steps && bd[turnPos.currMove - steps].turn != 0)
@@ -133,11 +133,12 @@ void undoMove()
     else
     {
         Alert("No moves to undo.\n");
+        return -1;
     }
-    // printBoard(bd[turnPos.currMove]); // display the previous board state
+    return 0;
 }
 
-void redoMove()
+int redoMove()
 {
     int steps = (pl[1].playerType == 1) ? 2 : 1;
     if (turnPos.currMove < MAX_STEP - steps && bd[turnPos.currMove + steps].turn != 0 && redoCredit >= steps)
@@ -150,8 +151,9 @@ void redoMove()
     else
     {
         Alert("No moves to redo.\n");
+        return -1;
     }
-    // printBoard(bd[turnPos.currMove]); // display the next board state
+    return 0;
 }
 
 void restart_game()
