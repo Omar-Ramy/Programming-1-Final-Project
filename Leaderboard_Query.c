@@ -153,14 +153,14 @@ int searchPlayer(char * playerName , prof * profile )
 
 prof * highScore(int * returnNumOfPlayers){
     
-    int numSame = 0;
+    
 
     //open players txt file and get number of players there
     FILE * playerfp = fopen(PLAYERFN , "r+");
     if (playerfp == NULL)
     {
         printf("Fatal Error History File Not Found.....");
-        return -1;
+        return NULL;
     }
     //get number of players
     char numOfEl[4];
@@ -232,15 +232,16 @@ int highestGame(char * playerName){
     prof target;
     searchPlayer(playerName , &target);
     int found = 0;
-    char datatemp[3000] , buffer[200];
+    char datatemp[3000];
     strcpy(datatemp , target.matchHistory);
     Leaderboard_Query result;
     while (!found)
     {
         char * tok = strtok(datatemp , "\n");//id
-        sscanf("Game ID: %d\n" , result.maxGameId);
+        sscanf(tok , "Game ID: %d\n" , &result.maxGameId);
         tok = strtok(NULL , "\n");//time
-        sscanf("TIMESTAMP:  %20[^\n]\n" , result.maxGameId);
+        result.timstamp = malloc(22);
+        sscanf(tok ,"TIMESTAMP:  %20[^\n]\n" , result.timstamp);
         strtok(NULL , "\n");//mode
         tok = strtok(NULL , "\n");//p1 name
 
@@ -249,7 +250,7 @@ int highestGame(char * playerName){
         tok = strtok(NULL , "\n");//p2 score
         
     }
-    
+    return 0;
     
 
 }

@@ -51,7 +51,7 @@ int main()
     }
     
     free(matchHistory);    */
-    int num;
+
     //prof * test = highScore(&num); 
     //printf("success");
 
