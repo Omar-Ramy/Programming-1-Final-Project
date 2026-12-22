@@ -56,7 +56,9 @@ int main()
     //printf("success");
 
     //free(test);
-
-    
+    HighestData * test;
+    char nameTest[] = "Dodo";
+    test = highestGame(nameTest);
+    free(test);
     return 0;
 }
