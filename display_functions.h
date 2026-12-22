@@ -7,12 +7,16 @@
 void setInitialWindowSize();
 void introScreen();
 void getScreenSize(int *cols, int *rows);
+void setInitialWindowSize();
+void introScreen();
+int choose();
 
 void clearScreen();
 void moveCursor(int x, int y);
 void hideCursor();
 void showCursor();
 void Alert(const char *str);
+void printLeaderboard();
 
 
 // Intital Display Functions
