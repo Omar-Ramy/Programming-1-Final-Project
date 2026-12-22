@@ -3,6 +3,12 @@
 #include <windows.h>
 #include "display_functions.h"
 #include "variables.h"
+#define UP 72
+#define DOWN 80
+#define LEFT 75
+#define RIGHT 77
+#define ENTER 13
+
 
 void clearScreen() {
     printf("\033[H\033[2J\033[3J"); // ANSI Escape codes for clearing the terminal
@@ -138,3 +144,79 @@ void introScreen(){
 void printLeaderboard(){
     
 }
+
+int choose()
+{
+    int choice[3][2]={{1,2},{3,4},{5,6}};
+    printf("\nplease select an option:\n");
+    char *options[3][2]={{"[1] pvp","[2]pvc"},{"[3]Load game","[4]Leaderboard"},{"[5]rules","[6]Exit"}};
+    int selectedrow=0,selectedcol=0;
+
+    hideCursor();
+    while(1)
+    {
+        clearScreen();
+        for(int i=0;i<3;i++)
+    {
+        for(int j=0;j<2;j++)
+        {
+            if(selectedrow==i && selectedcol==j)
+           {
+            printf(GREEN"%-20s",options[i][j]);
+            printf(RESET);
+           } 
+           else
+           {
+            printf("%-20s",options[i][j]);
+           }
+        }
+        printf("\n");
+    }
+        fflush(stdout);
+        printf("use arrow keys to navigate:-\n");
+        int nav=_getch();
+        if (nav==0 || nav==224)
+        {
+            nav=_getch();
+            selectedrow%=3;
+            selectedcol%=2;
+            if(nav==UP)
+            {
+                if(selectedrow>0)
+                {
+                    selectedrow--;
+                }
+
+            }
+            else if (nav==DOWN)
+        {
+            if(selectedrow<2)
+            {
+                selectedrow++;
+            }
+        }
+            else if(nav==LEFT)
+            {
+                if(selectedcol>0)
+                {
+                    selectedcol--;
+                }
+
+            }
+            else if(nav==RIGHT)
+            {
+                if(selectedcol<1)
+                {
+                    selectedcol++;
+                }
+            }}
+            else if(nav==ENTER)
+            {
+                return choice[selectedrow][selectedcol];
+            }
+        }
+    }
+        
+
+
+

@@ -15,5 +15,9 @@ void showCursor();
 void Alert(const char *str);
 
 
+// Intital Display Functions
+void setInitialWindowSize();
+void introScreen();
+int choose();
 
 #endif
