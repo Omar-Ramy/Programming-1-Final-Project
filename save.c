@@ -388,6 +388,7 @@ int saveMatch(int gameID){
     int num = atoi(numOfEl);
     rewind(fp);
     fprintf(fp , "%d\n" , ++num);
+    fseek(fp , 0 , SEEK_END);
     fprintf(fp , "Game ID: %d\n", gameID);//storing game id
      //time stamp
     time_t now = time(NULL);

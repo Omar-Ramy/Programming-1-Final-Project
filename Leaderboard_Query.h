@@ -1,0 +1,30 @@
+#ifndef LEADERBOARD_QUERY_H
+#define LEADERBOARD_QUERY_H
+
+typedef struct
+{
+    int rank;
+    char playerName[200];
+    int highestScore;
+    int win;
+    int lose;
+    int draw;
+    int MatchesPlayed;
+    /* data */
+} prof ;
+
+
+int searchPlayer(char * playerName , prof * returnData , char ** matchHistory);//MAKE SURE TO FREE POINTERS return data and match history and (name if for some reason you used malloc instead of arrays) , struct return data has player details IF fn returns -1 then not found
+//be aware player name will be converted to uppercase
+//match history is to be sent as pointer of type char and NOT allocated any memory , memory is allocated in fn
+
+extern prof * Players;
+
+
+
+
+
+
+
+
+#endif

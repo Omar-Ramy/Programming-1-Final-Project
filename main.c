@@ -33,13 +33,23 @@ int main()
     //printf("\n%s" , menu);
     //free(menu);
     //testing game loading
-    loadGame(1903);
-    printBoard(bd[0].board);
-    saveGame(1111);
-    pl[0].win = 1;
-    pl[1].win = -1;
-    saveMatch(1903);
-    savePlayer();
-
+    //loadGame(1903);
+    //printBoard(bd[0].board);
+    //saveGame(1111);
+    //pl[0].win = 1;
+    //pl[1].win = -1;
+    //saveMatch(1903);
+    //savePlayer();
+    prof test ;
+    char * matchHistory = NULL;
+    char name[] = "dodo";
+    int status= searchPlayer(name , &test , &matchHistory);
+    printf("%s" , matchHistory);
+    if (status)
+    {
+        printf("Fail");
+    }
+    
+    free(matchHistory);     
     return 0;
 }
