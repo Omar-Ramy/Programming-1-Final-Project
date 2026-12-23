@@ -36,7 +36,7 @@ void optionPvP(int id, int isLoaded)
         pl[1] = (player){"", age2, 0, 0, 0, 'O'};
         snprintf(pl[1].name, sizeof pl[1].name, "%s", name2);
 
-         bd[0].turn = 0;
+        bd[0].turn = 0;
         round = 0;
         }
     else {
@@ -76,7 +76,14 @@ void optionPvP(int id, int isLoaded)
 
         if(round==42){
             saveMatch(id);
-            Alert("GG!");
+
+            int s1 = bd[turnPos.currMove].scoreP1, s2 = bd[turnPos.currMove].scoreP2;
+            char msg[2 * INPUT_MAX + 80];
+            if (s1 > s2)      snprintf(msg, sizeof msg, "GAME OVER! Player 1 (%s) Wins!\n%d - %d", pl[0].name, s1, s2);
+            else if (s2 > s1) snprintf(msg, sizeof msg, "GAME OVER! Player 2 (%s) Wins!\n%d - %d", pl[1].name, s1, s2);
+            else              snprintf(msg, sizeof msg, "GAME OVER! It's a Draw!\n%d - %d", s1, s2);
+            Alert(msg);
+
             break;
         }
         
@@ -89,24 +96,28 @@ void optionPvC(int id, int isLoaded)
 { 
     clearScreen();
     
-     char name1[INPUT_MAX + 1];
-
-    askName(name1, "Enter Name 1: ", NULL);
-    int age1 = askAge("Enter Age 1: ");
-    clearScreen();
-
-    pl[0] = (player){"", age1, 0, 0, 0, 'X'};
-    snprintf(pl[0].name, sizeof pl[0].name, "%s", name1);
-    pl[1] = (player){"Computer",99999,1,0,0,'O'};
     int move;
     int round;
-    
-    if (!isLoaded){ 
+   if (!isLoaded){
+        char name1[INPUT_MAX + 1];
+        askName(name1, "Enter Name 1: ", NULL);
+        int age1 = askAge("Enter Age 1: ");
+        clearScreen();
+
+        pl[0] = (player){"", age1, 0, 0, 0, 'X'};
+        snprintf(pl[0].name, sizeof pl[0].name, "%s", name1);
+        pl[1] = (player){"Computer", 99999, 1, 0, 0, 'O'};
+
         initBoard(&bd[0]);
         id = generateID();
+        bd[0].turn = 0;
         round = 0;
     }
-    else round = bd[0].turn;
+    else {
+        round = bd[0].turn;
+        pl[0].symbol = 'X';
+        pl[1].symbol = 'O';
+    }
 
     printFullBoard(bd[0], id, pl[0], pl[1], pl[1].playerType);
     printf("\nRound: %d", round);
@@ -136,13 +147,19 @@ void optionPvC(int id, int isLoaded)
                 break;
         }
         clearScreen();
-        printFullBoard(bd[turnPos.currMove], id, pl[0], pl[1], pl[1].playerType);
         bd[turnPos.currMove].turn = round;
+        printFullBoard(bd[turnPos.currMove], id, pl[0], pl[1], pl[1].playerType);
 
         if(round==42){
             saveMatch(id);
-            Alert("GG!");
-            _getch();
+
+            int s1 = bd[turnPos.currMove].scoreP1, s2 = bd[turnPos.currMove].scoreP2;
+            char msg[2 * INPUT_MAX + 80];
+            if (s1 > s2)      snprintf(msg, sizeof msg, "GAME OVER! Player 1 (%s) Wins!\n%d - %d", pl[0].name, s1, s2);
+            else if (s2 > s1) snprintf(msg, sizeof msg, "GAME OVER! Player 2 (%s) Wins!\n%d - %d", pl[1].name, s1, s2);
+            else              snprintf(msg, sizeof msg, "GAME OVER! It's a Draw!\n%d - %d", s1, s2);
+            Alert(msg);
+
             break;
         }
         
@@ -163,13 +180,13 @@ void optionLoadGame()
 
     // Making Array of IDs
     int *Ids = NULL;
-    size_t count = 0;
-    size_t capacity = 0;
+    int count = 0;
+    int capacity = 0;
 
     char *token = strtok(str, ",");
     while (token != NULL) {
         if (count == capacity) {
-            size_t new_cap = capacity == 0 ? 8 : capacity * 2;
+            int new_cap = capacity == 0 ? 8 : capacity * 2;
             int *tmp = realloc(Ids, new_cap * sizeof(*Ids));
             if (tmp == NULL) {
                 Alert("realloc Error");
@@ -183,32 +200,27 @@ void optionLoadGame()
         token = strtok(NULL, ",");
     }
 
-    char input[INPUT_MAX+1];
+    char input[INPUT_MAX + 1];
     uniInput(input, "Enter Game ID");
-    
-    // check if input is number
-    for (int i = 0; input[i]; i++) {
-        if (!isdigit((unsigned char)input[i])) {
-            Alert("not a number");
-            return;
-        }
-    }
 
-    int target = atoi(input);
-    for (int i = 0; i < (int)count; i++) {
-        if (Ids[i] == target) {
-            loadGame(target);
-            if(pl[1].playerType == 1) optionPvC(target, 1);
-            else optionPvP(target, 1);
-            return;
-        }
-    }
+    int valid = strlen(input) > 0 && strlen(input) <= 9;   // 9 digits max, so atoi can't overflow
+    for (int i = 0; valid && input[i]; i++)
+        if (!isdigit((unsigned char)input[i])) valid = 0;
 
-    Alert("not found");
-
+    int target = valid ? atoi(input) : -1;
+    int found = 0;
+    for (int i = 0; i < (int)count; i++)
+        if (Ids[i] == target) found = 1;
 
     free(str);
     free(Ids);
+
+    if (!valid) { Alert("Enter a valid number!"); return; }
+    if (!found) { Alert("Game ID not found!");    return; }
+
+    loadGame(target);
+    if (pl[1].playerType == 1) optionPvC(target, 1);
+    else optionPvP(target, 1);
     return;
 }
 void optionLeaderboard() 
@@ -224,6 +236,7 @@ void optionLeaderboard()
                 
                 recie = highScore(&numofplayer);
                 printLeaderboard(recie, numofplayer);
+                free(recie);
                 return;
 
                 break; 

@@ -72,7 +72,7 @@ void Alert(const char *str){
     putchar('+');
 
     fflush(stdout);
-    Sleep(strlen(str)*35);
+    _getch();
 }
 
 void getScreenSize(int *cols, int *rows){
