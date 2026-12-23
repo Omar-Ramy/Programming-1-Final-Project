@@ -26,16 +26,6 @@ typedef struct
     /* data */
 }HighestData;//struct for getting data of highest match
 
-typedef struct 
-{
-    
-}gameFileData;
-
-
-
-
-
-
 //fills pointer with data of target player
 int searchPlayer(char * playerName , prof * returnData);//MAKE SURE TO FREE POINTERS return data and match history (inside struct) and (name if for some reason you used malloc instead of arrays) , struct return data has player details IF fn returns -1 then not found
 //be aware player name will be converted to uppercase

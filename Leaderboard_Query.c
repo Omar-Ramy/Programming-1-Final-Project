@@ -126,7 +126,6 @@ int searchPlayer(char * playerName , prof * profile )
     profile -> matchHistory = malloc(matchCount * 8 * 300);
     char matchData[matchCount][8][300];
     strcpy(profile -> matchHistory , "No Matches Found");//initialising match history
-    int foundPlayer = 0;
 
     //reading reverse order all matches
     for (int i = matchCount-1; i >=0; i--)
@@ -232,7 +231,7 @@ prof * highScore(int * returnNumOfPlayers){
                 result[i+1] = temp;
             }
             // tie breaker
-            if (result[i].highestScore = result[i+1].highestScore)
+            if (result[i].highestScore == result[i+1].highestScore)
             {
                 if (result[i].win < result[i+1].win)
                 {
@@ -421,9 +420,3 @@ char * fetchGamesSorted(int year, int month , int day){//year = 0 , top 5 , year
     }
     
     //store 5 latest games
-    
-
-
-
-
-

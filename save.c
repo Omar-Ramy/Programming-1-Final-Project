@@ -190,10 +190,10 @@ int loadGame(int gameID){
     sprintf(filename , "players/%d.txt" , gameID);
     FILE * gamefp = fopen(filename , "r+");
     if(gamefp == NULL)
-       {
+    {
         printf("Error Opening Game File....");
         return -1;
-       }
+    }
     
     fgets(buffer , 1000 , gamefp);
     fgets(buffer , 1000 , gamefp);

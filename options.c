@@ -14,8 +14,8 @@ void optionPvP(int id)
 { 
     clearScreen();
     
-    player p1 = {"Deyaa",19,0,0,0,'X'};
-    player p2 = {"Farouk",19,0,0,0,'O'};
+    pl[0] = (player){"Deyaa",19,0,0,0,'X'};
+    pl[1] = (player){"Farouk",19,0,0,0,'O'};
     int move;
     int round;
 
@@ -28,7 +28,7 @@ void optionPvP(int id)
     }
     else round = bd[0].turn;
 
-    printFullBoard(bd[0], id, p1, p2, 0);
+    printFullBoard(bd[0], id, pl[0], pl[1], 0);
     printf("\nRound: %d", round);
 
     while((move = tolower(_getch())) != 'q'){
@@ -48,11 +48,11 @@ void optionPvP(int id)
                 saveGame(id);
                 break;
             default:
-                if(!makeMove((round%2)?p1:p2, &bd[round], move)) round++;
+                if(!makeMove((round%2)?pl[0]:pl[1], &bd[round], move)) round++;
                 break;
         }
         clearScreen();
-        printFullBoard(bd[turnPos.currMove], id, p1, p2, 0);
+        printFullBoard(bd[turnPos.currMove], id, pl[0], pl[1], 0);
 
         bd[turnPos.currMove].turn = round;
 
@@ -73,8 +73,8 @@ void optionPvC()
 }
 void optionLoadGame() 
 { 
-    loadGame(10010);
-    optionPvP(10010);
+    loadGame(6072);
+    optionPvP(6072);
     return ;
 }
 void optionLeaderboard() 
