@@ -129,7 +129,30 @@ void optionLoadGame()
 }
 void optionLeaderboard() 
 { 
-    printLeaderboard();
+    int numofplayer;
+    prof *recie;
+
+    
+    // Top Players Leaderboard Display
+    numofplayer;
+    recie = highScore(&numofplayer);
+    printLeaderboard(recie, numofplayer);
+
+    // Search by Player Name (Profile & Match History):
+    numofplayer;
+    recie = highScore(&numofplayer);
+    printLeaderboard(recie, numofplayer);
+
+    // Highest Score Record Lookup:
+    numofplayer;
+    recie = highScore(&numofplayer);
+    printLeaderboard(recie, numofplayer);
+    
+    // Recent Matches & Filter by Date:
+    numofplayer;
+    recie = highScore(&numofplayer);
+    printLeaderboard(recie, numofplayer);
+
     return ;
 }
 void optionRules()

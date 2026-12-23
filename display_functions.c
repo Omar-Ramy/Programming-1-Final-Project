@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <conio.h>
 #include <windows.h>
+#include <ctype.h>
 #include "display_functions.h"
 #include "variables.h"
 #include "Leaderboard_Query.h"
@@ -9,6 +10,8 @@
 #define LEFT 75
 #define RIGHT 77
 #define ENTER 13
+#define BTN_WIDTH 20
+#define BTN_HEIGHT 5
 
 
 void clearScreen() {
@@ -143,24 +146,83 @@ void introScreen(){
     Sleep(75);
 }
 
-void printLeaderboard(){
-    int numofplayer;
-    prof *recieve = highScore(&numofplayer);
+void drawBorder(int x, int y, int w){
+    moveCursor(x, y);
+    putchar('+');
+    for (int i = 0; i < w - 2; i++) putchar('-');
+    putchar('+');
+}
+
+
+void printLeaderboard(prof *recieve,int numofplayer){
+    int c;
     if(recieve == NULL){
         Alert("LeaderBoard Error - No File found");
+        _getch();               // keep the alert on screen until a key is pressed
         return;
     }
-    while(1)
-    {
-        clearScreen();
-        
-        for (int i = 0; i < numofplayer; i++)
-        {   
-            printf("#%d - %s | %d | %d-%d-%d | %d", recieve[i].rank, recieve[i].playerName, recieve[i].highestScore, recieve[i].win, recieve[i].lose, recieve[i].draw, recieve[i].MatchesPlayed);
-        }
-
-        printf("Press q To Go back");
+    if(numofplayer <= 0){
+        free(recieve);
+        Alert("No players yet");
+        _getch();
+        return;
     }
+
+    int cols, rows;
+    getScreenSize(&cols, &rows);
+
+    int nameW = 11;             // at least as wide as the "Player Name"
+    for (int i = 0; i < numofplayer; i++) {
+        int len = strlen(recieve[i].playerName);
+        if (len > nameW) nameW = len;
+    }
+
+    int boxW  = nameW + 46;
+    int shown = numofplayer;
+    if (shown > rows - 11) shown = rows - 11;   // title + table + back button need 11 rows besides the players
+    if (shown < 1) shown = 1;
+
+    int x = (cols - boxW) / 2 + 1;
+    int y = (rows - (shown + 11)) / 2 + 1;
+    if (x < 1) x = 1;
+    if (y < 1) y = 1;
+
+    hideCursor();
+    clearScreen();
+
+    // title
+    moveCursor((cols - 11) / 2 + 1, y);
+    printf(YELLOW "LEADERBOARD" RESET);
+
+    // table
+    drawBorder(x, y + 1, boxW);
+
+    moveCursor(x, y + 2);
+    printf("| %-4s | %-*s | %-10s | %-9s | %-7s |",
+           "Rank", nameW, "Player Name", "High Score", "W-L-D", "Matches");
+
+    drawBorder(x, y + 3, boxW);
+
+    for (int i = 0; i < shown; i++) {
+        char rankStr[16], wld[32];
+        snprintf(rankStr, sizeof rankStr, "#%d", recieve[i].rank);
+        snprintf(wld, sizeof wld, "%d-%d-%d", recieve[i].win, recieve[i].lose, recieve[i].draw);
+
+        moveCursor(x, y + 4 + i);
+        printf("| %-4s | %-*s | %-10d | %-9s | %-7d |",
+               rankStr, nameW, recieve[i].playerName,
+               recieve[i].highestScore, wld, recieve[i].MatchesPlayed);
+    }
+
+    drawBorder(x, y + 4 + shown, boxW);
+
+    // back button - done like farouk style
+    makebutton(y + 6 + shown, (cols - BTN_WIDTH) / 2 + 1, "[Q] Back", 1);
+    fflush(stdout);
+
+    do {
+        c = tolower(_getch());
+    } while (c != 'q' && c != ENTER);
 
     free(recieve);
 }
@@ -168,32 +230,28 @@ void printLeaderboard(){
 int choose()
 {
     int choice[3][2]={{1,2},{3,4},{5,6}};
-    printf("\nplease select an option:\n");
     char *options[3][2]={{"[1] pvp","[2]pvc"},{"[3]Load game","[4]Leaderboard"},{"[5]rules","[6]Exit"}};
     int selectedrow=0,selectedcol=0;
-
     hideCursor();
+    clearScreen();
+    int gapx=4,gapy=1,startrow=6,startcol=38;
+    moveCursor(startcol,startrow-2);
+    printf("please select an option:\n");
+    moveCursor(startcol,startrow+3*(BTN_HEIGHT+gapy));
+    printf("use arrow keys to navigate:-\n");
     while(1)
     {
-        clearScreen();
         for(int i=0;i<3;i++)
     {
         for(int j=0;j<2;j++)
         {
-            if(selectedrow==i && selectedcol==j)
-           {
-            printf(GREEN"%-20s",options[i][j]);
-            printf(RESET);
-           } 
-           else
-           {
-            printf("%-20s",options[i][j]);
-           }
+         int btnrow=startrow+i*(BTN_HEIGHT+gapy);
+         int btncol=startcol+j*(BTN_WIDTH+gapx);
+         makebutton(btnrow,btncol,options[i][j],(selectedrow==i && selectedcol==j));
         }
-        printf("\n");
     }
         fflush(stdout);
-        printf("use arrow keys to navigate:-\n");
+        
         int nav=_getch();
         if (nav==0 || nav==224)
         {
@@ -237,6 +295,46 @@ int choose()
         }
     }
         
+void makebutton(int row,int col,char *data,int isSelected)
+{
+    int batates=BTN_WIDTH-2;
+    if(isSelected)
+    {
+        printf(GREEN);
+    }
+    moveCursor(col,row);
+    printf("+");
+    for(int i=0;i<BTN_WIDTH-2;i++)
+    {
+        printf("-");
+    }
+    printf("+");
+    for(int i=1;i<BTN_HEIGHT-1;i++)
+    {
+        moveCursor(col,row+i);
+        if(i==BTN_HEIGHT/2)
+        {
+            printf("|%-*s|",batates,data);
+        }
+        else
+        {
+            printf("|%-*s|",batates,"");
+        }
+    }
+    moveCursor(col,row+BTN_HEIGHT-1);
+    printf("+");
+    for(int i=0;i<BTN_WIDTH-2;i++)
+    {
+        printf("-");
+    }
+    printf("+");
+    if(isSelected)
+    {
+        printf(RESET);
+    }
 
+
+
+}
 
 
