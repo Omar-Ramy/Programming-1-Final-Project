@@ -28,7 +28,7 @@ int generateID(){
     while (found)
     {
         found = 0;
-        newID = rand()%10000 + 1000;
+        newID = rand()%9000 + 1000;
         // generating id making sure it is not repeated 
         for (int i = 0; i < numOfId; i++)
         {

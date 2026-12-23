@@ -74,7 +74,8 @@ int searchPlayer(char * playerName , prof * profile )
         {
             found = 1;
             strcpy(profile -> playerName , tok);//cpy name
-            strtok(NULL , ",");//skips age(why was it required to store then??)
+            tok = strtok(NULL , ",");//skips age(why was it required to store then??)
+            profile ->age = atoi(tok);
             tok = strtok(NULL , ",");//total matches
             profile -> MatchesPlayed = atoi(tok);
             tok = strtok(NULL , ",");//wins
