@@ -1,5 +1,5 @@
-5
-ame ID: 1902
+12
+me ID: 1902
 TIMESTAMP: 2025-12-22 06:26:29
 Mode: PVC
 Player_1_Name: Dodo
@@ -38,4 +38,45 @@ Player_1_Name: Deyaa
 Player_1_Score: 100
 Player_2_Name: Farouk
 Player_2_Score: 100
+Draw! !
+Game ID: 5973
+TIMESTAMP: 2026-12-23 16:04:20
+Mode: PVC
+Player_1_Name: Deyaa
+Player_1_Score: 450
+Player_2_Name: Computer
+Player_2_Score: 650
+Draw! !
+Game ID: 6420
+TIMESTAMP: 2026-12-23 16:06:20
+Mode: PVC
+Player_1_Name: Deyaa
+Player_1_Score: 900
+Player_2_Name: Computer
+Player_2_Score: 550
+Draw! !
+Game ID: 6623
+TIMESTAMP: 2026-12-23 16:07:20
+Mode: PVC
+Player_1_Name: Deyaa
+Player_1_Score: 850
+Player_2_Name: Computer
+Player_2_Score: 850
+Draw! !
+
+Game ID: 6789
+TIMESTAMP: 2026-12-23 16:08:13
+Mode: PVC
+Player_1_Name: Deyaa
+Player_1_Score: 900
+Player_2_Name: Computer
+Player_2_Score: 500
+Draw! !
+Game ID: 6851
+TIMESTAMP: 2026-12-23 16:08:30
+Mode: PVC
+Player_1_Name: Deyaa
+Player_1_Score: 1450
+Player_2_Name: Computer
+Player_2_Score: 750
 Draw! !

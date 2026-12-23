@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <conio.h>
 #include <ctype.h>
+#include <windows.h>
 
 #include "connect4board.h"
 #include "game_logic.h"
@@ -64,9 +65,60 @@ void optionPvP(int id, int isLoaded)
     restart_game();
     return ;
 }
-void optionPvC() 
+void optionPvC(int id, int isLoaded) 
 { 
+    clearScreen();
     
+    pl[0] = (player){"Deyaa",19,0,0,0,'X'};
+    pl[1] = (player){"Computer",99999,1,0,0,'O'};
+    int move;
+    int round;
+    
+    if (!isLoaded){ 
+        initBoard(&bd[0]);
+        id = generateID();
+        round = 0;
+    }
+    else round = bd[0].turn;
+
+    printFullBoard(bd[0], id, pl[0], pl[1], pl[1].playerType);
+    printf("\nRound: %d", round);
+
+    while((move = tolower(_getch())) != 'q'){
+        switch (move)
+        {
+            case 'u':
+                if(!undoMove()) round-=2;
+                break;
+            case 'r':
+                if(!redoMove()) round+=2;
+                break;
+            case 'n':
+                restart_game();
+                round = 0;
+                isLoaded=0;
+                break;
+            case 's':
+                saveGame(id);
+                break;
+            default:
+                if(!makeMove(pl[0], &bd[turnPos.currMove], move)) round+=2;
+                computer_move(pl[1], &bd[turnPos.currMove]);
+                break;
+        }
+        clearScreen();
+        printFullBoard(bd[turnPos.currMove], id, pl[0], pl[1], pl[1].playerType);
+
+        if(round==42){
+            saveMatch(id);
+            Alert("GG!");
+            _getch();
+            break;
+        }
+        
+        printf("\nRound: %d", round);
+    }
+    restart_game();
     return ;
 }
 void optionLoadGame() 
