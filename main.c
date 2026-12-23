@@ -15,45 +15,46 @@
 int main()
 {
 
-    int flag =0 ;
+    int flag = 0 ;
     setInitialWindowSize();
     introScreen();
-
+    while(1){
     flag=choose();
-    switch(flag){
-        case 1: optionPvP();            break; // Start PvP board
-        case 2: optionPvC();            break; // Start PvC board
-        case 3: optionLoadGame();       break; // Start Load Game
-        case 4: optionLeaderboard();    break; // Open Leaderboard Options
-        case 5: optionRules();          break; // Open Rules Menu
-        case 6: return 0;               break; // Exits Program
-        default: break;
-    }
-
-    clearScreen();
-    
-    player p1 = {"Deyaa",19,0,0,0,'X'};
-    player p2 = {"Farouk",19,0,0,0,'O'};
-    board test;
-    char move;
-    int round = 0;
-
-
-    initBoard(&test);
-    printFullBoard(test, 1001, p1, p2, 0);
-    printf("\nRound: %d", round);
-
-    while((move = _getch()) != 'q'){
-        
-        makeMove((round%2)?p1:p2, &test, move);
-        clearScreen();
-        printFullBoard(test, 1001, p1, p2, 0);
-        if(move == 'f'){
-            Alert("Ello i am test thing\nDeyaa <3\nHAHA multiline WORKS");
+        switch(flag){
+            case 1: optionPvP();            break; // Start PvP board
+            case 2: optionPvC();            break; // Start PvC board
+            case 3: optionLoadGame();       break; // Start Load Game
+            case 4: optionLeaderboard();    break; // Open Leaderboard Options
+            case 5: optionRules();          break; // Open Rules Menu
+            case 6: return 0;               break; // Exits Program
+            default: break;
         }
-        round++;
-        printf("\nRound: %d", round);
-    }
+    }   
+
+    // clearScreen();
+    
+    // player p1 = {"Deyaa",19,0,0,0,'X'};
+    // player p2 = {"Farouk",19,0,0,0,'O'};
+    // board test;
+    // char move;
+    // int round = 0;
+
+
+    // initBoard(&test);
+    // printFullBoard(test, 1001, p1, p2, 0);
+    // printf("\nRound: %d", round);
+
+    // while((move = _getch()) != 'q'){
+        
+    //     makeMove((round%2)?p1:p2, &test, move);
+    //     clearScreen();
+    //     printFullBoard(test, 1001, p1, p2, 0);
+    //     if(move == 'f'){
+    //         Alert("Ello i am test thing\nDeyaa <3\nHAHA multiline WORKS");
+    //     }
+    //     round++;
+    //     printf("\nRound: %d", round);
+    // }
 
     
     //free(matchHistory);    

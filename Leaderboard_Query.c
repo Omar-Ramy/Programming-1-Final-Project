@@ -26,8 +26,6 @@ void toUpper(char * str){
 }
 
 
-
-
 int searchPlayer(char * playerName , prof * profile )
 {
     toUpper(playerName);
