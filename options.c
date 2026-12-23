@@ -38,11 +38,11 @@ void optionPvP(int id, int isLoaded)
 
         round = 0;
         }
-        else {
-            round = bd[0].turn;
-            pl[0].symbol = 'X';
-            pl[1].symbol = 'O';
-        }
+    else {
+        round = bd[0].turn;
+        pl[0].symbol = 'X';
+        pl[1].symbol = 'O';
+    }
 
     printFullBoard(bd[0], id, pl[0], pl[1], 0);
     printf("\nRound: %d", round);
@@ -65,12 +65,13 @@ void optionPvP(int id, int isLoaded)
                 saveGame(id);
                 break;
             default:
-                if(!makeMove((turnPos.currMove%2)?pl[0]:pl[1], &bd[turnPos.currMove], move)) round++;
+                if(!makeMove((turnPos.currMove%2)?pl[1]:pl[0], &bd[turnPos.currMove], move)) round++;
                 break;
         }
         clearScreen();
-        printFullBoard(bd[turnPos.currMove], id, pl[0], pl[1], 0);
         bd[turnPos.currMove].turn = round;
+        printFullBoard(bd[turnPos.currMove], id, pl[0], pl[1], 0);
+        
 
         if(round==42){
             saveMatch(id);
