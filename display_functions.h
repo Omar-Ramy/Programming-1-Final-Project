@@ -10,7 +10,7 @@
 #define ENTER 13
 #define BTN_WIDTH 20
 #define BTN_HEIGHT 5
-#define INPUT_MAX 199   // most characters the user can type
+#define INPUT_MAX 100   // most characters the user can type
 #define MIN_AGE 1
 #define MAX_AGE 120
 
