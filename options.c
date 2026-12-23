@@ -53,6 +53,7 @@ void optionPvP(int id, int isLoaded)
         }
         clearScreen();
         printFullBoard(bd[turnPos.currMove], id, pl[0], pl[1], 0);
+        bd[turnPos.currMove].turn = round;
 
         if(round==42){
             saveMatch(id);
@@ -108,6 +109,7 @@ void optionPvC(int id, int isLoaded)
         }
         clearScreen();
         printFullBoard(bd[turnPos.currMove], id, pl[0], pl[1], pl[1].playerType);
+        bd[turnPos.currMove].turn = round;
 
         if(round==42){
             saveMatch(id);
@@ -123,8 +125,8 @@ void optionPvC(int id, int isLoaded)
 }
 void optionLoadGame() 
 { 
-    loadGame(6072);
-    optionPvP(6072, 1);
+    loadGame(9206);
+    optionPvC(9206, 1);
     return ;
 }
 void optionLeaderboard() 
@@ -134,24 +136,20 @@ void optionLeaderboard()
 
     
     // Top Players Leaderboard Display
-    numofplayer;
     recie = highScore(&numofplayer);
     printLeaderboard(recie, numofplayer);
 
-    // Search by Player Name (Profile & Match History):
-    numofplayer;
-    recie = highScore(&numofplayer);
-    printLeaderboard(recie, numofplayer);
+    // // Search by Player Name (Profile & Match History):
+    // recie = highScore(&numofplayer);
+    // printLeaderboard(recie, numofplayer);
 
-    // Highest Score Record Lookup:
-    numofplayer;
-    recie = highScore(&numofplayer);
-    printLeaderboard(recie, numofplayer);
+    // // Highest Score Record Lookup:
+    // recie = highScore(&numofplayer);
+    // printLeaderboard(recie, numofplayer);
     
-    // Recent Matches & Filter by Date:
-    numofplayer;
-    recie = highScore(&numofplayer);
-    printLeaderboard(recie, numofplayer);
+    // // Recent Matches & Filter by Date:
+    // recie = highScore(&numofplayer);
+    // printLeaderboard(recie, numofplayer);
 
     return ;
 }
