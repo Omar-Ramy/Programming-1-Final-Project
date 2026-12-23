@@ -11,6 +11,7 @@ typedef struct
     int draw;
     int MatchesPlayed;
     char * matchHistory;
+    int age;//only used for display
     /* data */
 } prof;
 
