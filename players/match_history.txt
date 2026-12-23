@@ -1,4 +1,4 @@
-4
+5
 Game ID: 1902
 TIMESTAMP: 2026-12-22 06:26:29
 Mode: PVC
@@ -31,3 +31,11 @@ Player_1_Score: 0
 Player_2_Name: Computer
 Player_2_Score: 1
 Player 1 Win!
+Game ID: 2382
+TIMESTAMP: 2026-12-23 00:17:55
+Mode: PVP
+Player_1_Name: 
+Player_1_Score: 250
+Player_2_Name: 
+Player_2_Score: 0
+Draw! !
