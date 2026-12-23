@@ -1,5 +1,7 @@
 #ifndef DISPLAY_FUNCTIONS_H
 #define DISPLAY_FUNCTIONS_H
+#include "variables.h"
+#include "Leaderboard_Query.h"
 
 #define UP 72
 #define DOWN 80
@@ -33,6 +35,6 @@ int askAge(const char *prompt);
 // Screens
 void introScreen();
 int choose();
-void printLeaderboard();
+void printLeaderboard(prof *recieve,int numofplayer);
 
 #endif

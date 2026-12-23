@@ -17,26 +17,32 @@ void optionPvP(int id, int isLoaded)
     
     char name1[INPUT_MAX + 1], name2[INPUT_MAX + 1];
 
-    askName(name1, "Enter Name 1: ", NULL);
-    askName(name2, "Enter Name 2: ", name1);
-    int age1 = askAge("Enter Age 1: ");
-    int age2 = askAge("Enter Age 2: ");
-    clearScreen();
-
-    pl[0] = (player){"", age1, 0, 0, 0, 'X'};
-    snprintf(pl[0].name, sizeof pl[0].name, "%s", name1);
-
-    pl[1] = (player){"", age2, 0, 0, 0, 'O'};
-    snprintf(pl[1].name, sizeof pl[1].name, "%s", name2);
+   
     int move;
     int round;
     
     if (!isLoaded){ 
         initBoard(&bd[0]);
         id = generateID();
+         askName(name1, "Enter Name 1: ", NULL);
+        askName(name2, "Enter Name 2: ", name1);
+        int age1 = askAge("Enter Age 1: ");
+        int age2 = askAge("Enter Age 2: ");
+        clearScreen();
+
+        pl[0] = (player){"", age1, 0, 0, 0, 'X'};
+        snprintf(pl[0].name, sizeof pl[0].name, "%s", name1);
+
+        pl[1] = (player){"", age2, 0, 0, 0, 'O'};
+        snprintf(pl[1].name, sizeof pl[1].name, "%s", name2);
+
         round = 0;
-    }
-    else round = bd[0].turn;
+        }
+        else {
+            round = bd[0].turn;
+            pl[0].symbol = 'X';
+            pl[1].symbol = 'O';
+        }
 
     printFullBoard(bd[0], id, pl[0], pl[1], 0);
     printf("\nRound: %d", round);
@@ -145,11 +151,65 @@ void optionPvC(int id, int isLoaded)
 }
 void optionLoadGame() 
 {
-    
+    clearScreen();
 
-    loadGame(9206);
-    if(pl[1].playerType == 1) optionPvC(9206, 1);
-    else optionPvP(1111, 1);
+    char *str = loadgameMenuData();
+    if(strcmp(str, "No saved games found!") == 0){
+        Alert("No saved games found!");
+        return;
+    }
+
+    // Making Array of IDs
+    int *Ids = NULL;
+    size_t count = 0;
+    size_t capacity = 0;
+
+    char *token = strtok(str, ",");
+    while (token != NULL) {
+        if (count == capacity) {
+            size_t new_cap = capacity == 0 ? 8 : capacity * 2;
+            int *tmp = realloc(Ids, new_cap * sizeof(*Ids));
+            if (tmp == NULL) {
+                Alert("realloc Error");
+                free(Ids);
+                return;
+            }
+            Ids = tmp;
+            capacity = new_cap;
+        }
+        Ids[count++] = atoi(token);
+        token = strtok(NULL, ",");
+    }
+
+    char input[INPUT_MAX+1];
+    uniInput(input, "Enter Game ID");
+    
+    // check if input is number
+    for (int i = 0; input[i]; i++) {
+        if (!isdigit((unsigned char)input[i])) {
+            Alert("not a number");
+            return;
+        }
+    }
+
+    int target = atoi(input);
+    for (int i = 0; i < (int)count; i++) {
+        if (Ids[i] == target) {
+            loadGame(target);
+            if(pl[1].playerType == 1) optionPvC(target, 1);
+            else optionPvP(target, 1);
+            return;
+        }
+    }
+
+    Alert("not found");
+
+
+    free(str);
+    free(Ids);
+    // loadGame(9206);
+    // if(pl[1].playerType == 1) optionPvC(9206, 1);
+    // else optionPvP(1111, 1);
     return ;
 }
 void optionLeaderboard() 
