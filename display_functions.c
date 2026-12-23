@@ -5,13 +5,7 @@
 #include "display_functions.h"
 #include "variables.h"
 #include "Leaderboard_Query.h"
-#define UP 72
-#define DOWN 80
-#define LEFT 75
-#define RIGHT 77
-#define ENTER 13
-#define BTN_WIDTH 20
-#define BTN_HEIGHT 5
+
 
 
 void clearScreen() {
@@ -152,7 +146,6 @@ void drawBorder(int x, int y, int w){
     for (int i = 0; i < w - 2; i++) putchar('-');
     putchar('+');
 }
-
 
 void printLeaderboard(prof *recieve,int numofplayer){
     int c;
@@ -335,6 +328,118 @@ void makebutton(int row,int col,char *data,int isSelected)
 
 
 
+}
+
+char *uniInput(char *input, const char *prompt){
+    int w    = INPUT_MAX + 4;      // "| " + field + " |"
+    int plen = strlen(prompt);
+
+    int cols, rows;
+    getScreenSize(&cols, &rows);
+
+
+    //Centering Coordinates and Stuff
+    int x  = (cols - w) / 2 + 1;        
+    int px = (cols - plen) / 2 + 1;     
+    int y  = (rows - 4) / 2 + 1;        
+    if (x  < 1) x  = 1;
+    if (px < 1) px = 1;
+    if (y  < 1) y  = 1;
+
+    // prompt above the box
+    moveCursor(px, y);
+    printf("%s", prompt);
+
+    // the box
+    drawBorder(x, y + 1, w);
+    moveCursor(x, y + 2);
+    printf("| %-*s |", INPUT_MAX, "");
+    drawBorder(x, y + 3, w);
+
+    // typing
+    int len = 0, c;
+    input[0] = '\0';
+    moveCursor(x + 2, y + 2);
+    showCursor();
+    fflush(stdout);
+
+    while (1) {
+        c = _getch();
+
+        if (c == 0 || c == 224) {        // arrow / function key: skip its second code
+            _getch();
+            continue;
+        }
+        if (c == ENTER) break;
+
+        if (c == 8) {                    // backspace handling
+            if (len > 0) {
+                len--;
+                input[len] = '\0';
+                moveCursor(x + 2 + len, y + 2);
+                putchar(' ');
+                moveCursor(x + 2 + len, y + 2);
+            }
+        }
+        else if (c >= 32 && c <= 126 && len < INPUT_MAX) {   // normal character that still fits
+            input[len++] = (char)c;
+            input[len] = '\0';
+            putchar(c);
+        }
+        fflush(stdout);
+    }
+
+    hideCursor();
+    return input;
+}
+
+int isValidName(const char *s){
+    int letters = 0;
+    for (int i = 0; s[i]; i++) {
+        if (isalpha((unsigned char)s[i])) letters++;
+        else if (s[i] != ' ') return 0;      // only letters and spaces allowed
+    }
+    return letters > 0;                       // rejects empty or spaces-only names
+}
+
+int isValidAge(const char *s){
+    int len = strlen(s);
+    if (len == 0 || len > 3) return 0;
+    for (int i = 0; i < len; i++)
+        if (!isdigit((unsigned char)s[i])) return 0;   // digits only
+    int age = atoi(s);
+    return age >= MIN_AGE && age <= MAX_AGE;
+}
+
+void askName(char *out, const char *prompt, const char *notSame){
+    while (1) {
+        clearScreen();
+        uniInput(out, prompt);
+
+        clearScreen();                        // so the alert doesn't overlap the input box
+        if (!isValidName(out)) {
+            Alert("Invalid name!\nUse letters and spaces only.");
+        } else if (notSame && _stricmp(out, notSame) == 0) {
+            Alert("Invalid name!\nBoth players must have different names.");
+        } else {
+            return;
+        }
+        _getch();                             // keep the alert up until a key is pressed
+    }
+}
+
+int askAge(const char *prompt){
+    char buf[INPUT_MAX + 1];
+    while (1) {
+        clearScreen();
+        uniInput(buf, prompt);
+
+        if (isValidAge(buf)) return atoi(buf);
+
+        clearScreen();
+        Alert("Invalid age!\nEnter a number from 1 to 120.");
+        _getch();
+    }
 }
 
 

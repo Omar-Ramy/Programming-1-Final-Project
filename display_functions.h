@@ -1,28 +1,38 @@
 #ifndef DISPLAY_FUNCTIONS_H
 #define DISPLAY_FUNCTIONS_H
 
-// Intital Display Functions
-void setInitialWindowSize();
-void introScreen();
-void getScreenSize(int *cols, int *rows);
-void setInitialWindowSize();
-void introScreen();
-int choose();
+#define UP 72
+#define DOWN 80
+#define LEFT 75
+#define RIGHT 77
+#define ENTER 13
+#define BTN_WIDTH 20
+#define BTN_HEIGHT 5
+#define INPUT_MAX 199   // most characters the user can type
+#define MIN_AGE 1
+#define MAX_AGE 120
 
-void drawBorder(int x, int y, int w);
+// Terminal helpers
 void clearScreen();
 void moveCursor(int x, int y);
 void hideCursor();
 void showCursor();
-void Alert(const char *str);
-void printLeaderboard();
-
-
-// Intital Display Functions
+void getScreenSize(int *cols, int *rows);
 void setInitialWindowSize();
-void introScreen();
-void makebutton(int row,int col,char *data,int isSelected);
-int choose();
 
+// Drawing helpers
+void drawBorder(int x, int y, int w);
+void makebutton(int row, int col, char *data, int isSelected);
+void Alert(const char *str);
+char *uniInput(char *input, const char *prompt); // Usage: char name[INPUT_MAX + 1]; uniInput(name, "Enter Name");
+int isValidName(const char *s);
+int isValidAge(const char *s);
+void askName(char *out, const char *prompt, const char *notSame);
+int askAge(const char *prompt);
+
+// Screens
+void introScreen();
+int choose();
+void printLeaderboard();
 
 #endif

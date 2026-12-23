@@ -15,8 +15,19 @@ void optionPvP(int id, int isLoaded)
 { 
     clearScreen();
     
-    pl[0] = (player){"Deyaa",19,0,0,0,'X'};
-    pl[1] = (player){"Farouk",19,0,0,0,'O'};
+    char name1[INPUT_MAX + 1], name2[INPUT_MAX + 1];
+
+    askName(name1, "Enter Name 1: ", NULL);
+    askName(name2, "Enter Name 2: ", name1);
+    int age1 = askAge("Enter Age 1: ");
+    int age2 = askAge("Enter Age 2: ");
+    clearScreen();
+
+    pl[0] = (player){"", age1, 0, 0, 0, 'X'};
+    snprintf(pl[0].name, sizeof pl[0].name, "%s", name1);
+
+    pl[1] = (player){"", age2, 0, 0, 0, 'O'};
+    snprintf(pl[1].name, sizeof pl[1].name, "%s", name2);
     int move;
     int round;
     
