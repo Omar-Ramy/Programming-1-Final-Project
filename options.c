@@ -16,7 +16,7 @@ void optionPvP(int id, int isLoaded)
     
     pl[0] = (player){"Deyaa",19,0,0,0,'X'};
     pl[1] = (player){"Farouk",19,0,0,0,'O'};
-    int move, loadedRound = 0;
+    int move;
     int round;
     
     if (!isLoaded){ 
@@ -33,10 +33,10 @@ void optionPvP(int id, int isLoaded)
         switch (move)
         {
             case 'u':
-                if(!undoMove()) {round--; loadedRound--;}
+                if(!undoMove()) round--;
                 break;
             case 'r':
-                if(!redoMove()) {round++; loadedRound++;}
+                if(!redoMove()) round++;
                 break;
             case 'n':
                 restart_game();
@@ -47,20 +47,11 @@ void optionPvP(int id, int isLoaded)
                 saveGame(id);
                 break;
             default:
-                if(isLoaded){
-                    if(!makeMove((turnPos.currMove%2)?pl[0]:pl[1], &bd[turnPos.currMove], move)){
-                        loadedRound++;
-                        round++;
-                    }
-                }
-                else{
-                     if(!makeMove((turnPos.currMove%2)?pl[0]:pl[1], &bd[turnPos.currMove], move)) round++;
-                }
+                if(!makeMove((turnPos.currMove%2)?pl[0]:pl[1], &bd[turnPos.currMove], move)) round++;
                 break;
         }
         clearScreen();
         printFullBoard(bd[turnPos.currMove], id, pl[0], pl[1], 0);
-        
 
         if(round==42){
             saveMatch(id);
