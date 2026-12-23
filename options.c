@@ -36,6 +36,7 @@ void optionPvP(int id, int isLoaded)
         pl[1] = (player){"", age2, 0, 0, 0, 'O'};
         snprintf(pl[1].name, sizeof pl[1].name, "%s", name2);
 
+         bd[0].turn = 0;
         round = 0;
         }
     else {
