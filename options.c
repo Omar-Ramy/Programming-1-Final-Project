@@ -81,7 +81,14 @@ void optionPvC(int id, int isLoaded)
 { 
     clearScreen();
     
-    pl[0] = (player){"Deyaa",19,0,0,0,'X'};
+     char name1[INPUT_MAX + 1];
+
+    askName(name1, "Enter Name 1: ", NULL);
+    int age1 = askAge("Enter Age 1: ");
+    clearScreen();
+
+    pl[0] = (player){"", age1, 0, 0, 0, 'X'};
+    snprintf(pl[0].name, sizeof pl[0].name, "%s", name1);
     pl[1] = (player){"Computer",99999,1,0,0,'O'};
     int move;
     int round;
@@ -114,8 +121,10 @@ void optionPvC(int id, int isLoaded)
                 saveGame(id);
                 break;
             default:
-                if(!makeMove(pl[0], &bd[turnPos.currMove], move)) round+=2;
-                computer_move(pl[1], &bd[turnPos.currMove]);
+                if(!makeMove(pl[0], &bd[turnPos.currMove], move)){ 
+                    round+=2;
+                    computer_move(pl[1], &bd[turnPos.currMove]);
+                }
                 break;
         }
         clearScreen();
