@@ -5,6 +5,7 @@
 #include "variables.h"
 #include "game_logic.h"
 #include "connect4board.h"
+#include "save.h"
 
 int redoCredit = 0;
 
@@ -188,8 +189,7 @@ int is_board_full(board *b)
             return 0;
         }
     }
-    // saves game when board is full
-    int saveMatch(int gameID);
+
     return 1;
 }
 
