@@ -10,18 +10,16 @@
 #include "display_functions.h"
 #include "options.h"
 
-void optionPvP(int id) 
+void optionPvP(int id, int isLoaded) 
 { 
     clearScreen();
     
     pl[0] = (player){"Deyaa",19,0,0,0,'X'};
     pl[1] = (player){"Farouk",19,0,0,0,'O'};
-    int move;
+    int move, loadedRound = 0;
     int round;
-
-
     
-    if (id == 0){ 
+    if (!isLoaded){ 
         initBoard(&bd[0]);
         id = generateID();
         round = 0;
@@ -35,26 +33,34 @@ void optionPvP(int id)
         switch (move)
         {
             case 'u':
-                if(!undoMove()) round--;
+                if(!undoMove()) {round--; loadedRound--;}
                 break;
             case 'r':
-                if(!redoMove()) round++;
+                if(!redoMove()) {round++; loadedRound++;}
                 break;
             case 'n':
                 restart_game();
                 round = 0;
+                isLoaded=0;
                 break;
             case 's':
                 saveGame(id);
                 break;
             default:
-                if(!makeMove((round%2)?pl[0]:pl[1], &bd[round], move)) round++;
+                if(isLoaded){
+                    if(!makeMove((turnPos.currMove%2)?pl[0]:pl[1], &bd[turnPos.currMove], move)){
+                        loadedRound++;
+                        round++;
+                    }
+                }
+                else{
+                     if(!makeMove((turnPos.currMove%2)?pl[0]:pl[1], &bd[turnPos.currMove], move)) round++;
+                }
                 break;
         }
         clearScreen();
         printFullBoard(bd[turnPos.currMove], id, pl[0], pl[1], 0);
-
-        bd[turnPos.currMove].turn = round;
+        
 
         if(round==42){
             saveMatch(id);
@@ -64,6 +70,7 @@ void optionPvP(int id)
         
         printf("\nRound: %d", round);
     }
+    restart_game();
     return ;
 }
 void optionPvC() 
@@ -74,7 +81,7 @@ void optionPvC()
 void optionLoadGame() 
 { 
     loadGame(6072);
-    optionPvP(6072);
+    optionPvP(6072, 1);
     return ;
 }
 void optionLeaderboard() 

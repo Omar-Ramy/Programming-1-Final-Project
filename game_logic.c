@@ -210,7 +210,7 @@ int computer_move(player comp, board *b)
 
     } while (b->board[0][col] != ' ');
 
-    return makeMove(comp, b, col + 1);
+    return makeMove(comp, b, col + '1');
 }
 
 void checkwin()

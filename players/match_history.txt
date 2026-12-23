@@ -1,5 +1,5 @@
-4
-Game ID: 1902
+5
+ame ID: 1902
 TIMESTAMP: 2025-12-22 06:26:29
 Mode: PVC
 Player_1_Name: Dodo
@@ -31,3 +31,11 @@ Player_1_Score: 0
 Player_2_Name: Computer
 Player_2_Score: 1
 Player 1 Win!
+Game ID: 6072
+TIMESTAMP: 2026-12-23 15:43:01
+Mode: PVP
+Player_1_Name: Deyaa
+Player_1_Score: 100
+Player_2_Name: Farouk
+Player_2_Score: 100
+Draw! !
