@@ -188,6 +188,8 @@ int is_board_full(board *b)
             return 0;
         }
     }
+    // saves game when board is full
+    int saveMatch(int gameID);
     return 1;
 }
 
