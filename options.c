@@ -136,6 +136,7 @@ void optionPvC(int id, int isLoaded)
 }
 void optionLoadGame() 
 {
+
     loadGame(9206);
     if(pl[1].playerType == 1) optionPvC(9206, 1);
     else optionPvP(1111, 1);
@@ -167,6 +168,72 @@ void optionLeaderboard()
 }
 void optionRules()
 { 
+    const char *lines[] = {
+        "#GAMEPLAY",
+        "Two players take turns dropping their pieces into one of the seven",
+        "columns. X is Player 1 and O is Player 2 or the Computer. Gravity",
+        "pulls each piece down to the lowest empty cell in that column.",
+        "",
+        "#THE MATCH",
+        "The game does not stop at the first four-in-a-row. It continues",
+        "until all 42 cells are filled (or until you save, restart or quit).",
+        "The player with the highest total score wins, and the result is",
+        "recorded on the Leaderboard.",
+        "",
+        "#SCORING",
+        "Connect 4, 5 or 6 identical pieces in a row (horizontal, vertical",
+        "or diagonal) to earn points:",
+        "  4 in a row = 100 pts   5 in a row = 150 pts   6 in a row = 200 pts",
+        "",
+        "#CONTROLS",
+        "[1-7] Drop | [U] Undo | [R] Redo | [N] Restart | [S] Save | [Q] Quit"
+    };
+    int n = sizeof lines / sizeof lines[0];
+    int textW = 70;
+    int boxW  = textW + 4;
+
+    int cols, rows;
+    getScreenSize(&cols, &rows);
+
+
+    // Centering Stuff AGAIN
+    int x = (cols - boxW) / 2 + 1;
+    int y = (rows - (n + 5)) / 2 + 1;
+    if (x < 1) x = 1;
+    if (y < 1) y = 1;
+
+    hideCursor();
+    clearScreen();
+
+    // title
+    moveCursor((cols - 23) / 2 + 1, y);
+    printf(YELLOW "CONNECT 4 - HOW TO PLAY" RESET);
+
+    // top border
+    printf(RED);
+    drawBorder(x, y + 1, boxW);
+    printf(RESET);
+
+    // text rows
+    for (int i = 0; i < n; i++) {
+        moveCursor(x, y + 2 + i);
+        printf(RED "|" RESET " ");
+        if (lines[i][0] == '#') printf(YELLOW "%-*s" RESET, textW, lines[i] + 1);
+        else                    printf("%-*s", textW, lines[i]);
+        printf(" " RED "|" RESET);
+    }
+
+    // bottom border
+    printf(RED);
+    drawBorder(x, y + 2 + n, boxW);
+    printf(RESET);
+
+    // prompt
+    moveCursor((cols - 24) / 2 + 1, y + 4 + n);
+    printf(GREEN "Press any key to go back" RESET);
+    fflush(stdout);
+
+    _getch();
     
     return ;
 }
