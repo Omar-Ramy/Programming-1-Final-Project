@@ -14,6 +14,11 @@
 #define MIN_AGE 1
 #define MAX_AGE 120
 
+typedef struct {
+    int  id, s1, s2;
+    char when[24], mode[8], p1[64], p2[64], result[16];
+} MatchRow;
+
 // Terminal helpers
 void clearScreen();
 void moveCursor(int x, int y);
@@ -32,10 +37,17 @@ int isValidAge(const char *s);
 void askName(char *out, const char *prompt, const char *notSame);
 int askAge(const char *prompt);
 
+
 // Screens
 void introScreen();
 int choose();
 void printLeaderboard(prof *recieve,int numofplayer);
 int chooseLeaderboard();
+
+
+//LeaderBoard Functions 
+void takeLine(const char **p, char *out, size_t size);
+MatchRow *parseMatches(const char *data, int *count);
+int printMatches(const char *header, const char *data, int canFilter);
 
 #endif

@@ -11,5 +11,9 @@ void optionLoadGame();      // Opens Loading Game Options
 void optionLeaderboard();   // Opens LeaderBoard Options
 void optionRules();         // Opens Rules Page
 
+//Leaderboard Options
+
+void optionSearchPlayer();
+
 
 #endif

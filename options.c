@@ -233,15 +233,13 @@ void optionLeaderboard()
     while((flag=chooseLeaderboard())){
         switch(flag){
             case 1:             // Top Players Leaderboard Display
-                
                 recie = highScore(&numofplayer);
                 printLeaderboard(recie, numofplayer);
                 free(recie);
-                return;
 
                 break; 
             case 2:             // Search by Player Name (Profile & Match History)
-                
+                optionSearchPlayer();
                 /*Code Here*/            
             
                 break; 
@@ -331,6 +329,34 @@ void optionRules()
     _getch();
     
     return ;
+}
+
+// Search by Player Name (Profile & Match History)
+void optionSearchPlayer()
+{
+    char name[INPUT_MAX + 1];
+    clearScreen();
+    uniInput(name, "Enter player name:");
+
+    if (!isValidName(name)) {
+        clearScreen();
+        Alert("Invalid name!\nUse letters and spaces only.");
+        return;
+    }
+
+    prof p;
+    if (searchPlayer(name, &p) != 0) {
+        clearScreen();
+        Alert("Player not found!");
+        return;
+    }
+
+    char header[400];
+    snprintf(header, sizeof header, "%s (Age: %d)\nHighest Score: %d | Matches: %d | W-L-D: %d-%d-%d",
+             p.playerName, p.age, p.highestScore, p.MatchesPlayed, p.win, p.lose, p.draw);
+
+    printMatches(header, p.matchHistory, 0);
+    free(p.matchHistory);
 }
 
 #include "variables.h"

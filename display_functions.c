@@ -456,7 +456,149 @@ int chooseLeaderboard(){
         4 -> Recent Matches & Filter by Date:
     */
    
-    return 1;
+    return 2;
 }
 
+// Scrollable table of matches. data = text with 8 lines per match (from searchPlayer / fetchGamesSorted).
+// header = title lines shown above the table (separate lines with '\n').
+// Returns 1 if canFilter is set and the user pressed F, otherwise 0 when the user goes back.
+int printMatches(const char *header, const char *data, int canFilter){
+    int count = 0;
+    MatchRow *m = parseMatches(data, &count);
+
+    int cols, rows;
+    getScreenSize(&cols, &rows);
+
+    int nameW = 8;                                   // at least as wide as "Player 1"
+    for (int i = 0; i < count; i++) {
+        int a = strlen(m[i].p1), b = strlen(m[i].p2);
+        if (a > nameW) nameW = a;
+        if (b > nameW) nameW = b;
+    }
+    if (nameW > 14) nameW = 14;                      // longer names are cut so the table fits
+    int boxW = 77 + 2 * nameW;
+
+    int h = 1;                                       // number of header lines
+    for (const char *q = header; *q; q++)
+        if (*q == '\n') h++;
+
+    int view = count > 0 ? count : 1;                // table rows shown at once
+    if (view > rows - (h + 7)) view = rows - (h + 7);
+    if (view < 1) view = 1;
+
+    int x = (cols - boxW) / 2 + 1;
+    int y = (rows - (h + view + 6)) / 2 + 1;
+    if (x < 1) x = 1;
+    if (y < 1) y = 1;
+
+    int top = 0, result = 0;
+    hideCursor();
+    clearScreen();
+
+    const char *p = header;
+    for (int i = 0; i < h; i++) {
+        char line[200];
+        takeLine(&p, line, sizeof line);
+        int hx = (cols - (int)strlen(line)) / 2 + 1;
+        if (hx < 1) hx = 1;
+        moveCursor(hx, y + i);
+        printf(YELLOW "%s" RESET, line);
+    }
+
+    drawBorder(x, y + h, boxW);
+    moveCursor(x, y + h + 1);
+    printf("| %-7s | %-19s | %-4s | %-*s | %-5s | %-*s | %-5s | %-12s |","Game ID", "Date & Time", "Mode", nameW, "Player 1", "Score", nameW, "Player 2", "Score", "Result");
+    drawBorder(x, y + h + 2, boxW);
+    drawBorder(x, y + h + 3 + view, boxW);
+
+    while (1) {
+        for (int i = 0; i < view; i++) {
+            moveCursor(x, y + h + 3 + i);
+            if (count == 0) {
+                printf("| %-*s |", boxW - 4, i == 0 ? "No matches found" : "");
+            } else {
+                const MatchRow *r = &m[top + i];
+                char idStr[16];
+                snprintf(idStr, sizeof idStr, "#%d", r->id);
+                printf("| %-7s | %-19s | %-4s | %-*.*s | %-5d | %-*.*s | %-5d | %-12s |",
+                       idStr, r->when, r->mode, nameW, nameW, r->p1, r->s1,
+                       nameW, nameW, r->p2, r->s2, r->result);
+            }
+        }
+
+        char hint[100];
+        int len = 0;
+        if (count > view)
+            len = snprintf(hint, sizeof hint, "Rows %d-%d of %d | Up/Down: scroll | ", top + 1, top + view, count);
+        snprintf(hint + len, sizeof hint - len, "%s[Q] Back", canFilter ? "[F] Filter by date | " : "");
+        int pad = (boxW - (int)strlen(hint)) / 2;
+        if (pad < 0) pad = 0;
+        moveCursor(x, y + h + 5 + view);
+        printf("%*s%-*s", pad, "", boxW - pad, hint);
+        fflush(stdout);
+
+        int c = _getch();
+        if (c == 0 || c == 224) {                    
+            c = _getch();
+            if      (c == UP)   top--;
+            else if (c == DOWN) top++;
+            else if (c == 73)   top -= view;         
+            else if (c == 81)   top += view;         
+            if (top > count - view) top = count - view;
+            if (top < 0) top = 0;
+        } else {
+            c = tolower(c);
+            if (c == 'q' || c == ENTER) break;
+            if (c == 'f' && canFilter) { result = 1; break; }
+        }
+    }
+
+    free(m);
+    return result;
+}
+
+// turns the text from the query functions (8 lines per match) into an array of MatchRow
+MatchRow *parseMatches(const char *data, int *count){
+    *count = 0;
+    if (data == NULL) return NULL;
+
+    int lines = 0;
+    for (const char *q = data; *q; q++)
+        if (*q == '\n') lines++;
+    if (lines < 8) return NULL;                 // No Matches Found
+
+    MatchRow *m = malloc((lines / 8) * sizeof *m);
+    if (m == NULL) return NULL;
+
+    const char *p = data;
+    char l[8][300];
+    for (int i = 0; i < lines / 8; i++) {
+        for (int j = 0; j < 8; j++) takeLine(&p, l[j], sizeof l[j]);
+
+        memset(&m[i], 0, sizeof m[i]);
+        sscanf(l[0], "Game ID: %d", &m[i].id);
+        sscanf(l[1], "TIMESTAMP: %23[^\n]", m[i].when);
+        sscanf(l[2], "Mode: %7s", m[i].mode);
+        sscanf(l[3], "Player_1_Name: %63[^\n]", m[i].p1);
+        sscanf(l[4], "Player_1_Score: %d", &m[i].s1);
+        sscanf(l[5], "Player_2_Name: %63[^\n]", m[i].p2);
+        sscanf(l[6], "Player_2_Score: %d", &m[i].s2);
+        if      (strstr(l[7], "Draw"))     strcpy(m[i].result, "Draw");
+        else if (strstr(l[7], "Player 1")) strcpy(m[i].result, "Player 1 Win");
+        else if (strstr(l[7], "Player 2")) strcpy(m[i].result, "Player 2 Win");
+    }
+    *count = lines / 8;
+    return m;
+}
+
+// copies one line of text (without the '\n') into out and moves *p to the start of the next line
+void takeLine(const char **p, char *out, size_t size){
+    size_t n = 0;
+    while (**p && **p != '\n') {
+        if (n + 1 < size) out[n++] = **p;
+        (*p)++;
+    }
+    out[n] = '\0';
+    if (**p == '\n') (*p)++;
+}
 
