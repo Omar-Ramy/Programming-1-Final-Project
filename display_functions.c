@@ -443,3 +443,20 @@ int askAge(const char *prompt){
 }
 
 
+int chooseLeaderboard(){
+
+    /*To Do For Farouk
+        prints the 4 button for the leaderboard selection like the choose() function
+        and returns int for the chosen option
+
+        Options:
+        1 -> Top Players Leaderboard Display
+        2 -> Search by Player Name (Profile & Match History)
+        3 -> Highest Score Record Lookup
+        4 -> Recent Matches & Filter by Date:
+    */
+   
+    return 1;
+}
+
+

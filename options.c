@@ -207,35 +207,44 @@ void optionLoadGame()
 
     free(str);
     free(Ids);
-    // loadGame(9206);
-    // if(pl[1].playerType == 1) optionPvC(9206, 1);
-    // else optionPvP(1111, 1);
-    return ;
+    return;
 }
 void optionLeaderboard() 
 { 
     int numofplayer = 0;
     prof *recie = NULL;
 
-    
-    // Top Players Leaderboard Display
-    recie = highScore(&numofplayer);
-    printLeaderboard(recie, numofplayer);
+    int flag = 0;
 
-    // // Search by Player Name (Profile & Match History):
-    //  searchPlayer(char * playerName , prof * returnData);
-    // recie = highScore(&numofplayer);
-    // printLeaderboard(recie, numofplayer);
+    while((flag=chooseLeaderboard())){
+        switch(flag){
+            case 1:             // Top Players Leaderboard Display
+                
+                recie = highScore(&numofplayer);
+                printLeaderboard(recie, numofplayer);
+                return;
 
-    // // Highest Score Record Lookup:
-    // recie = highScore(&numofplayer);
-    // printLeaderboard(recie, numofplayer);
-    
-    // // Recent Matches & Filter by Date:
-    // recie = highScore(&numofplayer);
-    // printLeaderboard(recie, numofplayer);
+                break; 
+            case 2:             // Search by Player Name (Profile & Match History)
+                
+                /*Code Here*/            
+            
+                break; 
+            case 3:              // Highest Score Record Lookup
+                       
+                /*Code Here*/ 
 
-    return ;
+                break; 
+            case 4:              // Recent Matches & Filter by Date:
+                   
+                /*Code Here*/ 
+
+                break; 
+            default: break;
+        }
+    }
+
+    return;
 }
 void optionRules()
 { 

@@ -36,5 +36,6 @@ int askAge(const char *prompt);
 void introScreen();
 int choose();
 void printLeaderboard(prof *recieve,int numofplayer);
+int chooseLeaderboard();
 
 #endif
