@@ -124,9 +124,10 @@ void optionPvC(int id, int isLoaded)
     return ;
 }
 void optionLoadGame() 
-{ 
+{
     loadGame(9206);
-    optionPvC(9206, 1);
+    if(pl[1].playerType == 1) optionPvC(9206, 1);
+    else optionPvP(1111, 1);
     return ;
 }
 void optionLeaderboard() 
