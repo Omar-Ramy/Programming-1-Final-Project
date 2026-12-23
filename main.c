@@ -67,6 +67,17 @@ int main()
     // HighestData * test;
     // char nameTest[] = "Dodo";
     // test = highestGame(nameTest);
+
+    //free(test);
+    //HighestData * test;
+    //char nameTest[] = "Dodo";
+    //test = highestGame(nameTest);
+    //free(test);
+
+    //char * test = fecthGamesSorted(2026,11,11);
+    //printf("%s" , test);
+    loadGame(1903);
+    printBoard(bd[0].board);
     // free(test);
 
     

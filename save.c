@@ -45,7 +45,7 @@ int generateID(){
 
         }
     }
-    printf("Id generated %d" , newID);
+    //printf("Id generated %d" , newID);
     fseek(idfp , 0 , SEEK_END);
     fprintf(idfp , "%d," , newID);
     rewind(idfp);
@@ -67,7 +67,7 @@ int saveGame(int gameID){
     FILE * fp = fopen(filename , "w+");
     if (fp == NULL)
     {
-        printf("Fatal Error saving.....");
+        printf("Fatal Error saving....Failed to create Game file.....");
         return -1;
     }
 
@@ -191,7 +191,7 @@ int loadGame(int gameID){
     FILE * gamefp = fopen(filename , "r+");
     if(gamefp == NULL)
        {
-        printf("Error Opening File");
+        printf("Error Opening Game File....");
         return -1;
        }
     
@@ -203,9 +203,28 @@ int loadGame(int gameID){
     fscanf(gamefp , " Player_1_Score: %d\n" , &pl[0].score);
     fscanf(gamefp , " Player_2_Name: %200[^\n]\n" , pl[1].name);
     fscanf(gamefp , " Player_2_Score: %d\n" , &pl[1].score);
+    char tempBoardElement;
     for (int i = 0; i < 6; i++)
     {
-        fscanf(gamefp , "%c\t%c\t%c\t%c\t%c\t%c\t%c\t\n" , &bd[0].board[i][0], &bd[0].board[i][1], &bd[0].board[i][2], &bd[0].board[i][3], &bd[0].board[i][4], &bd[0].board[i][5], &bd[0].board[i][6]);
+        for (int j = 0; j < 7; j++)
+        {
+            if (j < 6)
+            {
+                fscanf(gamefp , "%c\t" , &tempBoardElement);
+            }
+            else
+                fscanf(gamefp , "%c\t\n" , &tempBoardElement);
+            
+            if (tempBoardElement == '.')
+            {
+                bd[0].board[i][j] = ' ';
+            }
+            else
+                bd[0].board[i][j] = tempBoardElement;
+            
+        }
+        
+        //fscanf(gamefp , "%c\t%c\t%c\t%c\t%c\t%c\t%c\t\n" , &bd[0].board[i][0], &bd[0].board[i][1], &bd[0].board[i][2], &bd[0].board[i][3], &bd[0].board[i][4], &bd[0].board[i][5], &bd[0].board[i][6]);
     }
  
 
