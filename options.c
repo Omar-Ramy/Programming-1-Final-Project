@@ -145,6 +145,7 @@ void optionPvC(int id, int isLoaded)
 }
 void optionLoadGame() 
 {
+    
 
     loadGame(9206);
     if(pl[1].playerType == 1) optionPvC(9206, 1);
@@ -162,6 +163,7 @@ void optionLeaderboard()
     printLeaderboard(recie, numofplayer);
 
     // // Search by Player Name (Profile & Match History):
+    //  searchPlayer(char * playerName , prof * returnData);
     // recie = highScore(&numofplayer);
     // printLeaderboard(recie, numofplayer);
 
