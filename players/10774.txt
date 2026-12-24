@@ -1,0 +1,14 @@
+Game ID: 10774
+Mode: PVP
+TIMESTAMP: 2026-12-23 22:04:04
+TURN: 12
+Player_1_Name: Mohamed Deyaa
+Player_1_Score: 450
+Player_2_Name: mostafa
+Player_2_Score: 450
+.	.	.	.	.	.	.	
+.	.	.	.	.	.	.	
+.	.	.	.	.	.	.	
+.	.	.	.	.	.	.	
+X	X	X	X	X	X	.	
+O	O	O	O	O	O	.	

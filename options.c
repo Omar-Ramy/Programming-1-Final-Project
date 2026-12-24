@@ -15,17 +15,35 @@ void optionPvP(int id, int isLoaded)
 { 
     clearScreen();
     
-    pl[0] = (player){"Deyaa",19,0,0,0,'X'};
-    pl[1] = (player){"Farouk",19,0,0,0,'O'};
+    char name1[INPUT_MAX + 1], name2[INPUT_MAX + 1];
+
+   
     int move;
     int round;
     
     if (!isLoaded){ 
         initBoard(&bd[0]);
         id = generateID();
+         askName(name1, "Enter Name 1: ", NULL);
+        askName(name2, "Enter Name 2: ", name1);
+        int age1 = askAge("Enter Age 1: ");
+        int age2 = askAge("Enter Age 2: ");
+        clearScreen();
+
+        pl[0] = (player){"", age1, 0, 0, 0, 'X'};
+        snprintf(pl[0].name, sizeof pl[0].name, "%s", name1);
+
+        pl[1] = (player){"", age2, 0, 0, 0, 'O'};
+        snprintf(pl[1].name, sizeof pl[1].name, "%s", name2);
+
+        bd[0].turn = 0;
         round = 0;
+        }
+    else {
+        round = bd[0].turn;
+        pl[0].symbol = 'X';
+        pl[1].symbol = 'O';
     }
-    else round = bd[0].turn;
 
     printFullBoard(bd[0], id, pl[0], pl[1], 0);
     printf("\nRound: %d", round);
@@ -48,16 +66,24 @@ void optionPvP(int id, int isLoaded)
                 saveGame(id);
                 break;
             default:
-                if(!makeMove((turnPos.currMove%2)?pl[0]:pl[1], &bd[turnPos.currMove], move)) round++;
+                if(!makeMove((turnPos.currMove%2)?pl[1]:pl[0], &bd[turnPos.currMove], move)) round++;
                 break;
         }
         clearScreen();
-        printFullBoard(bd[turnPos.currMove], id, pl[0], pl[1], 0);
         bd[turnPos.currMove].turn = round;
+        printFullBoard(bd[turnPos.currMove], id, pl[0], pl[1], 0);
+        
 
         if(round==42){
             saveMatch(id);
-            Alert("GG!");
+            deleteGame(id);
+            int s1 = bd[turnPos.currMove].scoreP1, s2 = bd[turnPos.currMove].scoreP2;
+            char msg[2 * INPUT_MAX + 80];
+            if (s1 > s2)      snprintf(msg, sizeof msg, "GAME OVER! Player 1 (%s) Wins!\n%d - %d", pl[0].name, s1, s2);
+            else if (s2 > s1) snprintf(msg, sizeof msg, "GAME OVER! Player 2 (%s) Wins!\n%d - %d", pl[1].name, s1, s2);
+            else              snprintf(msg, sizeof msg, "GAME OVER! It's a Draw!\n%d - %d", s1, s2);
+            Alert(msg);
+
             break;
         }
         
@@ -70,17 +96,28 @@ void optionPvC(int id, int isLoaded)
 { 
     clearScreen();
     
-    pl[0] = (player){"Deyaa",19,0,0,0,'X'};
-    pl[1] = (player){"Computer",99999,1,0,0,'O'};
     int move;
     int round;
-    
-    if (!isLoaded){ 
+   if (!isLoaded){
+        char name1[INPUT_MAX + 1];
+        askName(name1, "Enter Name 1: ", NULL);
+        int age1 = askAge("Enter Age 1: ");
+        clearScreen();
+
+        pl[0] = (player){"", age1, 0, 0, 0, 'X'};
+        snprintf(pl[0].name, sizeof pl[0].name, "%s", name1);
+        pl[1] = (player){"Computer", 99999, 1, 0, 0, 'O'};
+
         initBoard(&bd[0]);
         id = generateID();
+        bd[0].turn = 0;
         round = 0;
     }
-    else round = bd[0].turn;
+    else {
+        round = bd[0].turn;
+        pl[0].symbol = 'X';
+        pl[1].symbol = 'O';
+    }
 
     printFullBoard(bd[0], id, pl[0], pl[1], pl[1].playerType);
     printf("\nRound: %d", round);
@@ -103,18 +140,26 @@ void optionPvC(int id, int isLoaded)
                 saveGame(id);
                 break;
             default:
-                if(!makeMove(pl[0], &bd[turnPos.currMove], move)) round+=2;
-                computer_move(pl[1], &bd[turnPos.currMove]);
+                if(!makeMove(pl[0], &bd[turnPos.currMove], move)){ 
+                    round+=2;
+                    computer_move(pl[1], &bd[turnPos.currMove]);
+                }
                 break;
         }
         clearScreen();
-        printFullBoard(bd[turnPos.currMove], id, pl[0], pl[1], pl[1].playerType);
         bd[turnPos.currMove].turn = round;
+        printFullBoard(bd[turnPos.currMove], id, pl[0], pl[1], pl[1].playerType);
 
         if(round==42){
             saveMatch(id);
-            Alert("GG!");
-            _getch();
+
+            int s1 = bd[turnPos.currMove].scoreP1, s2 = bd[turnPos.currMove].scoreP2;
+            char msg[2 * INPUT_MAX + 80];
+            if (s1 > s2)      snprintf(msg, sizeof msg, "GAME OVER! Player 1 (%s) Wins!\n%d - %d", pl[0].name, s1, s2);
+            else if (s2 > s1) snprintf(msg, sizeof msg, "GAME OVER! Player 2 (%s) Wins!\n%d - %d", pl[1].name, s1, s2);
+            else              snprintf(msg, sizeof msg, "GAME OVER! It's a Draw!\n%d - %d", s1, s2);
+            Alert(msg);
+
             break;
         }
         
@@ -125,39 +170,249 @@ void optionPvC(int id, int isLoaded)
 }
 void optionLoadGame() 
 {
-    loadGame(9206);
-    if(pl[1].playerType == 1) optionPvC(9206, 1);
-    else optionPvP(1111, 1);
-    return ;
+    clearScreen();
+
+    char *str = loadgameMenuData();
+    if(strcmp(str, "No saved games found!") == 0){
+        Alert("No saved games found!");
+        return;
+    }
+
+    // Making Array of IDs
+    int *Ids = NULL;
+    int count = 0;
+    int capacity = 0;
+
+    char *token = strtok(str, ",");
+    while (token != NULL) {
+        if (count == capacity) {
+            int new_cap = capacity == 0 ? 8 : capacity * 2;
+            int *tmp = realloc(Ids, new_cap * sizeof(*Ids));
+            if (tmp == NULL) {
+                Alert("realloc Error");
+                free(Ids);
+                free(str);
+                return;
+            }
+            Ids = tmp;
+            capacity = new_cap;
+        }
+        Ids[count++] = atoi(token);
+        token = strtok(NULL, ",");
+    }
+
+    char input[INPUT_MAX + 1];
+    uniInput(input, "Enter Game ID");
+
+    int valid = strlen(input) > 0 && strlen(input) <= 9;   // 9 digits max, so atoi can't overflow
+    for (int i = 0; valid && input[i]; i++)
+        if (!isdigit((unsigned char)input[i])) valid = 0;
+
+    int target = valid ? atoi(input) : -1;
+    int found = 0;
+    for (int i = 0; i < (int)count; i++)
+        if (Ids[i] == target) found = 1;
+
+    free(str);
+    free(Ids);
+
+    if (!valid) { Alert("Enter a valid number!"); return; }
+    if (!found) { Alert("Game ID not found!");    return; }
+
+    int status = loadGame(target);
+    if (status == -1)
+    {
+        restart_game();
+    }
+    else{
+        if (pl[1].playerType == 1) optionPvC(target, 1);
+        else optionPvP(target, 1);
+    }
+    
+    return;
 }
 void optionLeaderboard() 
 { 
-    int numofplayer;
-    prof *recie;
+    int numofplayer = 0;
+    prof *recie = NULL;
 
-    
-    // Top Players Leaderboard Display
-    recie = highScore(&numofplayer);
-    printLeaderboard(recie, numofplayer);
+    int flag = 0;
 
-    // // Search by Player Name (Profile & Match History):
-    // recie = highScore(&numofplayer);
-    // printLeaderboard(recie, numofplayer);
+    while((flag=chooseLeaderboard()) != 0){
+        switch(flag){
+            case 1:             // Top Players Leaderboard Display
+                recie = highScore(&numofplayer);
+                printLeaderboard(recie, numofplayer);
+                //freeing stuff
+                for (int i = 0; i < numofplayer; i++) free(recie[i].matchHistory);
+                free(recie);
+                break; 
+            case 2:             // Search by Player Name (Profile & Match History)
+                optionSearchPlayer();
+                break; 
+            case 3:              // Highest Score Record Lookup
+                optionHighestScore(); 
+                break; 
+            case 4:              // Recent Matches & Filter by Date:
+                   
+                /*Code Here*/ 
 
-    // // Highest Score Record Lookup:
-    // recie = highScore(&numofplayer);
-    // printLeaderboard(recie, numofplayer);
-    
-    // // Recent Matches & Filter by Date:
-    // recie = highScore(&numofplayer);
-    // printLeaderboard(recie, numofplayer);
+                break; 
+            default: break;
+        }
+    }
 
-    return ;
+    return;
 }
 void optionRules()
 { 
+    const char *lines[] = {
+        "#GAMEPLAY",
+        "Two players take turns dropping their pieces into one of the seven",
+        "columns. X is Player 1 and O is Player 2 or the Computer. Gravity",
+        "pulls each piece down to the lowest empty cell in that column.",
+        "",
+        "#THE MATCH",
+        "The game does not stop at the first four-in-a-row. It continues",
+        "until all 42 cells are filled (or until you save, restart or quit).",
+        "The player with the highest total score wins, and the result is",
+        "recorded on the Leaderboard.",
+        "",
+        "#SCORING",
+        "Connect 4, 5 or 6 identical pieces in a row (horizontal, vertical",
+        "or diagonal) to earn points:",
+        "  4 in a row = 100 pts   5 in a row = 150 pts   6 in a row = 200 pts",
+        "",
+        "#CONTROLS",
+        "[1-7] Drop | [U] Undo | [R] Redo | [N] Restart | [S] Save | [Q] Quit"
+    };
+    int n = sizeof lines / sizeof lines[0];
+    int textW = 70;
+    int boxW  = textW + 4;
+
+    int cols, rows;
+    getScreenSize(&cols, &rows);
+
+
+    // Centering Stuff AGAIN
+    int x = (cols - boxW) / 2 + 1;
+    int y = (rows - (n + 5)) / 2 + 1;
+    if (x < 1) x = 1;
+    if (y < 1) y = 1;
+
+    hideCursor();
+    clearScreen();
+
+    // title
+    moveCursor((cols - 23) / 2 + 1, y);
+    printf(YELLOW "CONNECT 4 - HOW TO PLAY" RESET);
+
+    // top border
+    printf(RED);
+    drawBorder(x, y + 1, boxW);
+    printf(RESET);
+
+    // text rows
+    for (int i = 0; i < n; i++) {
+        moveCursor(x, y + 2 + i);
+        printf(RED "|" RESET " ");
+        if (lines[i][0] == '#') printf(YELLOW "%-*s" RESET, textW, lines[i] + 1);
+        else                    printf("%-*s", textW, lines[i]);
+        printf(" " RED "|" RESET);
+    }
+
+    // bottom border
+    printf(RED);
+    drawBorder(x, y + 2 + n, boxW);
+    printf(RESET);
+
+    // prompt
+    moveCursor((cols - 24) / 2 + 1, y + 4 + n);
+    printf(GREEN "Press any key to go back" RESET);
+    fflush(stdout);
+
+    _getch();
     
     return ;
+}
+
+// Search by Player Name (Profile & Match History)
+void optionSearchPlayer()
+{
+    char name[INPUT_MAX + 1];
+    clearScreen();
+    uniInput(name, "Enter player name:");
+
+    if (!isValidName(name)) {
+        clearScreen();
+        Alert("Invalid name!\nUse letters and spaces only.");
+        return;
+    }
+
+    prof p;
+    if (searchPlayer(name, &p) != 0) {
+        clearScreen();
+        Alert("Player not found!");
+        return;
+    }
+
+    char header[400];
+    snprintf(header, sizeof header, "%s (Age: %d)\nHighest Score: %d | Matches: %d | W-L-D: %d-%d-%d",
+             p.playerName, p.age, p.highestScore, p.MatchesPlayed, p.win, p.lose, p.draw);
+
+    printMatches(header, p.matchHistory, 0);
+    free(p.matchHistory);
+}
+// Highest Score Record Lookup
+void optionHighestScore()
+{
+    int n = 0;
+    prof *all = highScore(&n);
+    HighestData **res = (all != NULL && n > 0) ? calloc(n, sizeof *res) : NULL;
+    if (res == NULL) {
+        free(all);
+        clearScreen();
+        Alert("No players found!");
+        return;
+    }
+
+    int best = -1;
+    for (int i = 0; i < n; i++) {
+        char name[200];
+        snprintf(name, sizeof name, "%s", all[i].playerName);   // highestGame changes the name it is given
+        res[i] = highestGame(name);
+        if (res[i] && res[i]->maxScore > best) best = res[i]->maxScore;
+    }
+
+    clearScreen();
+    if (best < 0) {
+        Alert("No matches recorded yet!");
+    } else {
+        char msg[1500];
+        int len = snprintf(msg, sizeof msg, "HIGHEST SCORE: %d", best);
+        int ties = 0;
+        for (int i = 0; i < n; i++) {
+            if (res[i] == NULL || res[i]->maxScore != best) continue;
+            if (++ties <= 3)                                      // a long tie list would not fit on screen
+                len += snprintf(msg + len, sizeof msg - len,
+                                "\n\nPlayer:   %.30s\nGame ID:  #%d\nOpponent: %.30s\nDate:     %s",
+                                all[i].playerName, res[i]->maxGameId, res[i]->op, res[i]->timstamp);
+        }
+        if (ties > 3) snprintf(msg + len, sizeof msg - len, "\n\n...and %d more", ties - 3);
+        Alert(msg);
+    }
+
+    for (int i = 0; i < n; i++) {
+        if (res[i]) {
+            free(res[i]->op);
+            free(res[i]->timstamp);
+            free(res[i]->playerData.matchHistory);
+            free(res[i]);
+        }
+        free(all[i].matchHistory);
+    }
+    free(res);
+    free(all);
 }
 
 #include "variables.h"

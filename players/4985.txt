@@ -1,0 +1,14 @@
+Game ID: 4985
+Mode: PVP
+TIMESTAMP: 2026-12-23 20:42:39
+TURN: 34
+Player_1_Name: room
+Player_1_Score: 900
+Player_2_Name: boom
+Player_2_Score: 850
+.	.	.	.	.	.	.	
+.	X	O	X	O	X	O	
+X	O	X	O	X	O	X	
+O	X	O	X	O	X	O	
+X	O	X	O	X	O	X	
+O	X	O	X	O	X	O	

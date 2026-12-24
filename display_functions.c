@@ -5,13 +5,7 @@
 #include "display_functions.h"
 #include "variables.h"
 #include "Leaderboard_Query.h"
-#define UP 72
-#define DOWN 80
-#define LEFT 75
-#define RIGHT 77
-#define ENTER 13
-#define BTN_WIDTH 20
-#define BTN_HEIGHT 5
+
 
 
 void clearScreen() {
@@ -78,7 +72,7 @@ void Alert(const char *str){
     putchar('+');
 
     fflush(stdout);
-    Sleep(strlen(str)*35);
+    _getch();
 }
 
 void getScreenSize(int *cols, int *rows){
@@ -153,7 +147,6 @@ void drawBorder(int x, int y, int w){
     putchar('+');
 }
 
-
 void printLeaderboard(prof *recieve,int numofplayer){
     int c;
     if(recieve == NULL){
@@ -223,8 +216,6 @@ void printLeaderboard(prof *recieve,int numofplayer){
     do {
         c = tolower(_getch());
     } while (c != 'q' && c != ENTER);
-
-    free(recieve);
 }
 
 int choose()
@@ -337,4 +328,279 @@ void makebutton(int row,int col,char *data,int isSelected)
 
 }
 
+char *uniInput(char *input, const char *prompt){
+    int w    = INPUT_MAX + 4;      // "| " + field + " |"
+    int plen = strlen(prompt);
+
+    int cols, rows;
+    getScreenSize(&cols, &rows);
+
+
+    //Centering Coordinates and Stuff
+    int x  = (cols - w) / 2 + 1;        
+    int px = (cols - plen) / 2 + 1;     
+    int y  = (rows - 4) / 2 + 1;        
+    if (x  < 1) x  = 1;
+    if (px < 1) px = 1;
+    if (y  < 1) y  = 1;
+
+    // prompt above the box
+    moveCursor(px, y);
+    printf("%s", prompt);
+
+    // the box
+    drawBorder(x, y + 1, w);
+    moveCursor(x, y + 2);
+    printf("| %-*s |", INPUT_MAX, "");
+    drawBorder(x, y + 3, w);
+
+    // typing
+    int len = 0, c;
+    input[0] = '\0';
+    moveCursor(x + 2, y + 2);
+    showCursor();
+    fflush(stdout);
+
+    while (1) {
+        c = _getch();
+
+        if (c == 0 || c == 224) {        // arrow / function key: skip its second code
+            _getch();
+            continue;
+        }
+        if (c == ENTER) break;
+
+        if (c == 8) {                    // backspace handling
+            if (len > 0) {
+                len--;
+                input[len] = '\0';
+                moveCursor(x + 2 + len, y + 2);
+                putchar(' ');
+                moveCursor(x + 2 + len, y + 2);
+            }
+        }
+        else if (c >= 32 && c <= 126 && len < INPUT_MAX) {   // normal character that still fits
+            input[len++] = (char)c;
+            input[len] = '\0';
+            putchar(c);
+        }
+        fflush(stdout);
+    }
+
+    hideCursor();
+    return input;
+}
+
+int isValidName(const char *s){
+    int letters = 0;
+    for (int i = 0; s[i]; i++) {
+        if (isalpha((unsigned char)s[i])) letters++;
+        else if (s[i] != ' ') return 0;      // only letters and spaces allowed
+    }
+    return letters > 0;                       // rejects empty or spaces-only names
+}
+
+int isValidAge(const char *s){
+    int len = strlen(s);
+    if (len == 0 || len > 3) return 0;
+    for (int i = 0; i < len; i++)
+        if (!isdigit((unsigned char)s[i])) return 0;   // digits only
+    int age = atoi(s);
+    return age >= MIN_AGE && age <= MAX_AGE;
+}
+
+void askName(char *out, const char *prompt, const char *notSame){
+    while (1) {
+        clearScreen();
+        uniInput(out, prompt);
+
+        clearScreen();                        // so the alert doesn't overlap the input box
+        if (!isValidName(out)) {
+            Alert("Invalid name!\nUse letters and spaces only.");
+        } else if (notSame && _stricmp(out, notSame) == 0) {
+            Alert("Invalid name!\nBoth players must have different names.");
+        } else {
+            return;
+        }
+        _getch();                             // keep the alert up until a key is pressed
+    }
+}
+
+int askAge(const char *prompt){
+    char buf[INPUT_MAX + 1];
+    while (1) {
+        clearScreen();
+        uniInput(buf, prompt);
+
+        if (isValidAge(buf)) return atoi(buf);
+
+        clearScreen();
+        Alert("Invalid age!\nEnter a number from 1 to 120.");
+        _getch();
+    }
+}
+
+
+int chooseLeaderboard(){
+
+    clearScreen();
+
+    /*To Do For Farouk
+        prints the 4 button for the leaderboard selection like the choose() function
+        and returns int for the chosen option
+
+        Options:
+        1 -> Top Players Leaderboard Display
+        2 -> Search by Player Name (Profile & Match History)
+        3 -> Highest Score Record Lookup
+        4 -> Recent Matches & Filter by Date:
+    */
+
+
+    // For Testing Purposes Only
+    int choice;
+    printf("Enter: ");
+    scanf("%d", &choice);
+   
+    return choice;
+}
+
+
+int printMatches(const char *header, const char *data, int canFilter){
+    int count = 0;
+    MatchRow *m = parseMatches(data, &count);
+
+    int cols, rows;
+    getScreenSize(&cols, &rows);
+
+    int nameW = 8;                                   // at least as wide as "Player 1"
+    for (int i = 0; i < count; i++) {
+        int a = strlen(m[i].p1), b = strlen(m[i].p2);
+        if (a > nameW) nameW = a;
+        if (b > nameW) nameW = b;
+    }
+    if (nameW > 14) nameW = 14;                      // longer names are cut so the table fits
+    int boxW = 77 + 2 * nameW;
+
+    int h = 1;                                       // number of header lines
+    for (const char *q = header; *q; q++)
+        if (*q == '\n') h++;
+
+    int view = count > 0 ? count : 1;                // table rows shown at once
+    if (view > rows - (h + 7)) view = rows - (h + 7);
+    if (view < 1) view = 1;
+
+    int x = (cols - boxW) / 2 + 1;
+    int y = (rows - (h + view + 6)) / 2 + 1;
+    if (x < 1) x = 1;
+    if (y < 1) y = 1;
+
+    int top = 0, result = 0;
+    hideCursor();
+    clearScreen();
+
+    const char *p = header;
+    for (int i = 0; i < h; i++) {
+        char line[200];
+        takeLine(&p, line, sizeof line);
+        int hx = (cols - (int)strlen(line)) / 2 + 1;
+        if (hx < 1) hx = 1;
+        moveCursor(hx, y + i);
+        printf(YELLOW "%s" RESET, line);
+    }
+
+    drawBorder(x, y + h, boxW);
+    moveCursor(x, y + h + 1);
+    printf("| %-7s | %-19s | %-4s | %-*s | %-5s | %-*s | %-5s | %-12s |","Game ID", "Date & Time", "Mode", nameW, "Player 1", "Score", nameW, "Player 2", "Score", "Result");
+    drawBorder(x, y + h + 2, boxW);
+    drawBorder(x, y + h + 3 + view, boxW);
+
+    while (1) {
+        for (int i = 0; i < view; i++) {
+            moveCursor(x, y + h + 3 + i);
+            if (count == 0) {
+                printf("| %-*s |", boxW - 4, i == 0 ? "No matches found" : "");
+            } else {
+                const MatchRow *r = &m[top + i];
+                char idStr[16];
+                snprintf(idStr, sizeof idStr, "#%d", r->id);
+                printf("| %-7s | %-19s | %-4s | %-*.*s | %-5d | %-*.*s | %-5d | %-12s |",
+                       idStr, r->when, r->mode, nameW, nameW, r->p1, r->s1,
+                       nameW, nameW, r->p2, r->s2, r->result);
+            }
+        }
+
+        char hint[100];
+        int len = 0;
+        if (count > view)
+            len = snprintf(hint, sizeof hint, "Rows %d-%d of %d | Up/Down: scroll | ", top + 1, top + view, count);
+        snprintf(hint + len, sizeof hint - len, "%s[Q] Back", canFilter ? "[F] Filter by date | " : "");
+        int pad = (boxW - (int)strlen(hint)) / 2;
+        if (pad < 0) pad = 0;
+        moveCursor(x, y + h + 5 + view);
+        printf("%*s%-*s", pad, "", boxW - pad, hint);
+        fflush(stdout);
+
+        int c = _getch();
+        if (c == 0 || c == 224) {                    
+            c = _getch();
+            if      (c == UP)   top--;
+            else if (c == DOWN) top++;
+            else if (c == 73)   top -= view;         
+            else if (c == 81)   top += view;         
+            if (top > count - view) top = count - view;
+            if (top < 0) top = 0;
+        } else {
+            c = tolower(c);
+            if (c == 'q' || c == ENTER) break;
+            if (c == 'f' && canFilter) { result = 1; break; }
+        }
+    }
+
+    free(m);
+    return result;
+}
+
+MatchRow *parseMatches(const char *data, int *count){
+    *count = 0;
+    if (data == NULL) return NULL;
+
+    int lines = 0;
+    for (const char *q = data; *q; q++)
+        if (*q == '\n') lines++;
+    if (lines < 8) return NULL;                 // No Matches Found
+
+    MatchRow *m = malloc((lines / 8) * sizeof *m);
+    if (m == NULL) return NULL;
+
+    const char *p = data;
+    char l[8][300];
+    for (int i = 0; i < lines / 8; i++) {
+        for (int j = 0; j < 8; j++) takeLine(&p, l[j], sizeof l[j]);
+
+        memset(&m[i], 0, sizeof m[i]);
+        sscanf(l[0], "Game ID: %d", &m[i].id);
+        sscanf(l[1], "TIMESTAMP: %23[^\n]", m[i].when);
+        sscanf(l[2], "Mode: %7s", m[i].mode);
+        sscanf(l[3], "Player_1_Name: %63[^\n]", m[i].p1);
+        sscanf(l[4], "Player_1_Score: %d", &m[i].s1);
+        sscanf(l[5], "Player_2_Name: %63[^\n]", m[i].p2);
+        sscanf(l[6], "Player_2_Score: %d", &m[i].s2);
+        if      (strstr(l[7], "Draw"))     strcpy(m[i].result, "Draw");
+        else if (strstr(l[7], "Player 1")) strcpy(m[i].result, "Player 1 Win");
+        else if (strstr(l[7], "Player 2")) strcpy(m[i].result, "Player 2 Win");
+    }
+    *count = lines / 8;
+    return m;
+}
+
+void takeLine(const char **p, char *out, size_t size){
+    size_t n = 0;
+    while (**p && **p != '\n') {
+        if (n + 1 < size) out[n++] = **p;
+        (*p)++;
+    }
+    out[n] = '\0';
+    if (**p == '\n') (*p)++;
+}
 

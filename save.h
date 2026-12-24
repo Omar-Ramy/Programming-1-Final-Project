@@ -15,4 +15,8 @@ int deleteGame(int gameID); // return 0 if success 1 if fail
 int savePlayer();
 //saves finished match in matches.txt
 int saveMatch(int gameID);
+
+void initGameId();
+void initPlayer();
+void initMatch();
 #endif

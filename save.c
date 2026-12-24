@@ -9,12 +9,35 @@
 #define PLAYERFN "players/players.txt" // players file name
 #define HISTORYFN "players/match_history.txt" // match history txt file
 
+void initGameId(){
+    FILE * fp = fopen(IDFN , "w+");
+    fprintf(fp ,"0\n");
+    fclose(fp);
+}
+void initPlayer(){
+    FILE * fp = fopen(PLAYERFN , "w+");
+    fprintf(fp ,"0\n");
+    fclose(fp);
+}
+void initMatch(){
+    FILE * fp = fopen(HISTORYFN , "w+");
+    fprintf(fp ,"0\n");
+    fclose(fp);
+}
+
+
 
 int generateID(){
     FILE * idfp = fopen(IDFN , "r+");
     if (idfp == NULL)
     {
-        printf("Fatal Error ID file Not Found....");
+         initGameId();
+         idfp = fopen(IDFN , "r+");
+    }
+    
+    if (idfp == NULL)
+    {
+        Alert("Fatal Error ID file Not Found....");
         return -1;
     }
 
@@ -28,7 +51,7 @@ int generateID(){
     while (found)
     {
         found = 0;
-        newID = rand()%10000 + 1000;
+        newID = rand()%9000 + 1000;
         // generating id making sure it is not repeated 
         for (int i = 0; i < numOfId; i++)
         {
@@ -67,7 +90,7 @@ int saveGame(int gameID){
     FILE * fp = fopen(filename , "w+");
     if (fp == NULL)
     {
-        printf("Fatal Error saving....Failed to create Game file.....");
+        Alert("Fatal Error saving....Failed to create Game file.....");
         return -1;
     }
 
@@ -112,6 +135,11 @@ int saveGame(int gameID){
         Alert("\nCannot save empty game, please make at least one move\n");
         // deleting last added id
         FILE * idfp = fopen(IDFN , "r+");//open id file
+        if (idfp == NULL)
+        {
+            initGameId();
+            idfp = fopen(IDFN , "r+");
+        }
         if(idfp == NULL){
             printf("ID FIle NOT FOUND!!");
             fclose(fp);
@@ -157,6 +185,11 @@ char * loadgameMenuData(){
     FILE * idfp = fopen(IDFN , "r+");
     if (idfp == NULL)
     {
+        initGameId();
+        idfp = fopen(IDFN , "r+");
+    }
+    if (idfp == NULL)
+    {
         printf("ID FILE NOT FOUND.....");
         return NULL;
 
@@ -171,6 +204,7 @@ char * loadgameMenuData(){
             char * out =  malloc(22);
             char error[] = "No saved games found!";
             strcpy(out , error);
+            fclose(idfp);
             return out;
         }
     else
@@ -178,10 +212,11 @@ char * loadgameMenuData(){
         char *out = malloc((elements * 5) + 1);
         fgets(out , (elements * 5 + 1) , idfp);
         out[elements*5-1] = '\0';
+        fclose(idfp);
         return out;
     }
     
-
+    
 
 
 }
@@ -191,7 +226,7 @@ int loadGame(int gameID){
     FILE * gamefp = fopen(filename , "r+");
     if(gamefp == NULL)
     {
-        printf("Error Opening Game File....");
+        Alert("Game File Not Found....");
         return -1;
     }
     
@@ -227,7 +262,7 @@ int loadGame(int gameID){
         //fscanf(gamefp , "%c\t%c\t%c\t%c\t%c\t%c\t%c\t\n" , &bd[0].board[i][0], &bd[0].board[i][1], &bd[0].board[i][2], &bd[0].board[i][3], &bd[0].board[i][4], &bd[0].board[i][5], &bd[0].board[i][6]);
     }
  
-
+    fclose(gamefp);
     return 1;
     
 
@@ -244,13 +279,18 @@ int deleteGame(int gameID){
     char filename[200];
     sprintf(filename , "players/%d.txt" , gameID);
     if(remove(filename))
-        return 1;
-    return 0;
+        return 0;
+    return 1;
 }
 
 
 int savePlayer(){
     FILE * playerfp = fopen(PLAYERFN , "r+");
+    if (playerfp == NULL)
+        {
+            initPlayer();
+            playerfp = fopen(PLAYERFN , "r+");
+        }
     if (playerfp == NULL)
     {
         return -1;
@@ -399,6 +439,11 @@ int savePlayer(){
 int saveMatch(int gameID){
     FILE * fp = fopen(HISTORYFN , "r+");
     if (fp == NULL)
+        {
+            initMatch();
+            fp = fopen(HISTORYFN , "r+");
+        }
+    if (fp == NULL)
     {
         printf("Fatal Error History File Not Found.....");
         return -1;
@@ -430,7 +475,7 @@ int saveMatch(int gameID){
         fprintf(fp ,"Player 1 Win!\n");
         break;
     case 0:
-        fprintf(fp ,"Draw! !\n");
+        fprintf(fp ,"Draw! \n");
         break;
     case -1:
         fprintf(fp ,"Player 2 Win!\n");
@@ -438,7 +483,10 @@ int saveMatch(int gameID){
     default:
         break;
     }
-
+    fclose(fp);
 
     return 0;
 }
+
+
+
