@@ -429,7 +429,7 @@ char * fetchGamesSorted(int year, int month , int day){//year = 0 , top 5 , year
                     int yearCur , monthCur , dayCur;
                     sscanf(matchData[i][1] , " TIMESTAMP: %04d-%02d-%02d %*02d:%*02d:%*02d\n" , &yearCur , &monthCur , &dayCur);
                     int currDate = yearCur * 10000 + monthCur*100 + dayCur;
-                    if (currDate <= targetDate)
+                    if (currDate == targetDate)
                     {
                         storedCount++;
                         //stores elligable match
