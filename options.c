@@ -79,11 +79,11 @@ void optionPvP(int id, int isLoaded)
         bd[turnPos.currMove].turn = round;
         printFullBoard(bd[turnPos.currMove], id, pl[0], pl[1], 0);
 
-        if (round == 42)
-        {
-            savePlayer();
+        if(round==42){
+            checkwin();
             saveMatch(id);
             deleteGame(id);
+            savePlayer();
             int s1 = bd[turnPos.currMove].scoreP1, s2 = bd[turnPos.currMove].scoreP2;
             char msg[2 * INPUT_MAX + 80];
             if (s1 > s2)
@@ -166,11 +166,11 @@ void optionPvC(int id, int isLoaded)
         bd[turnPos.currMove].turn = round;
         printFullBoard(bd[turnPos.currMove], id, pl[0], pl[1], pl[1].playerType);
 
-        if (round == 42)
-        {
-            savePlayer();
+        if(round==42){
+            checkwin();
             saveMatch(id);
             deleteGame(id);
+            savePlayer();
 
             int s1 = bd[turnPos.currMove].scoreP1, s2 = bd[turnPos.currMove].scoreP2;
             char msg[2 * INPUT_MAX + 80];
