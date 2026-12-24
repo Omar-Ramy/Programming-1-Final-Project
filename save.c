@@ -14,7 +14,12 @@ int generateID(){
     FILE * idfp = fopen(IDFN , "r+");
     if (idfp == NULL)
     {
-        printf("Fatal Error ID file Not Found....");
+        idfp = initGameId();
+    }
+    
+    if (idfp == NULL)
+    {
+        Alert("Fatal Error ID file Not Found....");
         return -1;
     }
 
@@ -67,7 +72,11 @@ int saveGame(int gameID){
     FILE * fp = fopen(filename , "w+");
     if (fp == NULL)
     {
-        printf("Fatal Error saving....Failed to create Game file.....");
+        fp = initPlayer();
+    }
+    if (fp == NULL)
+    {
+        Alert("Fatal Error saving....Failed to create Game file.....");
         return -1;
     }
 
@@ -112,6 +121,10 @@ int saveGame(int gameID){
         Alert("\nCannot save empty game, please make at least one move\n");
         // deleting last added id
         FILE * idfp = fopen(IDFN , "r+");//open id file
+        if (fp == NULL)
+        {
+            idfp = initGameId();
+        }
         if(idfp == NULL){
             printf("ID FIle NOT FOUND!!");
             fclose(fp);
@@ -157,6 +170,10 @@ char * loadgameMenuData(){
     FILE * idfp = fopen(IDFN , "r+");
     if (idfp == NULL)
     {
+        idfp = initGameId();
+    }
+    if (idfp == NULL)
+    {
         printf("ID FILE NOT FOUND.....");
         return NULL;
 
@@ -191,7 +208,7 @@ int loadGame(int gameID){
     FILE * gamefp = fopen(filename , "r+");
     if(gamefp == NULL)
     {
-        printf("Error Opening Game File....");
+        Alert("Error Opening Game File....");
         return -1;
     }
     
@@ -251,6 +268,10 @@ int deleteGame(int gameID){
 
 int savePlayer(){
     FILE * playerfp = fopen(PLAYERFN , "r+");
+    if (playerfp == NULL)
+        {
+            playerfp = initPlayer();
+        }
     if (playerfp == NULL)
     {
         return -1;
@@ -399,6 +420,10 @@ int savePlayer(){
 int saveMatch(int gameID){
     FILE * fp = fopen(HISTORYFN , "r+");
     if (fp == NULL)
+        {
+            fp = initMatch();
+        }
+    if (fp == NULL)
     {
         printf("Fatal Error History File Not Found.....");
         return -1;
@@ -442,3 +467,17 @@ int saveMatch(int gameID){
 
     return 0;
 }
+
+FILE * initGameId(){
+    FILE * fp = fopen(IDFN , "w+");
+    fprintf(fp ,"0\n");
+}
+FILE * initPlayer(){
+    FILE * fp = fopen(PLAYERFN , "w+");
+    fprintf(fp ,"0\n");
+}
+FILE * initMatch(){
+    FILE * fp = fopen(HISTORYFN , "w+");
+    fprintf(fp ,"0\n");
+}
+

@@ -1,0 +1,33 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build Connect 4",
+            "type": "process",
+            "command": "C:\\MinGW\\bin\\gcc.exe",
+            "args": [
+                "-std=gnu11",
+                "-g",
+                "-Wall",
+                "main.c",
+                "connect4board.c",
+                "display_functions.c",
+                "game_logic.c",
+                "Leaderboard_Query.c",
+                "options.c",
+                "save.c",
+                "variables.c",
+                "-o",
+                "main.exe"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": ["$gcc"],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+    ]
+}
