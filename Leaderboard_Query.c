@@ -6,26 +6,13 @@
 #include "variables.h"
 #include "Leaderboard_Query.h"
 #include "display_functions.h"
+#include "save.h"
 
 #define IDFN "players/gameid.txt" // ID file name
 #define TEMPFN "players/temp.txt" // temp file name
 #define PLAYERFN "players/players.txt" // players file name
 #define HISTORYFN "players/match_history.txt" // match history txt file
-void initGameId(){
-    FILE * fp = fopen(IDFN , "w+");
-    fprintf(fp ,"0\n");
-    fclose(fp);
-}
-void initPlayer(){
-    FILE * fp = fopen(PLAYERFN , "w+");
-    fprintf(fp ,"0\n");
-    fclose(fp);
-}
-void initMatch(){
-    FILE * fp = fopen(HISTORYFN , "w+");
-    fprintf(fp ,"0\n");
-    fclose(fp);
-}
+
 
 void toUpper(char * str){
     for (int i = 0; str[i] != '\0'; i++)
