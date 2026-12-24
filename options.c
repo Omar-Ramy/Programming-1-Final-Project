@@ -76,7 +76,7 @@ void optionPvP(int id, int isLoaded)
 
         if(round==42){
             saveMatch(id);
-
+            deleteGame(id);
             int s1 = bd[turnPos.currMove].scoreP1, s2 = bd[turnPos.currMove].scoreP2;
             char msg[2 * INPUT_MAX + 80];
             if (s1 > s2)      snprintf(msg, sizeof msg, "GAME OVER! Player 1 (%s) Wins!\n%d - %d", pl[0].name, s1, s2);
@@ -218,9 +218,16 @@ void optionLoadGame()
     if (!valid) { Alert("Enter a valid number!"); return; }
     if (!found) { Alert("Game ID not found!");    return; }
 
-    loadGame(target);
-    if (pl[1].playerType == 1) optionPvC(target, 1);
-    else optionPvP(target, 1);
+    int status = loadGame(target);
+    if (status == -1)
+    {
+        restart_game();
+    }
+    else{
+        if (pl[1].playerType == 1) optionPvC(target, 1);
+        else optionPvP(target, 1);
+    }
+    
     return;
 }
 void optionLeaderboard() 
