@@ -216,8 +216,6 @@ void printLeaderboard(prof *recieve,int numofplayer){
     do {
         c = tolower(_getch());
     } while (c != 'q' && c != ENTER);
-
-    free(recieve);
 }
 
 int choose()
@@ -445,6 +443,8 @@ int askAge(const char *prompt){
 
 int chooseLeaderboard(){
 
+    clearScreen();
+
     /*To Do For Farouk
         prints the 4 button for the leaderboard selection like the choose() function
         and returns int for the chosen option
@@ -455,8 +455,14 @@ int chooseLeaderboard(){
         3 -> Highest Score Record Lookup
         4 -> Recent Matches & Filter by Date:
     */
+
+
+    // For Testing Purposes Only
+    int choice;
+    printf("Enter: ");
+    scanf("%d", &choice);
    
-    return 2;
+    return choice;
 }
 
 // Scrollable table of matches. data = text with 8 lines per match (from searchPlayer / fetchGamesSorted).

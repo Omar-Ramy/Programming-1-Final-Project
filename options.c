@@ -230,18 +230,17 @@ void optionLeaderboard()
 
     int flag = 0;
 
-    while((flag=chooseLeaderboard())){
+    while((flag=chooseLeaderboard()) != 0){
         switch(flag){
             case 1:             // Top Players Leaderboard Display
                 recie = highScore(&numofplayer);
                 printLeaderboard(recie, numofplayer);
+                //freeing stuff
+                for (int i = 0; i < numofplayer; i++) free(recie[i].matchHistory);
                 free(recie);
-
                 break; 
             case 2:             // Search by Player Name (Profile & Match History)
                 optionSearchPlayer();
-                /*Code Here*/            
-            
                 break; 
             case 3:              // Highest Score Record Lookup
                        
