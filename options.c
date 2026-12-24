@@ -369,34 +369,6 @@ void optionSearchPlayer()
 void optionHighestScore()
 {
 
-    
-    // int n = 0;
-    // prof *all = highScore(&n);
-
-    // char tempName[200];
-    // strcpy(tempName, all->playerName);
-
-    // printf("%s", tempName);
-
-    // HighestData *test = highestGame(tempName);
-
-    
-    
-    // printf("%s", test->playerData.matchHistory);
-
-
-    // free(all->matchHistory);
-    // free(all);
-
-    // free(test->playerData.matchHistory);
-    // free(test->op);
-    // free(test->timstamp);
-    // free(test);
-
-    
-    // scanf(" %d");
-
-
     int n = 0;
     prof *all = highScore(&n);
     HighestData **res = (all != NULL && n > 0) ? calloc(n, sizeof *res) : NULL;
