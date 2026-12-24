@@ -5,12 +5,27 @@
 #include <ctype.h>
 #include "variables.h"
 #include "Leaderboard_Query.h"
+#include "display_functions.h"
 
 #define IDFN "players/gameid.txt" // ID file name
 #define TEMPFN "players/temp.txt" // temp file name
 #define PLAYERFN "players/players.txt" // players file name
 #define HISTORYFN "players/match_history.txt" // match history txt file
-
+void initGameId(){
+    FILE * fp = fopen(IDFN , "w+");
+    fprintf(fp ,"0\n");
+    fclose(fp);
+}
+void initPlayer(){
+    FILE * fp = fopen(PLAYERFN , "w+");
+    fprintf(fp ,"0\n");
+    fclose(fp);
+}
+void initMatch(){
+    FILE * fp = fopen(HISTORYFN , "w+");
+    fprintf(fp ,"0\n");
+    fclose(fp);
+}
 
 void toUpper(char * str){
     for (int i = 0; str[i] != '\0'; i++)
@@ -32,9 +47,16 @@ int searchPlayer(char * playerName , prof * profile )
 
     //open players txt file and get number of players there
     FILE * playerfp = fopen(PLAYERFN , "r+");
+
     if (playerfp == NULL)
     {
-        printf("Fatal Error History File Not Found.....");
+         initPlayer();
+         playerfp = fopen(PLAYERFN , "r+");
+    }
+
+    if (playerfp == NULL)
+    {
+        Alert("Fatal Error Player File Not Found.....");
         return -1;
     }
     char numOfEl[4];
@@ -95,30 +117,30 @@ int searchPlayer(char * playerName , prof * profile )
     }
     if (!found)
     {
+        fclose(playerfp);
         return -1; //player is not found
         /* code */
     }
 
     //getting match history chronologically 
     FILE * matchfp = fopen(HISTORYFN , "r+");
+
+    if (matchfp == NULL)
+    {
+         initMatch();
+         matchfp = fopen(HISTORYFN , "r+");
+    }
+
     if (matchfp == NULL)
     {
         printf("Fatal Error History File Not Found.....");
+        fclose(playerfp);
         return -1;
     }
     //getting number of matches
     char numOfMatch[4];
     fgets(numOfMatch , 4 , matchfp);
     int matchCount = atoi(numOfMatch);
-
-    
-    
-    
-    
-    
-
-
-
 
 
 
@@ -167,7 +189,8 @@ int searchPlayer(char * playerName , prof * profile )
             
         }
 
-
+    fclose(playerfp);
+    fclose(matchfp);
     return 0;
 }
 
@@ -177,6 +200,13 @@ prof * highScore(int * returnNumOfPlayers){
 
     //open players txt file and get number of players there
     FILE * playerfp = fopen(PLAYERFN , "r+");
+
+    if (playerfp == NULL)
+    {
+         initPlayer();
+         playerfp = fopen(PLAYERFN , "r+");
+    }
+
     if (playerfp == NULL)
     {
         printf("Fatal Error Player File Not Found.....");
@@ -253,7 +283,7 @@ prof * highScore(int * returnNumOfPlayers){
 
 
 
-
+    fclose(playerfp);
 
     return result;
     //returns all players sorted by highest score
@@ -332,16 +362,24 @@ HighestData * highestGame(char * playerName){
         
         moreThanOneIteration++;
     }
-    free(tok);
+    
     if (found)
     {
         result ->maxScore = target.highestScore;
         result ->playerData = target;
-        return  result;
+        free(target.matchHistory);
+        return  result;//NEEDS TO BE FREED
         /* code */
     }
-    else
-    return NULL;
+    else{
+        free(target.matchHistory);
+        free(result ->playerData.matchHistory);
+        free(result ->op);
+        free(result ->timstamp);
+        free(result);
+        return NULL;
+    }
+    
     
     
 
@@ -351,6 +389,12 @@ char * fetchGamesSorted(int year, int month , int day){//year = 0 , top 5 , year
     
     //getting match history unchronologically (sort it is to reverse by storing it in reverse in array)
     FILE * matchfp = fopen(HISTORYFN , "r+");
+
+    if (matchfp == NULL)
+    {
+         initMatch();
+         matchfp = fopen(HISTORYFN , "r+");
+    }
 
     if (matchfp == NULL)
     {
@@ -414,7 +458,7 @@ char * fetchGamesSorted(int year, int month , int day){//year = 0 , top 5 , year
             /* code */
         }
         
-        
+        fclose(matchfp);
         return result;
     }
     
