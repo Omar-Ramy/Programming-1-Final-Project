@@ -4,7 +4,7 @@
         {
             "label": "Build Connect 4",
             "type": "process",
-            "command": "C:\\MinGW\\bin\\gcc.exe",
+            "command": "C:\\mingw64\\bin\\gcc.exe",
             "args": [
                 "-std=gnu11",
                 "-g",

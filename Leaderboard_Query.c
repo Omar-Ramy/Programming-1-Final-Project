@@ -152,7 +152,7 @@ int searchPlayer(char * playerName , prof * profile )
                 sscanf(matchData[i][5] , "Player_2_Name: %s\n" , matchName2);//get player 2 name
                 toUpper(matchName1);
                 toUpper(matchName2);
-                if (strcmp(matchName1 , playerName) == 0 || strcmp(matchName1 , playerName) == 0)
+                if (strcmp(matchName1 , playerName) == 0 || strcmp(matchName2 , playerName) == 0)
                 {
                     if (notFirst == 0)
                     {
@@ -299,7 +299,7 @@ HighestData * highestGame(char * playerName){
 
         tok = strtok(NULL , "\n");//time
         result ->timstamp = malloc(21);
-        sscanf(tok ,"TIMESTAMP:  %s\n" , result ->timstamp);
+        sscanf(tok ,"TIMESTAMP:  %19[^\n]\n" , result ->timstamp);
 
         strtok(NULL , "\n");//year
 

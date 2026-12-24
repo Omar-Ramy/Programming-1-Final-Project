@@ -2,6 +2,7 @@
 #include <conio.h>
 #include <ctype.h>
 #include <windows.h>
+#include <string.h>
 
 #include "connect4board.h"
 #include "game_logic.h"
@@ -366,53 +367,68 @@ void optionSearchPlayer()
 // Highest Score Record Lookup
 void optionHighestScore()
 {
+
+    
     int n = 0;
     prof *all = highScore(&n);
-    HighestData **res = (all != NULL && n > 0) ? calloc(n, sizeof *res) : NULL;
-    if (res == NULL) {
-        free(all);
-        clearScreen();
-        Alert("No players found!");
-        return;
-    }
 
-    int best = -1;
-    for (int i = 0; i < n; i++) {
-        char name[200];
-        snprintf(name, sizeof name, "%s", all[i].playerName);   // highestGame changes the name it is given
-        res[i] = highestGame(name);
-        if (res[i] && res[i]->maxScore > best) best = res[i]->maxScore;
-    }
+    char tempName[200];
+    strcpy(tempName, all->playerName);
 
-    clearScreen();
-    if (best < 0) {
-        Alert("No matches recorded yet!");
-    } else {
-        char msg[1500];
-        int len = snprintf(msg, sizeof msg, "HIGHEST SCORE: %d", best);
-        int ties = 0;
-        for (int i = 0; i < n; i++) {
-            if (res[i] == NULL || res[i]->maxScore != best) continue;
-            if (++ties <= 3)                                      // a long tie list would not fit on screen
-                len += snprintf(msg + len, sizeof msg - len,
-                                "\n\nPlayer:   %.30s\nGame ID:  #%d\nOpponent: %.30s\nDate:     %s",
-                                all[i].playerName, res[i]->maxGameId, res[i]->op, res[i]->timstamp);
-        }
-        if (ties > 3) snprintf(msg + len, sizeof msg - len, "\n\n...and %d more", ties - 3);
-        Alert(msg);
-    }
+    printf("%s", tempName);
 
-    for (int i = 0; i < n; i++) {
-        if (res[i]) {
-            free(res[i]->op);
-            free(res[i]->timstamp);
-            free(res[i]->playerData.matchHistory);
-            free(res[i]);
-        }
-        free(all[i].matchHistory);
-    }
-    free(res);
+    HighestData *test = highestGame(tempName);
+
+    
+    
+    printf("%s", test->playerData.matchHistory);
+
+
+    free(all->matchHistory);
     free(all);
+
+    free(test->playerData.matchHistory);
+    free(test->op);
+    free(test->timstamp);
+    free(test);
+
+    
+    scanf(" %d");
+
+
+    // int n = 0;
+    // prof *all = highScore(&n);
+    // HighestData **res = (all != NULL && n > 0) ? calloc(n, sizeof *res) : NULL;
+    // if (res == NULL) {
+    //     free(all);
+    //     clearScreen();
+    //     Alert("No players found!");
+    //     return;
+    // }
+
+    // char msg[1500];
+    // int len = snprintf(msg, sizeof msg, "HIGHEST SCORE: %d", all[0].highestScore);
+    // int ties = 0;
+    // for (int i = 0; i < n && all[i].highestScore == all[0].highestScore; i++) {
+    //     char name[200];
+    //     snprintf(name, sizeof name, "%s", all[i].playerName);   // highestGame changes the name it is given
+    //     HighestData *h = highestGame(name);
+    //     if (h == NULL) continue;
+
+    //     if (++ties <= 3)                                         // a long tie list would not fit on screen
+    //         len += snprintf(msg + len, sizeof msg - len,"\n\nPlayer:   %.30s\nGame ID:  #%d\nOpponent: %.30s\nDate:     %s",all[i].playerName, h->maxGameId, h->op, h->timstamp);
+    //     free(h->op);
+    //     free(h->timstamp);
+    //     free(h->playerData.matchHistory);
+    //     free(h);
+    // }
+    // if (ties > 3) snprintf(msg + len, sizeof msg - len, "\n\n...and %d more", ties - 3);
+
+    // clearScreen();
+    // Alert(ties > 0 ? msg : "No matches recorded yet!");
+
+    // for (int i = 0; i < n; i++) free(all[i].matchHistory);
+    // free(all);
 }
 
 #include "variables.h"

@@ -1,41 +1,25 @@
-9
-Game ID: 1902
-TIMESTAMP: 2025-12-22 06:26:29
-Mode: PVC
-Player_1_Name: Dodo
-Player_1_Score: 0
-Player_2_Name: Computer
-Player_2_Score: 1
-Player 1 Win!
-Game ID: 1900
-TIMESTAMP: 2026-12-22 06:28:47
-Mode: PVC
-Player_1_Name: Dodos
-Player_1_Score: 0
-Player_2_Name: Computer
-Player_2_Score: 1
-Player 1 Win!
-Game ID: 1901
-TIMESTAMP: 2026-12-22 06:28:48
-Mode: PVC
-Player_1_Name: Dodo
-Player_1_Score: 10
-Player_2_Name: Computer
-Player_2_Score: 1
-Player 1 Win!
-Game ID: 1903
-TIMESTAMP: 2027-12-22 06:28:50
-Mode: PVC
-Player_1_Name: Dodo
-Player_1_Score: 0
-Player_2_Name: Computer
-Player_2_Score: 1
-Player 1 Win!
-Game ID: 1200
-TIMESTAMP: 2026-12-23 23:06:26
+3
+Game ID: 9536
+TIMESTAMP: 2026-12-24 15:45:44
 Mode: PVP
-Player_1_Name: dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
-Player_1_Score: 1350
-Player_2_Name: wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
-Player_2_Score: 1350
-Draw! !
+Player_1_Name: Dodo
+Player_1_Score: 100
+Player_2_Name: Mostafa
+Player_2_Score: 100
+Draw! 
+Game ID: 9706
+TIMESTAMP: 2026-12-24 15:46:10
+Mode: PVC
+Player_1_Name: Dodo
+Player_1_Score: 1150
+Player_2_Name: Computer
+Player_2_Score: 600
+Draw! 
+Game ID: 9892
+TIMESTAMP: 2026-12-24 15:47:16
+Mode: PVP
+Player_1_Name: Farouk
+Player_1_Score: 800
+Player_2_Name: Mostafa
+Player_2_Score: 100
+Draw! 

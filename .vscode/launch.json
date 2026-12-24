@@ -9,7 +9,7 @@
             "cwd": "${workspaceFolder}",
             "preLaunchTask": "Build Connect 4",
             "MIMode": "gdb",
-            "miDebuggerPath": "C:\\MinGW\\bin\\gdb.exe",
+            "miDebuggerPath": "C:\\mingw64\\bin\\gdb.exe",
             "externalConsole": false
         }
     ]
