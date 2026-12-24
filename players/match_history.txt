@@ -1,4 +1,4 @@
-6
+7
 Game ID: 2359
 TIMESTAMP: 2026-12-24 15:54:46
 Mode: PVP
@@ -46,4 +46,12 @@ Player_1_Name: Dodo
 Player_1_Score: 650
 Player_2_Name: Mostafa
 Player_2_Score: 650
+Draw! 
+Game ID: 2832
+TIMESTAMP: 2026-12-24 16:43:00
+Mode: PVC
+Player_1_Name: yassom
+Player_1_Score: 650
+Player_2_Name: Computer
+Player_2_Score: 450
 Draw! 

@@ -12,20 +12,20 @@
 #include "display_functions.h"
 #include "options.h"
 
-void optionPvP(int id, int isLoaded) 
-{ 
+void optionPvP(int id, int isLoaded)
+{
     clearScreen();
-    
+
     char name1[INPUT_MAX + 1], name2[INPUT_MAX + 1];
 
-   
     int move;
     int round;
-    
-    if (!isLoaded){ 
+
+    if (!isLoaded)
+    {
         initBoard(&bd[0]);
         id = generateID();
-         askName(name1, "Enter Name 1: ", NULL);
+        askName(name1, "Enter Name 1: ", NULL);
         askName(name2, "Enter Name 2: ", name1);
         int age1 = askAge("Enter Age 1: ");
         int age2 = askAge("Enter Age 2: ");
@@ -39,8 +39,9 @@ void optionPvP(int id, int isLoaded)
 
         bd[0].turn = 0;
         round = 0;
-        }
-    else {
+    }
+    else
+    {
         round = bd[0].turn;
         pl[0].symbol = 'X';
         pl[1].symbol = 'O';
@@ -49,58 +50,66 @@ void optionPvP(int id, int isLoaded)
     printFullBoard(bd[0], id, pl[0], pl[1], 0);
     printf("\nRound: %d", round);
 
-    while((move = tolower(_getch())) != 'q'){
+    while ((move = tolower(_getch())) != 'q')
+    {
         switch (move)
         {
-            case 'u':
-                if(!undoMove()) round--;
-                break;
-            case 'r':
-                if(!redoMove()) round++;
-                break;
-            case 'n':
-                restart_game();
-                round = 0;
-                isLoaded=0;
-                break;
-            case 's':
-                saveGame(id);
-                break;
-            default:
-                if(!makeMove((turnPos.currMove%2)?pl[1]:pl[0], &bd[turnPos.currMove], move)) round++;
-                break;
+        case 'u':
+            if (!undoMove())
+                round--;
+            break;
+        case 'r':
+            if (!redoMove())
+                round++;
+            break;
+        case 'n':
+            restart_game();
+            round = 0;
+            isLoaded = 0;
+            break;
+        case 's':
+            saveGame(id);
+            break;
+        default:
+            if (!makeMove((turnPos.currMove % 2) ? pl[1] : pl[0], &bd[turnPos.currMove], move))
+                round++;
+            break;
         }
         clearScreen();
         bd[turnPos.currMove].turn = round;
         printFullBoard(bd[turnPos.currMove], id, pl[0], pl[1], 0);
-        
 
-        if(round==42){
+        if (round == 42)
+        {
             savePlayer();
             saveMatch(id);
             deleteGame(id);
             int s1 = bd[turnPos.currMove].scoreP1, s2 = bd[turnPos.currMove].scoreP2;
             char msg[2 * INPUT_MAX + 80];
-            if (s1 > s2)      snprintf(msg, sizeof msg, "GAME OVER! Player 1 (%s) Wins!\n%d - %d", pl[0].name, s1, s2);
-            else if (s2 > s1) snprintf(msg, sizeof msg, "GAME OVER! Player 2 (%s) Wins!\n%d - %d", pl[1].name, s1, s2);
-            else              snprintf(msg, sizeof msg, "GAME OVER! It's a Draw!\n%d - %d", s1, s2);
+            if (s1 > s2)
+                snprintf(msg, sizeof msg, "GAME OVER! Player 1 (%s) Wins!\n%d - %d", pl[0].name, s1, s2);
+            else if (s2 > s1)
+                snprintf(msg, sizeof msg, "GAME OVER! Player 2 (%s) Wins!\n%d - %d", pl[1].name, s1, s2);
+            else
+                snprintf(msg, sizeof msg, "GAME OVER! It's a Draw!\n%d - %d", s1, s2);
             Alert(msg);
 
             break;
         }
-        
+
         printf("\nRound: %d", round);
     }
     restart_game();
-    return ;
+    return;
 }
-void optionPvC(int id, int isLoaded) 
-{ 
+void optionPvC(int id, int isLoaded)
+{
     clearScreen();
-    
+
     int move;
     int round;
-   if (!isLoaded){
+    if (!isLoaded)
+    {
         char name1[INPUT_MAX + 1];
         askName(name1, "Enter Name 1: ", NULL);
         int age1 = askAge("Enter Age 1: ");
@@ -115,7 +124,8 @@ void optionPvC(int id, int isLoaded)
         bd[0].turn = 0;
         round = 0;
     }
-    else {
+    else
+    {
         round = bd[0].turn;
         pl[0].symbol = 'X';
         pl[1].symbol = 'O';
@@ -124,58 +134,69 @@ void optionPvC(int id, int isLoaded)
     printFullBoard(bd[0], id, pl[0], pl[1], pl[1].playerType);
     printf("\nRound: %d", round);
 
-    while((move = tolower(_getch())) != 'q'){
+    while ((move = tolower(_getch())) != 'q')
+    {
         switch (move)
         {
-            case 'u':
-                if(!undoMove()) round-=2;
-                break;
-            case 'r':
-                if(!redoMove()) round+=2;
-                break;
-            case 'n':
-                restart_game();
-                round = 0;
-                isLoaded=0;
-                break;
-            case 's':
-                saveGame(id);
-                break;
-            default:
-                if(!makeMove(pl[0], &bd[turnPos.currMove], move)){ 
-                    round+=2;
-                    computer_move(pl[1], &bd[turnPos.currMove]);
-                }
-                break;
+        case 'u':
+            if (!undoMove())
+                round -= 2;
+            break;
+        case 'r':
+            if (!redoMove())
+                round += 2;
+            break;
+        case 'n':
+            restart_game();
+            round = 0;
+            isLoaded = 0;
+            break;
+        case 's':
+            saveGame(id);
+            break;
+        default:
+            if (!makeMove(pl[0], &bd[turnPos.currMove], move))
+            {
+                round += 2;
+                computer_move(pl[1], &bd[turnPos.currMove]);
+            }
+            break;
         }
         clearScreen();
         bd[turnPos.currMove].turn = round;
         printFullBoard(bd[turnPos.currMove], id, pl[0], pl[1], pl[1].playerType);
 
-        if(round==42){
+        if (round == 42)
+        {
+            savePlayer();
             saveMatch(id);
+            deleteGame(id);
 
             int s1 = bd[turnPos.currMove].scoreP1, s2 = bd[turnPos.currMove].scoreP2;
             char msg[2 * INPUT_MAX + 80];
-            if (s1 > s2)      snprintf(msg, sizeof msg, "GAME OVER! Player 1 (%s) Wins!\n%d - %d", pl[0].name, s1, s2);
-            else if (s2 > s1) snprintf(msg, sizeof msg, "GAME OVER! Player 2 (%s) Wins!\n%d - %d", pl[1].name, s1, s2);
-            else              snprintf(msg, sizeof msg, "GAME OVER! It's a Draw!\n%d - %d", s1, s2);
+            if (s1 > s2)
+                snprintf(msg, sizeof msg, "GAME OVER! Player 1 (%s) Wins!\n%d - %d", pl[0].name, s1, s2);
+            else if (s2 > s1)
+                snprintf(msg, sizeof msg, "GAME OVER! Player 2 (%s) Wins!\n%d - %d", pl[1].name, s1, s2);
+            else
+                snprintf(msg, sizeof msg, "GAME OVER! It's a Draw!\n%d - %d", s1, s2);
             Alert(msg);
 
             break;
         }
-        
+
         printf("\nRound: %d", round);
     }
     restart_game();
-    return ;
+    return;
 }
-void optionLoadGame() 
+void optionLoadGame()
 {
     clearScreen();
 
     char *str = loadgameMenuData();
-    if(strcmp(str, "No saved games found!") == 0){
+    if (strcmp(str, "No saved games found!") == 0)
+    {
         Alert("No saved games found!");
         return;
     }
@@ -186,11 +207,14 @@ void optionLoadGame()
     int capacity = 0;
 
     char *token = strtok(str, ",");
-    while (token != NULL) {
-        if (count == capacity) {
+    while (token != NULL)
+    {
+        if (count == capacity)
+        {
             int new_cap = capacity == 0 ? 8 : capacity * 2;
             int *tmp = realloc(Ids, new_cap * sizeof(*Ids));
-            if (tmp == NULL) {
+            if (tmp == NULL)
+            {
                 Alert("realloc Error");
                 free(Ids);
                 free(str);
@@ -206,65 +230,83 @@ void optionLoadGame()
     char input[INPUT_MAX + 1];
     uniInput(input, "Enter Game ID");
 
-    int valid = strlen(input) > 0 && strlen(input) <= 9;   // 9 digits max, so atoi can't overflow
+    int valid = strlen(input) > 0 && strlen(input) <= 9; // 9 digits max, so atoi can't overflow
     for (int i = 0; valid && input[i]; i++)
-        if (!isdigit((unsigned char)input[i])) valid = 0;
+        if (!isdigit((unsigned char)input[i]))
+            valid = 0;
 
     int target = valid ? atoi(input) : -1;
     int found = 0;
     for (int i = 0; i < (int)count; i++)
-        if (Ids[i] == target) found = 1;
+        if (Ids[i] == target)
+            found = 1;
 
     free(str);
     free(Ids);
 
-    if (!valid) { Alert("Enter a valid number!"); return; }
-    if (!found) { Alert("Game ID not found!");    return; }
+    if (!valid)
+    {
+        Alert("Enter a valid number!");
+        return;
+    }
+    if (!found)
+    {
+        Alert("Game ID not found!");
+        return;
+    }
 
     int status = loadGame(target);
     if (status == -1)
     {
         restart_game();
     }
-    else{
-        if (pl[1].playerType == 1) optionPvC(target, 1);
-        else optionPvP(target, 1);
+    else
+    {
+        if (pl[1].playerType == 1)
+            optionPvC(target, 1);
+        else
+            optionPvP(target, 1);
     }
-    
+
     return;
 }
-void optionLeaderboard() 
-{ 
+void optionLeaderboard()
+{
     int numofplayer = 0;
     prof *recie = NULL;
 
     int flag = 0;
 
-    while((flag=chooseLeaderboard()) != 0){
-        switch(flag){
-            case 1:             // Top Players Leaderboard Display
-                recie = highScore(&numofplayer);
-                printLeaderboard(recie, numofplayer);
-                //freeing stuff
-                for (int i = 0; i < numofplayer; i++) free(recie[i].matchHistory);
-                free(recie);
-                break; 
-            case 2:             // Search by Player Name (Profile & Match History)
-                optionSearchPlayer();
-                break; 
-            case 3:              // Highest Score Record Lookup
-                optionHighestScore(); 
-                break; 
-            case 4:              // Recent Matches & Filter by Date:
-                optionRecentMatches();
-                break; 
-            default: break;
+    while ((flag = chooseLeaderboard()) != 0)
+    {
+        switch (flag)
+        {
+        case 1: // Top Players Leaderboard Display
+            recie = highScore(&numofplayer);
+            printLeaderboard(recie, numofplayer);
+            // freeing stuff
+            for (int i = 0; i < numofplayer; i++)
+                free(recie[i].matchHistory);
+            free(recie);
+            break;
+        case 2: // Search by Player Name (Profile & Match History)
+            optionSearchPlayer();
+            break;
+        case 3: // Highest Score Record Lookup
+            optionHighestScore();
+            break;
+        case 4: // Recent Matches & Filter by Date:
+            optionRecentMatches();
+            break;
+        default:
+            break;
         }
     }
 
     return;
 }
-void optionRules(){ 
+void optionRules()
+{
     const char *lines[] = {
         "#GAMEPLAY",
         "Two players take turns dropping their pieces into one of the seven",
@@ -283,21 +325,21 @@ void optionRules(){
         "  4 in a row = 100 pts   5 in a row = 150 pts   6 in a row = 200 pts",
         "",
         "#CONTROLS",
-        "[1-7] Drop | [U] Undo | [R] Redo | [N] Restart | [S] Save | [Q] Quit"
-    };
+        "[1-7] Drop | [U] Undo | [R] Redo | [N] Restart | [S] Save | [Q] Quit"};
     int n = sizeof lines / sizeof lines[0];
     int textW = 70;
-    int boxW  = textW + 4;
+    int boxW = textW + 4;
 
     int cols, rows;
     getScreenSize(&cols, &rows);
 
-
     // Centering Stuff AGAIN
     int x = (cols - boxW) / 2 + 1;
     int y = (rows - (n + 5)) / 2 + 1;
-    if (x < 1) x = 1;
-    if (y < 1) y = 1;
+    if (x < 1)
+        x = 1;
+    if (y < 1)
+        y = 1;
 
     hideCursor();
     clearScreen();
@@ -312,11 +354,14 @@ void optionRules(){
     printf(RESET);
 
     // text rows
-    for (int i = 0; i < n; i++) {
+    for (int i = 0; i < n; i++)
+    {
         moveCursor(x, y + 2 + i);
         printf(RED "|" RESET " ");
-        if (lines[i][0] == '#') printf(YELLOW "%-*s" RESET, textW, lines[i] + 1);
-        else                    printf("%-*s", textW, lines[i]);
+        if (lines[i][0] == '#')
+            printf(YELLOW "%-*s" RESET, textW, lines[i] + 1);
+        else
+            printf("%-*s", textW, lines[i]);
         printf(" " RED "|" RESET);
     }
 
@@ -331,24 +376,27 @@ void optionRules(){
     fflush(stdout);
 
     _getch();
-    
-    return ;
+
+    return;
 }
 
 // Search by Player Name (Profile & Match History)
-void optionSearchPlayer(){
+void optionSearchPlayer()
+{
     char name[INPUT_MAX + 1];
     clearScreen();
     uniInput(name, "Enter player name:");
 
-    if (!isValidName(name)) {
+    if (!isValidName(name))
+    {
         clearScreen();
         Alert("Invalid name!\nUse letters and spaces only.");
         return;
     }
 
     prof p;
-    if (searchPlayer(name, &p) != 0) {
+    if (searchPlayer(name, &p) != 0)
+    {
         clearScreen();
         Alert("Player not found!");
         return;
@@ -362,12 +410,14 @@ void optionSearchPlayer(){
     free(p.matchHistory);
 }
 // Highest Score Record Lookup
-void optionHighestScore(){
+void optionHighestScore()
+{
 
     int n = 0;
     prof *all = highScore(&n);
     HighestData **res = (all != NULL && n > 0) ? calloc(n, sizeof *res) : NULL;
-    if (res == NULL) {
+    if (res == NULL)
+    {
         free(all);
         clearScreen();
         Alert("No players found!");
@@ -377,37 +427,44 @@ void optionHighestScore(){
     char msg[1500];
     int len = snprintf(msg, sizeof msg, "HIGHEST SCORE: %d", all[0].highestScore);
     int ties = 0;
-    for (int i = 0; i < n && all[i].highestScore == all[0].highestScore; i++) {
+    for (int i = 0; i < n && all[i].highestScore == all[0].highestScore; i++)
+    {
         char name[200];
-        snprintf(name, sizeof name, "%s", all[i].playerName);   // highestGame changes the name it is given
+        snprintf(name, sizeof name, "%s", all[i].playerName); // highestGame changes the name it is given
         HighestData *h = highestGame(name);
-        if (h == NULL) continue;
+        if (h == NULL)
+            continue;
 
-        if (++ties <= 3)                                         // a long tie list would not fit on screen
-            len += snprintf(msg + len, sizeof msg - len,"\n\nPlayer:   %.30s\nGame ID:  #%d\nOpponent: %.30s\nDate:     %s",all[i].playerName, h->maxGameId, h->op, h->timstamp);
+        if (++ties <= 3) // a long tie list would not fit on screen
+            len += snprintf(msg + len, sizeof msg - len, "\n\nPlayer:   %.30s\nGame ID:  #%d\nOpponent: %.30s\nDate:     %s", all[i].playerName, h->maxGameId, h->op, h->timstamp);
         free(h->op);
         free(h->timstamp);
         free(h);
     }
-    if (ties > 3) snprintf(msg + len, sizeof msg - len, "\n\n...and %d more", ties - 3);
+    if (ties > 3)
+        snprintf(msg + len, sizeof msg - len, "\n\n...and %d more", ties - 3);
 
     clearScreen();
     Alert(ties > 0 ? msg : "No matches recorded yet!");
 
-    for (int i = 0; i < n; i++) free(all[i].matchHistory);
+    for (int i = 0; i < n; i++)
+        free(all[i].matchHistory);
     free(all);
 }
 // Recent Matches & Filter by Date:
-void optionRecentMatches(){
+void optionRecentMatches()
+{
     char title[64] = "LAST 5 MATCHES";
     char *data = fetchGamesSorted(-1, 0, 0);
-    if (data == NULL) {
+    if (data == NULL)
+    {
         clearScreen();
         Alert("Match history file not found!");
         return;
     }
 
-    while (printMatches(title, data, 1)) {            // returns 1 when the user pressed F
+    while (printMatches(title, data, 1))
+    { // returns 1 when the user pressed F
         free(data);
 
         char in[INPUT_MAX + 1];
@@ -415,16 +472,20 @@ void optionRecentMatches(){
         clearScreen();
         uniInput(in, "Enter date (DD/MM/YYYY):");
 
-        if (parseDate(in, &d, &m, &y)) {
+        if (parseDate(in, &d, &m, &y))
+        {
             snprintf(title, sizeof title, "MATCHES ON %02d/%02d/%04d", d, m, y);
             data = fetchGamesSorted(y, m, d);
-        } else {
+        }
+        else
+        {
             clearScreen();
             Alert("Invalid date!\nUse DD/MM/YYYY, for example 26/06/2008");
             snprintf(title, sizeof title, "LAST 5 MATCHES");
             data = fetchGamesSorted(-1, 0, 0);
         }
-        if (data == NULL) return;
+        if (data == NULL)
+            return;
     }
     free(data);
 }
