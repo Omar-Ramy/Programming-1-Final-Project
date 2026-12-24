@@ -465,9 +465,7 @@ int chooseLeaderboard(){
     return choice;
 }
 
-// Scrollable table of matches. data = text with 8 lines per match (from searchPlayer / fetchGamesSorted).
-// header = title lines shown above the table (separate lines with '\n').
-// Returns 1 if canFilter is set and the user pressed F, otherwise 0 when the user goes back.
+
 int printMatches(const char *header, const char *data, int canFilter){
     int count = 0;
     MatchRow *m = parseMatches(data, &count);
@@ -563,7 +561,6 @@ int printMatches(const char *header, const char *data, int canFilter){
     return result;
 }
 
-// turns the text from the query functions (8 lines per match) into an array of MatchRow
 MatchRow *parseMatches(const char *data, int *count){
     *count = 0;
     if (data == NULL) return NULL;
@@ -597,7 +594,6 @@ MatchRow *parseMatches(const char *data, int *count){
     return m;
 }
 
-// copies one line of text (without the '\n') into out and moves *p to the start of the next line
 void takeLine(const char **p, char *out, size_t size){
     size_t n = 0;
     while (**p && **p != '\n') {

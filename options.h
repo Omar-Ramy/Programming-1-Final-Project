@@ -13,7 +13,8 @@ void optionRules();         // Opens Rules Page
 
 //Leaderboard Options
 
-void optionSearchPlayer();
+void optionSearchPlayer();  // Search by Player Name (Profile & Match History)
+void optionHighestScore();  // Highest Score Record Lookup
 
 
 #endif
