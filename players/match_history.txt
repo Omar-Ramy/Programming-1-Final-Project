@@ -1,4 +1,4 @@
-4
+6
 Game ID: 2359
 TIMESTAMP: 2026-12-24 15:54:46
 Mode: PVP
@@ -30,4 +30,20 @@ Player_1_Name: Farouk
 Player_1_Score: 450
 Player_2_Name: Dodo
 Player_2_Score: 300
+Draw! 
+Game ID: 6555
+TIMESTAMP: 2026-12-24 16:16:16
+Mode: PVP
+Player_1_Name: Dodo
+Player_1_Score: 350
+Player_2_Name: Mostafa
+Player_2_Score: 150
+Draw! 
+Game ID: 6751
+TIMESTAMP: 2026-12-24 16:17:12
+Mode: PVP
+Player_1_Name: Dodo
+Player_1_Score: 650
+Player_2_Name: Mostafa
+Player_2_Score: 650
 Draw! 
