@@ -5,9 +5,9 @@ int generateID();
 
 // saves game using game id
 int saveGame(int gameID);
-// returns string of saved games
-char *loadgameMenuData(); // make sure to free pointer , returns char array with id names seperated by commas (hf disha with strtok :) )
-// loads target game id in global variables
+//returns string of saved games
+char * loadgameMenuData();   // make sure to free pointer , returns char array with id names seperated by commas (hf disha with strtok :) ) void was here <3
+//loads target game id in global variables
 int loadGame(int gameID);
 // deletes saved game
 int deleteGame(int gameID); // return 0 if success 1 if fail
@@ -15,4 +15,8 @@ int deleteGame(int gameID); // return 0 if success 1 if fail
 int savePlayer();
 // saves finished match in matches.txt
 int saveMatch(int gameID);
+
+void initGameId();
+void initPlayer();
+void initMatch();
 #endif

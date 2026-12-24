@@ -3,19 +3,44 @@
 #include <stdlib.h>
 #include <time.h>
 #include <string.h>
-#define IDFN "players/gameid.txt"             // ID file name
-#define TEMPFN "players/temp.txt"             // temp file name
-#define PLAYERFN "players/players.txt"        // players file name
+#include "display_functions.h"
+#define IDFN "players/gameid.txt" // ID file name
+#define TEMPFN "players/temp.txt" // temp file name
+#define PLAYERFN "players/players.txt" // players file name
 #define HISTORYFN "players/match_history.txt" // match history txt file
 
-int generateID()
-{
-    FILE *idfp = fopen(IDFN, "r+");
+void initGameId(){
+    FILE * fp = fopen(IDFN , "w+");
+    fprintf(fp ,"0\n");
+    fclose(fp);
+}
+void initPlayer(){
+    FILE * fp = fopen(PLAYERFN , "w+");
+    fprintf(fp ,"0\n");
+    fclose(fp);
+}
+void initMatch(){
+    FILE * fp = fopen(HISTORYFN , "w+");
+    fprintf(fp ,"0\n");
+    fclose(fp);
+}
+
+
+
+int generateID(){
+    FILE * idfp = fopen(IDFN , "r+");
     if (idfp == NULL)
     {
-        printf("Fatal Error ID file Not Found....");
+         initGameId();
+         idfp = fopen(IDFN , "r+");
+    }
+    
+    if (idfp == NULL)
+    {
+        Alert("Fatal Error ID file Not Found....");
         return -1;
     }
+
 
     srand(time(NULL)); // seeding random gen with time as a seed
     int numOfId = 0, found = 1, newID, readID;
@@ -26,8 +51,8 @@ int generateID()
     while (found)
     {
         found = 0;
-        newID = rand() % 10000 + 1000;
-        // generating id making sure it is not repeated
+        newID = rand()%9000 + 1000;
+        // generating id making sure it is not repeated 
         for (int i = 0; i < numOfId; i++)
         {
             fscanf(idfp, "%d,", &readID);
@@ -59,7 +84,7 @@ int saveGame(int gameID)
     FILE *fp = fopen(filename, "w+");
     if (fp == NULL)
     {
-        printf("Fatal Error saving....Failed to create Game file.....");
+        Alert("Fatal Error saving....Failed to create Game file.....");
         return -1;
     }
 
@@ -101,11 +126,15 @@ int saveGame(int gameID)
 
     if (count == MAX_COL * MAX_ROW) // board is empty
     {
-        printf("\nCant save empty game , Make atleast one move\n");
+        Alert("\nCannot save empty game, please make at least one move\n");
         // deleting last added id
-        FILE *idfp = fopen(IDFN, "r+"); // open id file
+        FILE * idfp = fopen(IDFN , "r+");//open id file
         if (idfp == NULL)
         {
+            initGameId();
+            idfp = fopen(IDFN , "r+");
+        }
+        if(idfp == NULL){
             printf("ID FIle NOT FOUND!!");
             fclose(fp);
             remove(filename);
@@ -145,48 +174,58 @@ char *loadgameMenuData()
     FILE *idfp = fopen(IDFN, "r+");
     if (idfp == NULL)
     {
+        initGameId();
+        idfp = fopen(IDFN , "r+");
+    }
+    if (idfp == NULL)
+    {
         printf("ID FILE NOT FOUND.....");
         return NULL;
     }
 
     rewind(idfp);
     int elements = 0;
-    fscanf(idfp, "%d\n", &elements);
-
-    if (elements == 0)
-    {
-        char *out = malloc(22);
-        char error[] = "No saved games found!";
-        strcpy(out, error);
-        return out;
-    }
+    fscanf(idfp , "%d\n" , &elements);
+    
+    if(elements == 0)
+        {
+            char * out =  malloc(22);
+            char error[] = "No saved games found!";
+            strcpy(out , error);
+            fclose(idfp);
+            return out;
+        }
     else
     {
         char *out = malloc((elements * 5) + 1);
-        fgets(out, (elements * 5 + 1), idfp);
-        out[elements * 5 - 1] = '\0';
+        fgets(out , (elements * 5 + 1) , idfp);
+        out[elements*5-1] = '\0';
+        fclose(idfp);
         return out;
     }
+    
+    
+
+
 }
-int loadGame(int gameID)
-{
-    char filename[200], buffer[1000];
-    sprintf(filename, "players/%d.txt", gameID);
-    FILE *gamefp = fopen(filename, "r+");
-    if (gamefp == NULL)
+int loadGame(int gameID){
+    char filename[200] , buffer [1000];
+    sprintf(filename , "players/%d.txt" , gameID);
+    FILE * gamefp = fopen(filename , "r+");
+    if(gamefp == NULL)
     {
-        printf("Error Opening Game File....");
+        Alert("Game File Not Found....");
         return -1;
     }
-
-    fgets(buffer, 1000, gamefp);
-    fgets(buffer, 1000, gamefp);
-    fgets(buffer, 1000, gamefp);
-    fscanf(gamefp, "TURN: %d", &bd[0].turn);
-    fscanf(gamefp, " Player_1_Name: %200[^\n]\n", pl[0].name);
-    fscanf(gamefp, " Player_1_Score: %d\n", &pl[0].score);
-    fscanf(gamefp, " Player_2_Name: %200[^\n]\n", pl[1].name);
-    fscanf(gamefp, " Player_2_Score: %d\n", &pl[1].score);
+    
+    fgets(buffer , 1000 , gamefp);
+    fgets(buffer , 1000 , gamefp);
+    fgets(buffer , 1000 , gamefp);
+    fscanf(gamefp , "TURN: %d" ,&bd[0].turn);
+    fscanf(gamefp , " Player_1_Name: %200[^\n]\n" , pl[0].name);
+    fscanf(gamefp , " Player_1_Score: %d\n" , &pl[0].score);
+    fscanf(gamefp , " Player_2_Name: %200[^\n]\n" , pl[1].name);
+    fscanf(gamefp , " Player_2_Score: %d\n" , &pl[1].score);
     char tempBoardElement;
     for (int i = 0; i < 6; i++)
     {
@@ -209,22 +248,28 @@ int loadGame(int gameID)
 
         // fscanf(gamefp , "%c\t%c\t%c\t%c\t%c\t%c\t%c\t\n" , &bd[0].board[i][0], &bd[0].board[i][1], &bd[0].board[i][2], &bd[0].board[i][3], &bd[0].board[i][4], &bd[0].board[i][5], &bd[0].board[i][6]);
     }
-
+ 
+    fclose(gamefp);
     return 1;
 }
 
 int deleteGame(int gameID)
 {
     char filename[200];
-    sprintf(filename, "players/%d.txt", gameID);
-    if (remove(filename))
-        return 1;
-    return 0;
+    sprintf(filename , "players/%d.txt" , gameID);
+    if(remove(filename))
+        return 0;
+    return 1;
 }
 
 int savePlayer()
 {
     FILE *playerfp = fopen(PLAYERFN, "r+");
+    if (playerfp == NULL)
+        {
+            initPlayer();
+            playerfp = fopen(PLAYERFN , "r+");
+        }
     if (playerfp == NULL)
     {
         return -1;
@@ -365,6 +410,11 @@ int saveMatch(int gameID)
 {
     FILE *fp = fopen(HISTORYFN, "r+");
     if (fp == NULL)
+        {
+            initMatch();
+            fp = fopen(HISTORYFN , "r+");
+        }
+    if (fp == NULL)
     {
         printf("Fatal Error History File Not Found.....");
         return -1;
@@ -396,7 +446,7 @@ int saveMatch(int gameID)
         fprintf(fp, "Player 1 Win!\n");
         break;
     case 0:
-        fprintf(fp, "Draw! !\n");
+        fprintf(fp ,"Draw! \n");
         break;
     case -1:
         fprintf(fp, "Player 2 Win!\n");
@@ -404,6 +454,10 @@ int saveMatch(int gameID)
     default:
         break;
     }
+    fclose(fp);
 
     return 0;
 }
+
+
+

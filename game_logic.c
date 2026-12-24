@@ -6,6 +6,7 @@
 #include "game_logic.h"
 #include "connect4board.h"
 #include "save.h"
+#include "display_functions.h"
 
 int redoCredit = 0;
 
@@ -100,12 +101,12 @@ int makeMove(player p, board *game_board, char move)
     int status = put_X_O(&tempBoard, move - '1', p.symbol); // putting move in board
     if (status == -1)
     { // If input is outside range
-        printf("Invalid move. Please enter a number between 1 and 7.\n");
+        Alert("Invalid move. Please enter a number between 1 and 7.\n");
         return -1;
     }
     else if (status == -2)
     { // If column is full
-        printf("Column is full. Please choose another column.\n");
+        Alert("Column is full. Please choose another column.\n");
         return -1;
     }
 
@@ -120,7 +121,7 @@ int makeMove(player p, board *game_board, char move)
     return 0; // display the current board state
 }
 
-void undoMove()
+int undoMove()
 {
     int steps = (pl[1].playerType == 1) ? 2 : 1;
     if (turnPos.currMove >= steps && bd[turnPos.currMove - steps].turn != 0)
@@ -132,12 +133,13 @@ void undoMove()
     }
     else
     {
-        printf("No moves to undo.\n");
+        Alert("No moves to undo.\n");
+        return -1;
     }
-    // printBoard(bd[turnPos.currMove]); // display the previous board state
+    return 0;
 }
 
-void redoMove()
+int redoMove()
 {
     int steps = (pl[1].playerType == 1) ? 2 : 1;
     if (turnPos.currMove < MAX_STEP - steps && bd[turnPos.currMove + steps].turn != 0 && redoCredit >= steps)
@@ -149,9 +151,10 @@ void redoMove()
     }
     else
     {
-        printf("No moves to redo.\n");
+        Alert("No moves to redo.\n");
+        return -1;
     }
-    // printBoard(bd[turnPos.currMove]); // display the next board state
+    return 0;
 }
 
 void restart_game()
@@ -209,7 +212,7 @@ int computer_move(player comp, board *b)
 
     } while (b->board[0][col] != ' ');
 
-    return makeMove(comp, b, col + 1);
+    return makeMove(comp, b, col + '1');
 }
 
 void checkwin()

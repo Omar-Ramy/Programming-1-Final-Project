@@ -5,6 +5,8 @@
 #include <ctype.h>
 #include "variables.h"
 #include "Leaderboard_Query.h"
+#include "display_functions.h"
+#include "save.h"
 
 #define IDFN "players/gameid.txt" // ID file name
 #define TEMPFN "players/temp.txt" // temp file name
@@ -26,17 +28,22 @@ void toUpper(char * str){
 }
 
 
-
-
 int searchPlayer(char * playerName , prof * profile )
 {
     toUpper(playerName);
 
     //open players txt file and get number of players there
     FILE * playerfp = fopen(PLAYERFN , "r+");
+
     if (playerfp == NULL)
     {
-        printf("Fatal Error History File Not Found.....");
+         initPlayer();
+         playerfp = fopen(PLAYERFN , "r+");
+    }
+
+    if (playerfp == NULL)
+    {
+        Alert("Fatal Error Player File Not Found.....");
         return -1;
     }
     char numOfEl[4];
@@ -76,7 +83,8 @@ int searchPlayer(char * playerName , prof * profile )
         {
             found = 1;
             strcpy(profile -> playerName , tok);//cpy name
-            strtok(NULL , ",");//skips age(why was it required to store then??)
+            tok = strtok(NULL , ",");//skips age(why was it required to store then??)
+            profile ->age = atoi(tok);
             tok = strtok(NULL , ",");//total matches
             profile -> MatchesPlayed = atoi(tok);
             tok = strtok(NULL , ",");//wins
@@ -96,15 +104,24 @@ int searchPlayer(char * playerName , prof * profile )
     }
     if (!found)
     {
+        fclose(playerfp);
         return -1; //player is not found
         /* code */
     }
 
     //getting match history chronologically 
     FILE * matchfp = fopen(HISTORYFN , "r+");
+
+    if (matchfp == NULL)
+    {
+         initMatch();
+         matchfp = fopen(HISTORYFN , "r+");
+    }
+
     if (matchfp == NULL)
     {
         printf("Fatal Error History File Not Found.....");
+        fclose(playerfp);
         return -1;
     }
     //getting number of matches
@@ -112,21 +129,11 @@ int searchPlayer(char * playerName , prof * profile )
     fgets(numOfMatch , 4 , matchfp);
     int matchCount = atoi(numOfMatch);
 
-    
-    
-    
-    
-    
-
-
-
-
 
 
     profile -> matchHistory = malloc(matchCount * 8 * 300);
     char matchData[matchCount][8][300];
     strcpy(profile -> matchHistory , "No Matches Found");//initialising match history
-    int foundPlayer = 0;
 
     //reading reverse order all matches
     for (int i = matchCount-1; i >=0; i--)
@@ -145,7 +152,7 @@ int searchPlayer(char * playerName , prof * profile )
                 sscanf(matchData[i][5] , "Player_2_Name: %s\n" , matchName2);//get player 2 name
                 toUpper(matchName1);
                 toUpper(matchName2);
-                if (strcmp(matchName1 , playerName) == 0 || strcmp(matchName1 , playerName) == 0)
+                if (strcmp(matchName1 , playerName) == 0 || strcmp(matchName2 , playerName) == 0)
                 {
                     if (notFirst == 0)
                     {
@@ -169,7 +176,8 @@ int searchPlayer(char * playerName , prof * profile )
             
         }
 
-
+    fclose(playerfp);
+    fclose(matchfp);
     return 0;
 }
 
@@ -179,6 +187,13 @@ prof * highScore(int * returnNumOfPlayers){
 
     //open players txt file and get number of players there
     FILE * playerfp = fopen(PLAYERFN , "r+");
+
+    if (playerfp == NULL)
+    {
+         initPlayer();
+         playerfp = fopen(PLAYERFN , "r+");
+    }
+
     if (playerfp == NULL)
     {
         printf("Fatal Error Player File Not Found.....");
@@ -232,7 +247,7 @@ prof * highScore(int * returnNumOfPlayers){
                 result[i+1] = temp;
             }
             // tie breaker
-            if (result[i].highestScore = result[i+1].highestScore)
+            if (result[i].highestScore == result[i+1].highestScore)
             {
                 if (result[i].win < result[i+1].win)
                 {
@@ -255,13 +270,12 @@ prof * highScore(int * returnNumOfPlayers){
 
 
 
-
+    fclose(playerfp);
 
     return result;
     //returns all players sorted by highest score
 
 }
-
 
 HighestData * highestGame(char * playerName){
     prof target;
@@ -284,7 +298,7 @@ HighestData * highestGame(char * playerName){
 
         tok = strtok(NULL , "\n");//time
         result ->timstamp = malloc(21);
-        sscanf(tok ,"TIMESTAMP:  %s\n" , result ->timstamp);
+        sscanf(tok ,"TIMESTAMP:  %19[^\n]\n" , result ->timstamp);
 
         strtok(NULL , "\n");//year
 
@@ -334,16 +348,24 @@ HighestData * highestGame(char * playerName){
         
         moreThanOneIteration++;
     }
-    free(tok);
+    
     if (found)
     {
         result ->maxScore = target.highestScore;
         result ->playerData = target;
-        return  result;
+        free(target.matchHistory);
+        return  result;//NEEDS TO BE FREED
         /* code */
     }
-    else
-    return NULL;
+    else{
+        free(target.matchHistory);
+        free(result ->playerData.matchHistory);
+        free(result ->op);
+        free(result ->timstamp);
+        free(result);
+        return NULL;
+    }
+    
     
     
 
@@ -356,7 +378,13 @@ char * fetchGamesSorted(int year, int month , int day){//year = 0 , top 5 , year
 
     if (matchfp == NULL)
     {
-        printf("Fatal Error History File Not Found.....");
+         initMatch();
+         matchfp = fopen(HISTORYFN , "r+");
+    }
+
+    if (matchfp == NULL)
+    {
+        Alert("Fatal Error History File Not Found.....");
         return NULL;
     }
     char * result;
@@ -401,7 +429,7 @@ char * fetchGamesSorted(int year, int month , int day){//year = 0 , top 5 , year
                     int yearCur , monthCur , dayCur;
                     sscanf(matchData[i][1] , " TIMESTAMP: %04d-%02d-%02d %*02d:%*02d:%*02d\n" , &yearCur , &monthCur , &dayCur);
                     int currDate = yearCur * 10000 + monthCur*100 + dayCur;
-                    if (currDate <= targetDate)
+                    if (currDate == targetDate)
                     {
                         storedCount++;
                         //stores elligable match
@@ -416,14 +444,8 @@ char * fetchGamesSorted(int year, int month , int day){//year = 0 , top 5 , year
             /* code */
         }
         
-        
+        fclose(matchfp);
         return result;
     }
     
     //store 5 latest games
-    
-
-
-
-
-
