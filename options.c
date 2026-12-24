@@ -191,6 +191,7 @@ void optionLoadGame()
             if (tmp == NULL) {
                 Alert("realloc Error");
                 free(Ids);
+                free(str);
                 return;
             }
             Ids = tmp;
