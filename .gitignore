@@ -1,3 +1,5 @@
-players/gameid.txt
 main.exe
-players/match_history.txt
+.gitignore
+players/
+README.md
+.vscode

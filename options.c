@@ -75,8 +75,10 @@ void optionPvP(int id, int isLoaded)
         
 
         if(round==42){
+            checkwin();
             saveMatch(id);
             deleteGame(id);
+            savePlayer();
             int s1 = bd[turnPos.currMove].scoreP1, s2 = bd[turnPos.currMove].scoreP2;
             char msg[2 * INPUT_MAX + 80];
             if (s1 > s2)      snprintf(msg, sizeof msg, "GAME OVER! Player 1 (%s) Wins!\n%d - %d", pl[0].name, s1, s2);
@@ -151,7 +153,10 @@ void optionPvC(int id, int isLoaded)
         printFullBoard(bd[turnPos.currMove], id, pl[0], pl[1], pl[1].playerType);
 
         if(round==42){
+            checkwin();
             saveMatch(id);
+            deleteGame(id);
+            savePlayer();
 
             int s1 = bd[turnPos.currMove].scoreP1, s2 = bd[turnPos.currMove].scoreP2;
             char msg[2 * INPUT_MAX + 80];
