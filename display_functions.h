@@ -49,5 +49,6 @@ int chooseLeaderboard();    // A menu for the LeaderBoard for choosing the leade
 void takeLine(const char **p, char *out, size_t size);                  // copies one line of text (without the '\n') into out and moves *p to the start of the next line
 MatchRow *parseMatches(const char *data, int *count);                   // turns the text from the query functions (8 lines per match) into an array of MatchRow
 int printMatches(const char *header, const char *data, int canFilter);  // Scrollable match table; returns 1 if F (filter) was pressed, 0 when the user goes back
+int parseDate(const char *s, int *d, int *m, int *y);                  // reads "DD/MM/YYYY" , returns 1 if it is a sensible date
 
 #endif

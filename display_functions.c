@@ -604,3 +604,11 @@ void takeLine(const char **p, char *out, size_t size){
     if (**p == '\n') (*p)++;
 }
 
+
+int parseDate(const char *s, int *d, int *m, int *y)
+{
+    char extra;
+    if (sscanf(s, "%d/%d/%d %c", d, m, y, &extra) != 3) return 0;   // exactly three numbers, nothing after
+    return *y >= 1000 && *y <= 9999 && *m >= 1 && *m <= 12 && *d >= 1 && *d <= 31;
+}
+

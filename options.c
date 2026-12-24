@@ -256,9 +256,7 @@ void optionLeaderboard()
                 optionHighestScore(); 
                 break; 
             case 4:              // Recent Matches & Filter by Date:
-                   
-                /*Code Here*/ 
-
+                optionRecentMatches();
                 break; 
             default: break;
         }
@@ -266,8 +264,7 @@ void optionLeaderboard()
 
     return;
 }
-void optionRules()
-{ 
+void optionRules(){ 
     const char *lines[] = {
         "#GAMEPLAY",
         "Two players take turns dropping their pieces into one of the seven",
@@ -339,8 +336,7 @@ void optionRules()
 }
 
 // Search by Player Name (Profile & Match History)
-void optionSearchPlayer()
-{
+void optionSearchPlayer(){
     char name[INPUT_MAX + 1];
     clearScreen();
     uniInput(name, "Enter player name:");
@@ -366,8 +362,7 @@ void optionSearchPlayer()
     free(p.matchHistory);
 }
 // Highest Score Record Lookup
-void optionHighestScore()
-{
+void optionHighestScore(){
 
     int n = 0;
     prof *all = highScore(&n);
@@ -402,5 +397,34 @@ void optionHighestScore()
     for (int i = 0; i < n; i++) free(all[i].matchHistory);
     free(all);
 }
+// Recent Matches & Filter by Date:
+void optionRecentMatches(){
+    char title[64] = "LAST 5 MATCHES";
+    char *data = fetchGamesSorted(-1, 0, 0);
+    if (data == NULL) {
+        clearScreen();
+        Alert("Match history file not found!");
+        return;
+    }
 
-#include "variables.h"
+    while (printMatches(title, data, 1)) {            // returns 1 when the user pressed F
+        free(data);
+
+        char in[INPUT_MAX + 1];
+        int d, m, y;
+        clearScreen();
+        uniInput(in, "Enter date (DD/MM/YYYY):");
+
+        if (parseDate(in, &d, &m, &y)) {
+            snprintf(title, sizeof title, "MATCHES ON %02d/%02d/%04d", d, m, y);
+            data = fetchGamesSorted(y, m, d);
+        } else {
+            clearScreen();
+            Alert("Invalid date!\nUse DD/MM/YYYY, for example 26/06/2008");
+            snprintf(title, sizeof title, "LAST 5 MATCHES");
+            data = fetchGamesSorted(-1, 0, 0);
+        }
+        if (data == NULL) return;
+    }
+    free(data);
+}

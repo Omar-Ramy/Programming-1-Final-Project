@@ -14,8 +14,9 @@ void optionRules();                             // Opens Rules Page
 
 //Leaderboard Options
 
-void optionSearchPlayer();  // Search by Player Name (Profile & Match History)
-void optionHighestScore();  // Highest Score Record Lookup
+void optionSearchPlayer();      // Search by Player Name (Profile & Match History)
+void optionHighestScore();      // Highest Score Record Lookup
+void optionRecentMatches();     // Recent Matches & Filter by Date:
 
 
 #endif

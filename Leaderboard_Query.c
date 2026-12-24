@@ -277,7 +277,6 @@ prof * highScore(int * returnNumOfPlayers){
 
 }
 
-
 HighestData * highestGame(char * playerName){
     prof target;
     searchPlayer(playerName , &target);
@@ -385,7 +384,7 @@ char * fetchGamesSorted(int year, int month , int day){//year = 0 , top 5 , year
 
     if (matchfp == NULL)
     {
-        printf("Fatal Error History File Not Found.....");
+        Alert("Fatal Error History File Not Found.....");
         return NULL;
     }
     char * result;
