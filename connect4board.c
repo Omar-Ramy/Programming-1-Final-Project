@@ -87,7 +87,7 @@ void printBoard(char board[MAX_ROW][MAX_COL], int x, int y){
         if(r>=0 && r<MAX_ROW && c>=0 && c<MAX_COL )
         {
              moveCursor(x+2+c*4, y + 2 + r * 2);
-             printf(YELLOW"%c",board[r][c]);
+             printf(GREEN"%c",board[r][c]);
         }
     }
     printf(RESET);
