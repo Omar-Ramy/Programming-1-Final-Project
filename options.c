@@ -18,8 +18,7 @@ void optionPvP(int id, int isLoaded)
 
     char name1[INPUT_MAX + 1], name2[INPUT_MAX + 1];
 
-    int move;
-    int round;
+    int move, round, hasAMoveBeenPlayed = 0;
 
     if (!isLoaded)
     {
@@ -70,13 +69,17 @@ void optionPvP(int id, int isLoaded)
             saveGame(id);
             break;
         default:
-            if (!makeMove((round % 2) ? pl[1] : pl[0], &bd[turnPos.currMove], move))
+            if (!makeMove((round % 2) ? pl[1] : pl[0], &bd[turnPos.currMove], move)){
                 round++;
+                hasAMoveBeenPlayed++;
+            }
             break;
         }
         clearScreen();
         bd[turnPos.currMove].turn = round;
         printFullBoard(bd[turnPos.currMove], id, pl[0], pl[1], 0);
+
+        if(hasAMoveBeenPlayed == 1) saveID(id);
 
         if(round==42){
             checkwin();

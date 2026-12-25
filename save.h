@@ -2,6 +2,8 @@
 #define SAVE_H
 // generate id
 int generateID();
+//save id after a move has been played to avoid saving empty games
+void saveID(int gameID);
 
 // saves game using game id
 int saveGame(int gameID);

@@ -66,19 +66,42 @@ int generateID(){
                 found = 0;
         }
     }
-    // printf("Id generated %d" , newID);
-    fseek(idfp, 0, SEEK_END);
-    fprintf(idfp, "%d,", newID);
-    rewind(idfp);
-    fprintf(idfp, "%d", ++numOfId);
+    //removed the part where we save id as soon as we generate it (would cause crash in certain cases)
+    
     fclose(idfp);
     return newID;
+}
+
+void saveID(int gameID){ // made a new function that saves the ID as soon as a move is played (to avoid saving empty games)
+    FILE * idfp = fopen(IDFN , "r+");
+    if (idfp == NULL)
+    {
+         initGameId();
+         idfp = fopen(IDFN , "r+");
+    }
+    
+    if (idfp == NULL)
+    {
+        Alert("Fatal Error ID file Not Found....");
+        return;
+    }
+
+    int numOfId;
+    fscanf(idfp, "%d\n", &numOfId);
+    fseek(idfp, 0, SEEK_END);
+    fprintf(idfp, "%d,", gameID);
+    rewind(idfp);
+    fprintf(idfp, "%d", ++numOfId);
 }
 
 // saves game into txt file and returns game id , if fails returns -1
 int saveGame(int gameID)
 {
-
+    if (turnPos.currMove == 0) // board is empty
+    {
+        Alert("\nCannot save empty game, please make at least one move\n");
+        return -1;
+    }
     char filename[200];
     sprintf(filename, "players/%d.txt", gameID); // formatting file name
     FILE *fp = fopen(filename, "w+");
@@ -87,7 +110,6 @@ int saveGame(int gameID)
         Alert("Fatal Error saving....Failed to create Game file.....");
         return -1;
     }
-
     fprintf(fp, "Game ID: %d\n", gameID); // storing game id
     // storing mode
     if (pl[0].playerType == 1 || pl[1].playerType == 1)
@@ -106,7 +128,6 @@ int saveGame(int gameID)
     fprintf(fp, "Player_2_Name: %s\n", pl[1].name);
     fprintf(fp, "Player_2_Score: %d\n", pl[1].score);
     // board
-    int count = 0; // counter that increments if board has empty element(used to check if board is completely empty)
     for (int i = 0; i < MAX_ROW; i++)
     {
         for (int j = 0; j < MAX_COL; j++)
@@ -115,54 +136,12 @@ int saveGame(int gameID)
             if (bd[turnPos.currMove].board[i][j] == ' ')
             {
                 fprintf(fp, ".\t");
-                count++;
             }
 
             else
                 fprintf(fp, "%c\t", bd[turnPos.currMove].board[i][j]);
         }
         fprintf(fp, "\n");
-    }
-
-    if (count == MAX_COL * MAX_ROW) // board is empty
-    {
-        Alert("\nCannot save empty game, please make at least one move\n");
-        // deleting last added id
-        FILE * idfp = fopen(IDFN , "r+");//open id file
-        if (idfp == NULL)
-        {
-            initGameId();
-            idfp = fopen(IDFN , "r+");
-        }
-        if(idfp == NULL){
-            printf("ID FIle NOT FOUND!!");
-            fclose(fp);
-            remove(filename);
-            return -1;
-        }
-        fseek(idfp, -6, SEEK_END); // going back to right before last id
-        int size = ftell(idfp);    // getting size without last record
-
-        char buffer[1000]; // declaring buffer
-        int recNum = 0;    // buffer for number of ids
-
-        FILE *tempfp = fopen(TEMPFN, "w+"); // opening temp file
-        rewind(idfp);
-        fscanf(idfp, "%d\n", &recNum);   // getting number of ids
-        recNum--;                        // reducing id by 1
-        fprintf(tempfp, "%d\n", recNum); // storing new count of ids
-        fgets(buffer, 1000, idfp);       // getting ids
-        buffer[size - 2] = '\0';         // removing last rec(ending string right before it)
-        fprintf(tempfp, "%s", buffer);   // printing new records without last one
-
-        fclose(fp);
-        fclose(idfp);
-        fclose(tempfp);
-        remove(filename);
-        remove(IDFN);
-        if (rename(TEMPFN, IDFN) == 1)
-            printf("\nFail to remove empty game");
-        return 1;
     }
 
     fclose(fp);

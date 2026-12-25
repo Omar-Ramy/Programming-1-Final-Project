@@ -48,7 +48,7 @@ void printBoard(char board[MAX_ROW][MAX_COL], int x, int y){
         printf("|");
         for (int c = 0; c < MAX_COL; c++) {
             char cell = board[r][c];
-            for (int i = 0; i < n; i++)   // leave new pieces blank for now
+            for (int i = 0; i < n; i++){   // leave new pieces blank for now
                 if (newR[i] == r && newC[i] == c) cell = ' ';
                 if(highlight[r][c]==1)
                 {
@@ -58,7 +58,7 @@ void printBoard(char board[MAX_ROW][MAX_COL], int x, int y){
                 {
                      printf(RESET WHITE " %c" RESET RED " |", cell);
                 }
-           
+            }
         }
 
         moveCursor(x, y + 3 + r * 2);

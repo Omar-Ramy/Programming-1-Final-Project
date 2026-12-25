@@ -406,19 +406,17 @@ char * fetchGamesSorted(int year, int month , int day){//year = 0 , top 5 , year
         //condition for filter or top 5
     if (year <0)//top 5
     {
-        
-        for (int i = 0; i < 5; i++)
-        {
-            for (int j = 0; j < 8; j++)
+        if(matchCount>0){
+            for (int i = 0; i < 5; i++)
             {
-                //stores latest 5 games into result same format as comment above
-                strcat(result , matchData[i][j]);
+                for (int j = 0; j < 8; j++)
+                {
+                    //stores latest 5 games into result same format as comment above
+                    strcat(result , matchData[i][j]);
+                }
             }
         }
-        
-
-
-
+        else return NULL;
     }
     else{//filter
         int targetDate = year * 10000 + month*100 + day;
