@@ -210,7 +210,7 @@ void printLeaderboard(prof *recieve,int numofplayer){
     drawBorder(x, y + 4 + shown, boxW);
 
     // back button - done like farouk style
-    makebutton(y + 6 + shown, (cols - BTN_WIDTH) / 2 + 1, "[Q] Back", 1);
+    makebutton(y + 6 + shown, (cols - BTN_WIDTH) / 2 + 1, "[Q] Back", 1,BTN_WIDTH);
     fflush(stdout);
 
     do {
@@ -238,7 +238,7 @@ int choose()
         {
          int btnrow=startrow+i*(BTN_HEIGHT+gapy);
          int btncol=startcol+j*(BTN_WIDTH+gapx);
-         makebutton(btnrow,btncol,options[i][j],(selectedrow==i && selectedcol==j));
+         makebutton(btnrow,btncol,options[i][j],(selectedrow==i && selectedcol==j),BTN_WIDTH);
         }
     }
         fflush(stdout);
@@ -278,24 +278,33 @@ int choose()
                 {
                     selectedcol++;
                 }
-            }}
+            }
+        }
             else if(nav==ENTER)
             {
                 return choice[selectedrow][selectedcol];
             }
+            switch(nav){
+            case '1': return 1;         
+            case '2': return 2;        
+            case '3': return 3;       
+            case '4': return 4;    
+            case '5': return 5;          
+            case '6': return 6;                
+            default: break;
         }
     }
-        
-void makebutton(int row,int col,char *data,int isSelected)
+}      
+void makebutton(int row,int col,char *data,int isSelected,int width)
 {
-    int batates=BTN_WIDTH-2;
+    int batates=width-2;
     if(isSelected)
     {
         printf(GREEN);
     }
     moveCursor(col,row);
     printf("+");
-    for(int i=0;i<BTN_WIDTH-2;i++)
+    for(int i=0;i<width-2;i++)
     {
         printf("-");
     }
@@ -314,7 +323,7 @@ void makebutton(int row,int col,char *data,int isSelected)
     }
     moveCursor(col,row+BTN_HEIGHT-1);
     printf("+");
-    for(int i=0;i<BTN_WIDTH-2;i++)
+    for(int i=0;i<width-2;i++)
     {
         printf("-");
     }
@@ -440,10 +449,86 @@ int askAge(const char *prompt){
     }
 }
 
-
 int chooseLeaderboard(){
-
     clearScreen();
+    char *options[2][2]={{"[1]Top Players","[2]Search By Name"},{"[3]Highest Score Lookup","[4]Recent Matches & FIlter By Date"}};
+    int choice[2][2]={{1,2},{3,4}};
+    int selectedrow=0,selectedcol=0;
+    hideCursor();
+    int gapx=4,gapy=1,startrow=6,startcol=18;
+    moveCursor(startcol,startrow-2);
+    printf("please select an option:\n");
+    moveCursor(startcol,startrow+2*(LB_HEIGHT+gapy));
+    printf("use arrow keys to navigate (press [Q] to return):-\n");
+      while(1)
+    {
+        for(int i=0;i<2;i++)
+    {
+        for(int j=0;j<2;j++)
+        {
+         int btnrow=startrow+i*(LB_HEIGHT+gapy);
+         int btncol=startcol+j*(LB_WIDTH+gapx);
+         makebutton(btnrow,btncol,options[i][j],(selectedrow==i && selectedcol==j),LB_WIDTH);
+        }
+    }
+        fflush(stdout);
+        
+        int nav=_getch();
+        if (nav==0 || nav==224)
+        {
+            nav=_getch();
+            selectedrow%=2;
+            selectedcol%=2;
+            if(nav==UP)
+            {
+                if(selectedrow>0)
+                {
+                    selectedrow--;
+                }
+
+            }
+            else if (nav==DOWN)
+        {
+            if(selectedrow<1)
+            {
+                selectedrow++;
+            }
+        }
+            else if(nav==LEFT)
+            {
+                if(selectedcol>0)
+                {
+                    selectedcol--;
+                }
+
+            }
+            else if(nav==RIGHT)
+            {
+                if(selectedcol<1)
+                {
+                    selectedcol++;
+                }
+            }}
+            else if(nav==ENTER)
+            {
+                return choice[selectedrow][selectedcol];
+            }
+            else if(toupper(nav)=='Q')
+            {
+                return 0;
+            }
+            hideCursor();
+            switch(nav){
+            case '1': return 1;         
+            case '2': return 2;        
+            case '3': return 3;       
+            case '4': return 4;                  
+            default: break;
+        }
+    }
+
+
+
 
     /*To Do For Farouk
         prints the 4 button for the leaderboard selection like the choose() function
@@ -458,11 +543,11 @@ int chooseLeaderboard(){
 
 
     // For Testing Purposes Only
-    int choice;
+   /* int choice;
     printf("Enter: ");
     scanf("%d", &choice);
    
-    return choice;
+    return choice;*/
 }
 
 

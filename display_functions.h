@@ -10,6 +10,8 @@
 #define ENTER 13
 #define BTN_WIDTH 20
 #define BTN_HEIGHT 5
+#define LB_WIDTH 40
+#define LB_HEIGHT 5
 #define INPUT_MAX 100   // most characters the user can type
 #define MIN_AGE 1
 #define MAX_AGE 120
@@ -29,7 +31,7 @@ void setInitialWindowSize();
 
 // Drawing helpers
 void drawBorder(int x, int y, int w);
-void makebutton(int row, int col, char *data, int isSelected);
+void makebutton(int row, int col, char *data, int isSelected,int width);
 void Alert(const char *str);
 char *uniInput(char *input, const char *prompt); // Usage: char name[INPUT_MAX + 1]; uniInput(name, "Enter Name");
 int isValidName(const char *s);
