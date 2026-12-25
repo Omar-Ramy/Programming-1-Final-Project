@@ -50,15 +50,16 @@ void printBoard(char board[MAX_ROW][MAX_COL], int x, int y){
             char cell = board[r][c];
             for (int i = 0; i < n; i++){   // leave new pieces blank for now
                 if (newR[i] == r && newC[i] == c) cell = ' ';
+            }
                 if(highlight[r][c]==1)
                 {
-                     printf(RESET YELLOW " %c" RESET RED " |", cell);     // cell that has piece
+                     printf(RESET GREEN " %c" RESET RED " |", cell);     // cell that has piece
                 }
                 else
                 {
                      printf(RESET WHITE " %c" RESET RED " |", cell);
                 }
-            }
+            
         }
 
         moveCursor(x, y + 3 + r * 2);
