@@ -71,7 +71,7 @@ void optionPvP(int id, int isLoaded)
             saveGame(id);
             break;
         default:
-            if (!makeMove((turnPos.currMove % 2) ? pl[1] : pl[0], &bd[turnPos.currMove], move))
+            if (!makeMove((round % 2) ? pl[1] : pl[0], &bd[turnPos.currMove], move))
                 round++;
             break;
         }
