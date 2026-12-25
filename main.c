@@ -4,6 +4,7 @@
 #include <time.h>
 #include <string.h>
 #include <ctype.h>
+#include <direct.h>
 
 #include "connect4board.h"
 #include "game_logic.h"
@@ -16,6 +17,7 @@
 int main()
 {
     int flag =0 ;
+    _mkdir("players"); //create new folder names players
     setInitialWindowSize();
     introScreen();
 

@@ -1,5 +1,4 @@
 #include <stdio.h>
-#include <direct.h>
 #include "variables.h"
 #include <stdlib.h>
 #include <time.h>
@@ -161,9 +160,8 @@ char *loadgameMenuData()
     }
     if (idfp == NULL)
     {
-        Alert("Players folder not found.....\nCreating new players folder...\nPlease try again.");
-        _mkdir("players"); //create new folder names players
-        return "players folder not found";
+         printf("ID FILE NOT FOUND.....");
+        return NULL;
     }
 
     rewind(idfp);
