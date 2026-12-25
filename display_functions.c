@@ -154,7 +154,6 @@ void printLeaderboard(prof *recieve,int numofplayer){
         return;
     }
     if(numofplayer <= 0){
-        free(recieve);
         Alert("No players yet");
         return;
     }
