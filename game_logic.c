@@ -49,6 +49,9 @@ int count_direction(board *b, POS pos, int drow, int dcol, char symbol)
 // counts score
 void score(board *b, POS pos, char symbol)
 {
+    int forward;
+    int backward;
+    int i;
     int score_total = 0;
     //    (drow,dcol)
     // 1- right dir (0,1)
@@ -58,10 +61,10 @@ void score(board *b, POS pos, char symbol)
     int drow[4] = {0, 1, 1, -1};
     int dcol[4] = {1, 0, 1, 1};
 
-    for (int i = 0; i < 4; i++)
+    for (i = 0; i < 4; i++)
     {
-        int forward = count_direction(b, pos, drow[i], dcol[i], symbol);
-        int backward = count_direction(b, pos, -drow[i], -dcol[i], symbol);
+        forward = count_direction(b, pos, drow[i], dcol[i], symbol);
+        backward = count_direction(b, pos, -drow[i], -dcol[i], symbol);
         int count = 1 + forward + backward;
 
         if (count == 4)
@@ -87,6 +90,13 @@ void score(board *b, POS pos, char symbol)
     {
         b->scoreP2 += score_total;
         pl[1].score = b->scoreP2;
+    }
+    // store all (row, col) positions belonging to this chain
+    for (int step = -backward; step <= forward; step++)
+    {
+        int r = pos.row + step * drow[i];
+        int c = pos.col + step * dcol[i];
+        add_chain_pos(r, c);
     }
 }
 
@@ -216,6 +226,7 @@ int computer_move(player comp, board *b)
 }
 
 void checkwin()
+
 {
     if (pl[0].score > pl[1].score)
     {
@@ -231,5 +242,24 @@ void checkwin()
     {
         pl[0].win = 0;
         pl[1].win = 0;
+    }
+}
+
+void add_chain_pos(int row, int col)
+{
+    // skip if this position is already stored
+    for (int i = 0; i < chainCount; i++)
+    {
+        if (chain[i].row == row && chain[i].col == col)
+        {
+            return;
+        }
+    }
+
+    if (chainCount < MAX_CHAIN)
+    {
+        chain[chainCount].row = row;
+        chain[chainCount].col = col;
+        chainCount++;
     }
 }

@@ -11,6 +11,7 @@
 #define MAX_NAME 200
 #define MAX_ROW 6
 #define MAX_COL 7
+#define MAX_CHAIN (MAX_ROW * MAX_COL)
 #define MAX_STEP 43
 #define PLAYERS 2
 
@@ -30,7 +31,7 @@ typedef struct
 typedef struct
 {
     char board[MAX_ROW][MAX_COL]; // declaring board
-    int turn; // this will be either 1 or 2 according to respecitve player
+    int turn;                     // this will be either 1 or 2 according to respecitve player
     // stores scores for player 1 and 2 (for undo and redo)
     int scoreP1;
     int scoreP2;
@@ -45,11 +46,12 @@ typedef struct
     int col;      // column where current move was played (0-6)
     int currMove; // which board are you at (current step/move you are at) RANGE 0 - 41
     /* data */
-    
+
 } POS;
 
-extern board bd[MAX_STEP]; // like book of 43 (include the intial zero board) pages each page has move (max moves 42)
-extern player pl[PLAYERS]; // declaring 2 players pl[0] = player 1 and pl[1] = player 2
-extern POS turnPos;        // current turn position (row and col) and current move (which board you are at)
-extern POS chain[6];       // array for highlight position
+extern board bd[MAX_STEP];   // like book of 43 (include the intial zero board) pages each page has move (max moves 42)
+extern player pl[PLAYERS];   // declaring 2 players pl[0] = player 1 and pl[1] = player 2
+extern POS turnPos;          // current turn position (row and col) and current move (which board you are at)
+extern POS chain[MAX_CHAIN]; // array of (row, col) positions for newly formed chains
+extern int chainCount;       // number of valid positions currently stored in chain[] // array for highlight position
 #endif

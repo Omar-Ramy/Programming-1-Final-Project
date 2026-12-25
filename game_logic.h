@@ -13,4 +13,5 @@ void restart_game();
 int is_board_full(board *b);
 int computer_move(player comp, board *b);
 void checkwin();
+void add_chain_pos(int row, int col);
 #endif
