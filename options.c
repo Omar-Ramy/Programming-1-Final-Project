@@ -106,8 +106,7 @@ void optionPvC(int id, int isLoaded)
 {
     clearScreen();
 
-    int move;
-    int round;
+    int move, round, hasAMoveBeenPlayed = 0;
     if (!isLoaded)
     {
         char name1[INPUT_MAX + 1];
@@ -157,6 +156,7 @@ void optionPvC(int id, int isLoaded)
             if (!makeMove(pl[0], &bd[turnPos.currMove], move))
             {
                 round += 2;
+                hasAMoveBeenPlayed++;
                 computer_move(pl[1], &bd[turnPos.currMove]);
             }
             break;
@@ -164,6 +164,8 @@ void optionPvC(int id, int isLoaded)
         clearScreen();
         bd[turnPos.currMove].turn = round;
         printFullBoard(bd[turnPos.currMove], id, pl[0], pl[1], pl[1].playerType);
+
+        if(hasAMoveBeenPlayed == 1) saveID(id);
 
         if(round==42){
             checkwin();

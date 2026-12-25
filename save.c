@@ -87,12 +87,14 @@ void saveID(int gameID){ // made a new function that saves the ID as soon as a m
         return;
     }
 
-    int numOfId;
+    int numOfId = 0;
     fscanf(idfp, "%d\n", &numOfId);
+    
     fseek(idfp, 0, SEEK_END);
     fprintf(idfp, "%d,", gameID);
     rewind(idfp);
     fprintf(idfp, "%d", ++numOfId);
+    fclose(idfp);
 }
 
 // saves game into txt file and returns game id , if fails returns -1
