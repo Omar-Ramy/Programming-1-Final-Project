@@ -48,7 +48,6 @@ void optionPvP(int id, int isLoaded)
     }
 
     printFullBoard(bd[0], id, pl[0], pl[1], 0);
-    printf("\nRound: %d", round);
 
     while ((move = tolower(_getch())) != 'q')
     {
@@ -130,7 +129,6 @@ void optionPvC(int id, int isLoaded)
     }
 
     printFullBoard(bd[0], id, pl[0], pl[1], pl[1].playerType);
-    printf("\nRound: %d", round);
 
     while ((move = tolower(_getch())) != 'q')
     {
