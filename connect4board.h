@@ -1,9 +1,10 @@
 #ifndef CONNECT4BOARD_H
 #define CONNECT4BOARD_H
 
-#define BOARD_W 29   // width of the grid
-#define HUD_W   68   // width of full HUD
-#define HUD_H   20   // height of full HUD
+#define BOARD_W 29          // width of the grid
+#define HUD_W   68          // width of full HUD
+#define HUD_H   20          // height of full HUD
+#define FALLING_SPEED   50  // in ms, lower is faster
 
 #include "variables.h"
 

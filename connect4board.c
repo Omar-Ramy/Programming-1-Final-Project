@@ -1,10 +1,32 @@
 #include <stdio.h>
 #include <conio.h>
+#include <string.h> // wanted for memcpy
+// memcpy(dest, src, n) copies n bytes of memory from src to dest.  like strcpy but for just data not specifcally strings
+#include <windows.h>
 
 #include "connect4board.h"
 #include "display_functions.h"
 
 void printBoard(char board[MAX_ROW][MAX_COL], int x, int y){
+    static char prev[MAX_ROW][MAX_COL];   // the board as it was last drawn
+    int newR[2], newC[2], n = 0;
+
+    // find the pieces that weren't there last time
+    for (int r = 0; r < MAX_ROW; r++)
+        for (int c = 0; c < MAX_COL; c++)
+            if (prev[r][c] == ' ' && board[r][c] != ' ') {
+                if (n < 2) { newR[n] = r; newC[n] = c; }
+                n++;
+            }
+    if (n > 2) n = 0;                     // loaded game, so don't animate
+
+    // in PvC two pieces appear at once: X has to fall first
+    if (n == 2 && board[newR[0]][newC[0]] == 'O') {
+        int tr = newR[0], tc = newC[0];
+        newR[0] = newR[1]; newC[0] = newC[1];
+        newR[1] = tr;      newC[1] = tc;
+    }
+
     moveCursor(x, y);
     printf("  1   2   3   4   5   6   7 ");
 
@@ -15,13 +37,33 @@ void printBoard(char board[MAX_ROW][MAX_COL], int x, int y){
         moveCursor(x, y + 2 + r * 2);
         printf("|");
         for (int c = 0; c < MAX_COL; c++) {
-            printf(RESET WHITE " %c" RESET RED " |", board[r][c]);
+            char cell = board[r][c];
+            for (int i = 0; i < n; i++)   // leave new pieces blank for now
+                if (newR[i] == r && newC[i] == c) cell = ' ';
+            printf(RESET WHITE " %c" RESET RED " |", cell);     // cell that has piece
         }
 
         moveCursor(x, y + 3 + r * 2);
         printf("+---+---+---+---+---+---+---+");
     }
+
+    // Main falling logic, drop each new piece down its column
+    for (int i = 0; i < n; i++) {
+        int col = x + 2 + newC[i] * 4;
+        for (int r = 0; r <= newR[i]; r++) {
+            moveCursor(col, y + 2 + r * 2);
+            printf(WHITE "%c", board[newR[i]][newC[i]]);
+            fflush(stdout);
+            if (r < newR[i]) {
+                Sleep(FALLING_SPEED);
+                moveCursor(col, y + 2 + r * 2);
+                printf(" ");
+            }
+        }
+    }
     printf(RESET);
+
+    memcpy(prev, board, sizeof prev);     // remember for next time VERY IMPORTANT
 }
 
 void initBoard(board *b) {
