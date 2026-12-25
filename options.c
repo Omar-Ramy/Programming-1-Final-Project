@@ -197,6 +197,7 @@ void optionLoadGame()
         Alert("No saved games found!");
         return;
     }
+    else if(strcmp(str, "players folder not found") == 0) return;
 
     // Making Array of IDs
     int *Ids = NULL;
