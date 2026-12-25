@@ -151,13 +151,11 @@ void printLeaderboard(prof *recieve,int numofplayer){
     int c;
     if(recieve == NULL){
         Alert("LeaderBoard Error - No File found");
-        _getch();               // keep the alert on screen until a key is pressed
         return;
     }
     if(numofplayer <= 0){
         free(recieve);
         Alert("No players yet");
-        _getch();
         return;
     }
 
@@ -431,7 +429,6 @@ void askName(char *out, const char *prompt, const char *notSame){
         } else {
             return;
         }
-        _getch();                             // keep the alert up until a key is pressed
     }
 }
 
@@ -445,7 +442,6 @@ int askAge(const char *prompt){
 
         clearScreen();
         Alert("Invalid age!\nEnter a number from 1 to 120.");
-        _getch();
     }
 }
 
