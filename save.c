@@ -299,8 +299,9 @@ int savePlayer()
             {
                 found[j] = 1;
                 int nameLength = strlen(tok);
-                strtok(NULL, ",");                         // standing at age
-                fseek(playerfp, nameLength + 5, SEEK_CUR); // skip name + age
+                tok = strtok(NULL, ",");                         // standing at age
+                fseek(playerfp, nameLength + 1, SEEK_CUR); // skip name
+                fprintf(playerfp, "%03d,", pl[j].age);
                 tok = strtok(NULL, ",");                   // get total matches
 
                 fprintf(playerfp, "%03d,", (atoi(tok) + 1)); // incrementing total matches
