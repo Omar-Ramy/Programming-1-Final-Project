@@ -49,9 +49,6 @@ int count_direction(board *b, POS pos, int drow, int dcol, char symbol)
 // counts score
 void score(board *b, POS pos, char symbol)
 {
-    int forward;
-    int backward;
-    int i;
     int score_total = 0;
     //    (drow,dcol)
     // 1- right dir (0,1)
@@ -61,23 +58,40 @@ void score(board *b, POS pos, char symbol)
     int drow[4] = {0, 1, 1, -1};
     int dcol[4] = {1, 0, 1, 1};
 
-    for (i = 0; i < 4; i++)
+    // reset highlight array on a new turn (in PvC, keep X's chain while Computer 'O' plays)
+    if (!(pl[1].playerType == 1 && symbol == 'O'))
     {
-        forward = count_direction(b, pos, drow[i], dcol[i], symbol);
-        backward = count_direction(b, pos, -drow[i], -dcol[i], symbol);
-        int count = 1 + forward + backward;
+        chainCount = 0;
+    }
 
-        if (count == 4)
+    for (int i = 0; i < 4; i++)
+    {
+        int forward = count_direction(b, pos, drow[i], dcol[i], symbol);
+        int backward = count_direction(b, pos, -drow[i], -dcol[i], symbol);
+        int count = 1 + forward + backward;
+        // enter the if condition only if there is chain so the chain function work as intended
+        if (count >= 4)
         {
-            score_total += 100;
-        }
-        else if (count == 5)
-        {
-            score_total += 150;
-        }
-        else if (count >= 6)
-        {
-            score_total += 200;
+            if (count == 4)
+            {
+                score_total += 100;
+            }
+            else if (count == 5)
+            {
+                score_total += 150;
+            }
+            else
+            {
+                score_total += 200;
+            }
+
+            // store all (row, col) positions belonging to this chain
+            for (int step = -backward; step <= forward; step++)
+            {
+                int r = pos.row + step * drow[i];
+                int c = pos.col + step * dcol[i];
+                add_chain_pos(r, c);
+            }
         }
     }
 
@@ -90,13 +104,6 @@ void score(board *b, POS pos, char symbol)
     {
         b->scoreP2 += score_total;
         pl[1].score = b->scoreP2;
-    }
-    // store all (row, col) positions belonging to this chain
-    for (int step = -backward; step <= forward; step++)
-    {
-        int r = pos.row + step * drow[i];
-        int c = pos.col + step * dcol[i];
-        add_chain_pos(r, c);
     }
 }
 
@@ -140,6 +147,7 @@ int undoMove()
         pl[0].score = bd[turnPos.currMove].scoreP1;
         pl[1].score = bd[turnPos.currMove].scoreP2;
         redoCredit += steps; // increment redo credit when undoing a move
+        chainCount = 0;      // clear previous highlight on undo
     }
     else
     {
@@ -158,6 +166,7 @@ int redoMove()
         pl[0].score = bd[turnPos.currMove].scoreP1;
         pl[1].score = bd[turnPos.currMove].scoreP2;
         redoCredit -= steps; // decrement redo credit when redoing a move
+        chainCount = 0;      // clear previous highlight on redo
     }
     else
     {
@@ -186,6 +195,8 @@ void restart_game()
     turnPos.currMove = 0;
     // reset the credit of redo/undo
     redoCredit = 0;
+    // reset highlighted chain positions
+    chainCount = 0;
     // reset turns
     for (int i = 1; i < MAX_STEP; i++)
     {
@@ -260,6 +271,7 @@ void add_chain_pos(int row, int col)
     {
         chain[chainCount].row = row;
         chain[chainCount].col = col;
+        chain[chainCount].currMove = 0; // currMove set to zero as it is not used and to evade garbage value
         chainCount++;
     }
 }
