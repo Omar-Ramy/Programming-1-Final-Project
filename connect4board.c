@@ -8,6 +8,16 @@
 #include "display_functions.h"
 
 void printBoard(char board[MAX_ROW][MAX_COL], int x, int y){
+    int highlight[MAX_ROW][MAX_COL]={0}; 
+    for(int k=0;k<chainCount;k++)
+    {
+        int r=chain[k].row;
+        int c=chain[k].col;
+        if(r>=0 && r<MAX_ROW && c>=0 && c<MAX_COL )
+        {
+            highlight[r][c]=1;
+        }
+    }
     static char prev[MAX_ROW][MAX_COL];   // the board as it was last drawn
     int newR[2], newC[2], n = 0;
 
@@ -40,7 +50,15 @@ void printBoard(char board[MAX_ROW][MAX_COL], int x, int y){
             char cell = board[r][c];
             for (int i = 0; i < n; i++)   // leave new pieces blank for now
                 if (newR[i] == r && newC[i] == c) cell = ' ';
-            printf(RESET WHITE " %c" RESET RED " |", cell);     // cell that has piece
+                if(highlight[r][c]==1)
+                {
+                     printf(RESET YELLOW " %c" RESET RED " |", cell);     // cell that has piece
+                }
+                else
+                {
+                     printf(RESET WHITE " %c" RESET RED " |", cell);
+                }
+           
         }
 
         moveCursor(x, y + 3 + r * 2);
@@ -61,9 +79,23 @@ void printBoard(char board[MAX_ROW][MAX_COL], int x, int y){
             }
         }
     }
+    for(int k=0;k<chainCount;k++)
+    {
+         int r=chain[k].row;
+        int c=chain[k].col;
+        if(r>=0 && r<MAX_ROW && c>=0 && c<MAX_COL )
+        {
+             moveCursor(x+2+c*4, y + 2 + r * 2);
+             printf(YELLOW"%c",board[r][c]);
+        }
+    }
     printf(RESET);
+    fflush(stdout);
+
 
     memcpy(prev, board, sizeof prev);     // remember for next time VERY IMPORTANT
+    chainCount=0;
+
 }
 
 void initBoard(board *b) {
