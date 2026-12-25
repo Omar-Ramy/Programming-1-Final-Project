@@ -227,6 +227,46 @@ void optionLoadGame()
         token = strtok(NULL, ",");
     }
 
+    // keep only the IDs that still have a save file
+    int saved = 0;
+    for (int i = 0; i < count; i++) {
+        char filename[200];
+        snprintf(filename, sizeof filename, "players/%d.txt", Ids[i]);
+        FILE *f = fopen(filename, "r");
+        if (f != NULL) {
+            fclose(f);
+            Ids[saved++] = Ids[i];
+        }
+    }
+    count = saved;
+
+    if (count == 0) {
+        free(str);
+        free(Ids);
+        Alert("No saved games found!");
+        return;
+    }
+
+    // list the IDs below where uniInput draws its box
+    int cols, rows;
+    getScreenSize(&cols, &rows);
+
+    // Centering Stuff
+    int y = (rows - 4) / 2 + 1;          
+    int perLine = 8;
+
+    moveCursor((cols - 15) / 2 + 1, y + 5);
+    printf(YELLOW "Saved Game IDs:" RESET);
+
+    //puts Ids Neately and nicely :)
+    for (int i = 0; i < count && y + 6 + i / perLine <= rows; i++) {
+        int inLine = count - (i / perLine) * perLine;    // IDs on this line
+        if (inLine > perLine) inLine = perLine;
+        int x = (cols - (inLine * 7 - 3)) / 2 + 1;       // 4 digits + 3 spaces each
+        moveCursor(x + (i % perLine) * 7, y + 6 + i / perLine);
+        printf("%d", Ids[i]);
+    }
+
     char input[INPUT_MAX + 1];
     uniInput(input, "Enter Game ID");
 
