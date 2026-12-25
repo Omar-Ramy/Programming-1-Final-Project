@@ -49,7 +49,7 @@ void printFullBoard(board b, int gameID, player p1, player p2, int mode){
     clearScreen();
 
     moveCursor(hudX, top);
-    printf("CONNECT 4  |  Game ID: #%04d  |  Mode:%s", gameID, (mode ? "PvC" : "PvP"));
+    printf("CONNECT 4  |  Game ID: #%04d  |  Mode:%s  | Round: %d", gameID, (mode ? "PvC" : "PvP"), b.turn);
 
     moveCursor(hudX, top + 1);
     printf(BLUE "Player 1 (%c): %s (Age: %d)", p1.symbol, p1.name, p1.age);

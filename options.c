@@ -96,8 +96,6 @@ void optionPvP(int id, int isLoaded)
 
             break;
         }
-
-        printf("\nRound: %d", round);
     }
     restart_game();
     return;
