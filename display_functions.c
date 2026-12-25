@@ -222,10 +222,16 @@ int choose()
     int selectedrow=0,selectedcol=0;
     hideCursor();
     clearScreen();
-    int gapx=4,gapy=1,startrow=6,startcol=38;
-    moveCursor(startcol,startrow-2);
+    int gapx=4,gapy=1;
+    int cols, rows;
+    getScreenSize(&cols, &rows);
+    int startcol = (cols - (2*BTN_WIDTH + gapx)) / 2 + 1;
+    int startrow = (rows - (3*(BTN_HEIGHT+gapy) + 3)) / 2 + 3;   // +3 leaves room for the title
+    if (startcol < 1) startcol = 1;
+    if (startrow < 3) startrow = 3;
+    moveCursor((cols - 24) / 2 + 1, startrow-2);
     printf("please select an option:\n");
-    moveCursor(startcol,startrow+3*(BTN_HEIGHT+gapy));
+    moveCursor((cols - 28) / 2 + 1, startrow+3*(BTN_HEIGHT+gapy));
     printf("use arrow keys to navigate:-\n");
     while(1)
     {
@@ -291,7 +297,8 @@ int choose()
             default: break;
         }
     }
-}      
+}
+      
 void makebutton(int row,int col,char *data,int isSelected,int width)
 {
     int batates=width-2;
@@ -450,10 +457,16 @@ int chooseLeaderboard(){
     int choice[2][2]={{1,2},{3,4}};
     int selectedrow=0,selectedcol=0;
     hideCursor();
-    int gapx=4,gapy=1,startrow=6,startcol=18;
-    moveCursor(startcol,startrow-2);
+    int gapx=4,gapy=1;
+    int cols, rows;
+    getScreenSize(&cols, &rows);
+    int startcol = (cols - (2*LB_WIDTH + gapx)) / 2 + 1;
+    int startrow = (rows - (2*(LB_HEIGHT+gapy) + 3)) / 2 + 3;   // +3 leaves room for the title
+    if (startcol < 1) startcol = 1;
+    if (startrow < 3) startrow = 3;
+    moveCursor((cols - 24) / 2 + 1, startrow-2);
     printf("please select an option:\n");
-    moveCursor(startcol,startrow+2*(LB_HEIGHT+gapy));
+    moveCursor((cols - 50) / 2 + 1, startrow+2*(LB_HEIGHT+gapy));
     printf("use arrow keys to navigate (press [Q] to return):-\n");
       while(1)
     {
