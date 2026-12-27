@@ -12,7 +12,7 @@
 #include "display_functions.h"
 #include "options.h"
 
-void optionPvP(int id, int isLoaded)
+void optionPvP(int id, int isLoaded)//if the player chooses option 1 (pvp) in the main menu
 {
     clearScreen();
 
@@ -102,7 +102,7 @@ void optionPvP(int id, int isLoaded)
     restart_game();
     return;
 }
-void optionPvC(int id, int isLoaded)
+void optionPvC(int id, int isLoaded) //if the player chooses option 2 (pvc) in the main menu
 {
     clearScreen();
 
@@ -189,7 +189,7 @@ void optionPvC(int id, int isLoaded)
     restart_game();
     return;
 }
-void optionLoadGame()
+void optionLoadGame() //if the player chooses option 3 (load a game) in the main menu
 {
     clearScreen();
 
@@ -310,7 +310,7 @@ void optionLoadGame()
 
     return;
 }
-void optionLeaderboard()
+void optionLeaderboard() //if the player chooses option 4 (leaderboard) in the main menu
 {
     int numofplayer = 0;
     prof *recie = NULL;
@@ -345,7 +345,7 @@ void optionLeaderboard()
 
     return;
 }
-void optionRules()
+void optionRules() //if the player chooses option 5 (show rules) in the main menu
 {
     const char *lines[] = {
         "#GAMEPLAY",
@@ -419,6 +419,8 @@ void optionRules()
 
     return;
 }
+
+//Functions for choices in the leaderboard screen:
 
 // Search by Player Name (Profile & Match History)
 void optionSearchPlayer()

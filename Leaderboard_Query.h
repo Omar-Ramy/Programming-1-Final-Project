@@ -13,7 +13,7 @@ typedef struct
     char * matchHistory;
     int age;//only used for display
     /* data */
-} prof;
+} prof; //profile
 
 typedef struct 
 {
