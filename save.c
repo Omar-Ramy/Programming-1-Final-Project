@@ -4,6 +4,7 @@
 #include <time.h>
 #include <string.h>
 #include "display_functions.h"
+#include "Leaderboard_Query.h"
 #define IDFN "players/gameid.txt" // ID file name
 #define TEMPFN "players/temp.txt" // temp file name
 #define PLAYERFN "players/players.txt" // players file name
@@ -207,6 +208,24 @@ int loadGame(int gameID){
     fscanf(gamefp , " Player_1_Score: %d\n" , &pl[0].score);
     fscanf(gamefp , " Player_2_Name: %200[^\n]\n" , pl[1].name);
     fscanf(gamefp , " Player_2_Score: %d\n" , &pl[1].score);
+    bd[0].scoreP1 = pl[0].score;
+    bd[0].scoreP2 = pl[1].score;
+
+     for (int i = 0; i < 2; i++) {
+        char copy[200];
+        sprintf(copy, "%s", pl[i].name);   // keeps the real name unchanged, because search player make the playername upper
+        prof profile;                                    
+        pl[i].age = 0;
+        if (searchPlayer(copy, &profile) == 0) {
+            pl[i].age = profile.age;
+            free(profile.matchHistory);
+        }
+    }
+
+    pl[0].playerType = 0;
+    pl[1].playerType = (strcmp(pl[1].name, "Computer") == 0);
+    if (pl[1].playerType) pl[1].age = 999;
+
     char tempBoardElement;
     for (int i = 0; i < 6; i++)
     {

@@ -116,7 +116,7 @@ void optionPvC(int id, int isLoaded) //if the player chooses option 2 (pvc) in t
 
         pl[0] = (player){"", age1, 0, 0, 0, 'X'};
         snprintf(pl[0].name, sizeof pl[0].name, "%s", name1);
-        pl[1] = (player){"Computer", 99999, 1, 0, 0, 'O'};
+        pl[1] = (player){"Computer", 999, 1, 0, 0, 'O'};
 
         initBoard(&bd[0]);
         id = generateID();

@@ -1,4 +1,4 @@
-24
+27
 ame ID: 3998
 TIMESTAMP: 2026-12-28 21:10:46
 Mode: PVP
@@ -190,4 +190,28 @@ Player_1_Name: Mostafa
 Player_1_Score: 250
 Player_2_Name: Computer
 Player_2_Score: 400
+Player 2 Win!
+Game ID: 4741
+TIMESTAMP: 2026-12-28 22:29:09
+Mode: PVP
+Player_1_Name: Ali
+Player_1_Score: 850
+Player_2_Name: Sara
+Player_2_Score: 700
+Player 1 Win!
+Game ID: 4905
+TIMESTAMP: 2026-12-28 22:29:43
+Mode: PVP
+Player_1_Name: Mona
+Player_1_Score: 400
+Player_2_Name: Nour
+Player_2_Score: 250
+Player 1 Win!
+Game ID: 4973
+TIMESTAMP: 2026-12-28 22:31:57
+Mode: PVC
+Player_1_Name: Ali
+Player_1_Score: 400
+Player_2_Name: Sara
+Player_2_Score: 450
 Player 2 Win!
