@@ -420,8 +420,8 @@ int saveMatch(int gameID)
         printf("Fatal Error History File Not Found.....");
         return -1;
     }
-    char numOfEl[4];
-    fgets(numOfEl, 4, fp);
+    char numOfEl[20]; // number of matches played (top number in match history.txt) thanks for no comment ya deyaa very helpful bro
+    fgets(numOfEl, 20, fp);
     int num = atoi(numOfEl);
     rewind(fp);
     fprintf(fp, "%d\n", ++num);

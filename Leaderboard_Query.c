@@ -395,22 +395,22 @@ char * fetchGamesSorted(int year, int month , int day){//year = 0 , top 5 , year
         return NULL;
     }
     char * result;
-    char numOfMatch[4];
-    fgets(numOfMatch , 4 , matchfp);
+    char numOfMatch[20];
+    fgets(numOfMatch , 20 , matchfp);
     int matchCount = atoi(numOfMatch);
 
-    result = malloc(5 * 8 * 300);//allocates array of 8 strings each of size 300
+    result = malloc(matchCount * 8 * 200);//allocates 200 chars for each match entry for each match
     strcpy(result , "");
-    if (matchCount <= 0) { // Fixes the 
+    if (matchCount <= 0) { // Fixes the (bro forgor) (he said it fixes when there are 0 matches played)
         fclose(matchfp);
         return result;
     }
-    char matchData[matchCount][8][300];
+    char matchData[matchCount][8][200];
     for (int i = matchCount-1; i >=0; i--)
         {   //get 8 match entries of single game
             for (int j = 0; j < 8; j++)
             {
-                fgets(matchData[i][j],300,matchfp);//stores match data in array of strings 1. id 2.time 3.year 4.p1 name 5.p1 score 6.p2 name 7.p2 score 8.game result
+                fgets(matchData[i][j],200,matchfp);//stores match data in array of strings 1. id 2.time 3.year 4.p1 name 5.p1 score 6.p2 name 7.p2 score 8.game result
             }
         }
 
