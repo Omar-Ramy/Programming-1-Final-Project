@@ -283,7 +283,7 @@ HighestData * highestGame(char * playerName){
     int found = 0 , currScore;
     char datatemp[3000] , nameCmp[200];
     strcpy(datatemp , target.matchHistory);
-    HighestData * result = malloc(sizeof(HighestData));
+    HighestData * result = calloc(1, sizeof(HighestData));
     char * tok = strtok(datatemp , "\n");//id
     int moreThanOneIteration = 0;
     while (!found)
@@ -293,10 +293,11 @@ HighestData * highestGame(char * playerName){
         {
             tok = strtok(NULL , "\n");//in case not first game doesnt reset strtok
         }
-        
+        if (tok == NULL) break;
         sscanf(tok , "Game ID: %d\n" , &(result ->maxGameId));
 
         tok = strtok(NULL , "\n");//time
+        if (tok == NULL) break;
         result ->timstamp = malloc(21);
         sscanf(tok ,"TIMESTAMP:  %19[^\n]\n" , result ->timstamp);
 
@@ -394,6 +395,10 @@ char * fetchGamesSorted(int year, int month , int day){//year = 0 , top 5 , year
 
     result = malloc(5 * 8 * 300);//allocates array of 8 strings each of size 300
     strcpy(result , "");
+    if (matchCount <= 0) { // Fixes the 
+        fclose(matchfp);
+        return result;
+    }
     char matchData[matchCount][8][300];
     for (int i = matchCount-1; i >=0; i--)
         {   //get 8 match entries of single game
@@ -406,8 +411,7 @@ char * fetchGamesSorted(int year, int month , int day){//year = 0 , top 5 , year
         //condition for filter or top 5
     if (year <0)//top 5
     {
-        if(matchCount>0){
-            for (int i = 0; i < 5; i++)
+            for (int i = 0; i < 5 && i < matchCount; i++)
             {
                 for (int j = 0; j < 8; j++)
                 {
@@ -415,8 +419,6 @@ char * fetchGamesSorted(int year, int month , int day){//year = 0 , top 5 , year
                     strcat(result , matchData[i][j]);
                 }
             }
-        }
-        else return NULL;
     }
     else{//filter
         int targetDate = year * 10000 + month*100 + day;

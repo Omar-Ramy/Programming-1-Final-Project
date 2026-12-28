@@ -137,9 +137,7 @@ void printFullBoard(board b, int gameID, player p1, player p2, int mode){
     printf("Score: %d" RESET, b.scoreP2);
 
     moveCursor(hudX, top + 3);
-    printf(YELLOW "Current Turn: %s [%c]" RESET,
-           (!((b.turn) % 2)) ? p1.name   : p2.name,
-           (!((b.turn) % 2)) ? p1.symbol : p2.symbol);
+    printf(YELLOW "Current Turn: %s [%c]" RESET,(!((b.turn) % 2)) ? p1.name:p2.name,(!((b.turn) % 2)) ? p1.symbol:p2.symbol);
 
     printBoard(b.board, boardX, top + 5);
 
