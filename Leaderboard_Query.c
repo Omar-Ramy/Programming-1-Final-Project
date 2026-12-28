@@ -281,8 +281,12 @@ HighestData * highestGame(char * playerName){
     prof target;
     searchPlayer(playerName , &target);
     int found = 0 , currScore;
-    char datatemp[3000] , nameCmp[200];
+    char nameCmp[200];
+
+    char *datatemp = malloc(strlen(target.matchHistory) + 1);
+    if (datatemp == NULL) return NULL;
     strcpy(datatemp , target.matchHistory);
+    
     HighestData * result = calloc(1, sizeof(HighestData));
     char * tok = strtok(datatemp , "\n");//id
     int moreThanOneIteration = 0;
@@ -349,6 +353,8 @@ HighestData * highestGame(char * playerName){
         
         moreThanOneIteration++;
     }
+
+     free(datatemp);
     
     if (found)
     {
