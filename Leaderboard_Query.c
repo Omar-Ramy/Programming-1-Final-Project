@@ -148,8 +148,8 @@ int searchPlayer(char * playerName , prof * profile )
     int notFirst = 0;
     for (int i = 0; i < matchCount; i++)
         {
-                sscanf(matchData[i][3] , "Player_1_Name: %s\n" , matchName1);//get player 1 name
-                sscanf(matchData[i][5] , "Player_2_Name: %s\n" , matchName2);//get player 2 name
+                sscanf(matchData[i][3] , "Player_1_Name: %100[^\n]\n" , matchName1);//get player 1 name
+                sscanf(matchData[i][5] , "Player_2_Name: %100[^\n]\n" , matchName2);//get player 2 name
                 toUpper(matchName1);
                 toUpper(matchName2);
                 if (strcmp(matchName1 , playerName) == 0 || strcmp(matchName2 , playerName) == 0)
@@ -303,7 +303,7 @@ HighestData * highestGame(char * playerName){
         strtok(NULL , "\n");//year
 
         tok = strtok(NULL , "\n");//p1 name
-        sscanf(tok , "Player_1_Name: %s" , nameCmp);
+        sscanf(tok , "Player_1_Name: %100[^\n]" , nameCmp);
         //compare if names are equal (if not then op)
         toUpper(nameCmp);
         if (strcmp(nameCmp , playerName) != 0)
@@ -326,7 +326,7 @@ HighestData * highestGame(char * playerName){
         
         tok = strtok(NULL , "\n");//p2 name
         
-        sscanf(tok , "Player_2_Name: %s" , nameCmp);
+        sscanf(tok , "Player_2_Name: %100[^\n]" , nameCmp);
         //compare if names are equal (if not then op)
         toUpper(nameCmp);
         if (strcmp(nameCmp , playerName) != 0)
