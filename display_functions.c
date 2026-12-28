@@ -432,6 +432,8 @@ void askName(char *out, const char *prompt, const char *notSame){
             Alert("Invalid name!\nUse letters and spaces only.");
         } else if (notSame && _stricmp(out, notSame) == 0) {
             Alert("Invalid name!\nBoth players must have different names.");
+        } else if (_stricmp(out, "Computer") == 0) {
+             Alert("That name is reserved!\nPlease choose another one.");
         } else {
             return;
         }
