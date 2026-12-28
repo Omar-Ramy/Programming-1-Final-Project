@@ -131,8 +131,8 @@ int searchPlayer(char * playerName , prof * profile )
 
 
 
-    profile -> matchHistory = malloc(matchCount * 8 * 300);
-    char matchData[matchCount][8][300];
+    profile -> matchHistory = malloc(((matchCount) ? matchCount : 1) * 8 * 200);
+    char matchData[matchCount][8][200];
     strcpy(profile -> matchHistory , "No Matches Found");//initialising match history
 
     //reading reverse order all matches

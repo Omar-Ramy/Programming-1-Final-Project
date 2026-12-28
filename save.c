@@ -212,7 +212,7 @@ int loadGame(int gameID){
     bd[0].scoreP2 = pl[1].score;
 
      for (int i = 0; i < 2; i++) {
-        char copy[200];
+        char copy[201];
         sprintf(copy, "%s", pl[i].name);   // keeps the real name unchanged, because search player make the playername upper
         prof profile;                                    
         pl[i].age = 0;

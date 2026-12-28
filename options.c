@@ -64,6 +64,7 @@ void optionPvP(int id, int isLoaded)//if the player chooses option 1 (pvp) in th
             restart_game();
             round = 0;
             isLoaded = 0;
+            hasAMoveBeenPlayed = 0;
             break;
         case 's':
             saveGame(id);
@@ -148,6 +149,7 @@ void optionPvC(int id, int isLoaded) //if the player chooses option 2 (pvc) in t
             restart_game();
             round = 0;
             isLoaded = 0;
+            hasAMoveBeenPlayed = 0;
             break;
         case 's':
             saveGame(id);
@@ -199,7 +201,10 @@ void optionLoadGame() //if the player chooses option 3 (load a game) in the main
         Alert("No saved games found!");
         return;
     }
-    else if(strcmp(str, "players folder not found") == 0) return;
+    else if(strcmp(str, "players folder not found") == 0){ 
+        free(str);
+        return;
+    }
 
     // Making Array of IDs
     int *Ids = NULL;
@@ -491,6 +496,7 @@ void optionHighestScore()
 
     for (int i = 0; i < n; i++)
         free(all[i].matchHistory);
+    free(res);
     free(all);
 }
 // Recent Matches & Filter by Date:
