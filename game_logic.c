@@ -141,7 +141,7 @@ int makeMove(player p, board *game_board, char move)
 int undoMove()
 {
     int steps = (pl[1].playerType == 1) ? 2 : 1;
-    if (turnPos.currMove >= steps && bd[turnPos.currMove - steps].turn != 0)
+    if (turnPos.currMove >= steps && turnPos.currMove != 0)
     {
         turnPos.currMove -= steps;
         pl[0].score = bd[turnPos.currMove].scoreP1;
