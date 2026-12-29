@@ -362,10 +362,9 @@ int savePlayer()
         if (fail == 2)
         {
             fseek(playerfp, after, SEEK_SET);
-            /* code */
+            
         }
 
-        /* code */
     }
     // adding new record if player was not found
     if (found[0] == 0)
@@ -389,7 +388,6 @@ int savePlayer()
         }
         fseek(playerfp, 0, SEEK_END);
         fprintf(playerfp, "%s,%03d,%03d,%03d,%03d,%03d,%04d\n", pl[0].name, pl[0].age, 1, win, loss, draw, pl[0].score);
-        /* code */
     }
     if (found[1] == 0)
     {
@@ -412,7 +410,6 @@ int savePlayer()
         }
         fseek(playerfp, 0, SEEK_END);
         fprintf(playerfp, "%s,%03d,%03d,%03d,%03d,%03d,%04d\n", pl[1].name, pl[1].age, 1, win, loss, draw, pl[1].score);
-        /* code */
     }
 
     fclose(playerfp);
@@ -474,3 +471,15 @@ int saveMatch(int gameID)
 
 
 
+int saveEmptyPlayer(int idpl){
+    FILE * playerfp = fopen(PLAYERFN , "r+");
+    rewind(playerfp);
+    int count;
+    fscanf(playerfp , "%d\n" , &count);
+    rewind(playerfp);
+    fprintf(playerfp , "%06d\n" , ++count);
+    fseek(playerfp , 0 , SEEK_END);
+    fprintf(playerfp, "%s,%03d,%03d,%03d,%03d,%03d,%04d\n", pl[idpl].name, pl[idpl].age, 0, 0, 0, 0, pl[idpl].score);
+    fclose(playerfp);
+    return -1;
+}

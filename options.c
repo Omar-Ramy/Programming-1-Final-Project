@@ -68,6 +68,18 @@ void optionPvP(int id, int isLoaded)//if the player chooses option 1 (pvp) in th
             break;
         case 's':
             saveGame(id);
+            prof buff;
+            char temp[200];
+            strcpy(temp , pl[0].name);
+            if (searchPlayer( temp , &buff) == -1)
+            {
+                saveEmptyPlayer(0);
+            }
+            strcpy(temp , pl[1].name);
+            if (searchPlayer(temp  , &buff) == -1)
+            {
+                saveEmptyPlayer(1);
+            }
             break;
         default:
             if (!makeMove((round % 2) ? pl[1] : pl[0], &bd[turnPos.currMove], move)){

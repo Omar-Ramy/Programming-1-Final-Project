@@ -21,4 +21,5 @@ int saveMatch(int gameID);
 void initGameId();
 void initPlayer();
 void initMatch();
+int saveEmptyPlayer(int whichPlayer);
 #endif
