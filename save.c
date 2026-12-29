@@ -90,8 +90,17 @@ void saveID(int gameID){ // made a new function that saves the ID as soon as a m
         return;
     }
 
-    int numOfId = 0;
+    int numOfId = 0, readID;
     fscanf(idfp, "%d\n", &numOfId);
+
+    for (int i = 0; i < numOfId; i++)
+    {
+        if (fscanf(idfp, "%d,", &readID) == 1 && readID == gameID)
+        {
+            fclose(idfp);   // already saved, nothing to do
+            return;
+        }
+    }
     
     fseek(idfp, 0, SEEK_END);
     fprintf(idfp, "%d,", gameID);
