@@ -12,28 +12,31 @@
 
 void initGameId(){
     FILE * fp = fopen(IDFN , "w+");
-    fprintf(fp ,"0\n");
+    if (fp == NULL) return;
+    fprintf(fp ,"000000\n");
     fclose(fp);
 }
 void initPlayer(){
     FILE * fp = fopen(PLAYERFN , "w+");
-    fprintf(fp ,"0\n");
+    if (fp == NULL) return;
+    fprintf(fp ,"000000\n");
     fclose(fp);
 }
 void initMatch(){
     FILE * fp = fopen(HISTORYFN , "w+");
-    fprintf(fp ,"0\n");
+    if (fp == NULL) return;
+    fprintf(fp ,"000000\n");
     fclose(fp);
 }
 
 
 
 int generateID(){
-    FILE * idfp = fopen(IDFN , "r+");
+    FILE * idfp = fopen(IDFN , "r");
     if (idfp == NULL)
     {
          initGameId();
-         idfp = fopen(IDFN , "r+");
+         idfp = fopen(IDFN , "r");
     }
     
     if (idfp == NULL)
@@ -93,7 +96,7 @@ void saveID(int gameID){ // made a new function that saves the ID as soon as a m
     fseek(idfp, 0, SEEK_END);
     fprintf(idfp, "%d,", gameID);
     rewind(idfp);
-    fprintf(idfp, "%d\n", ++numOfId);
+    fprintf(idfp, "%06d", ++numOfId);
     fclose(idfp);
 }
 
@@ -153,11 +156,11 @@ int saveGame(int gameID)
 
 char *loadgameMenuData()
 {
-    FILE *idfp = fopen(IDFN, "r+");
+    FILE *idfp = fopen(IDFN, "r");
     if (idfp == NULL)
     {
         initGameId();
-        idfp = fopen(IDFN , "r+");
+        idfp = fopen(IDFN , "r");
     }
     if (idfp == NULL)
     {
@@ -359,7 +362,7 @@ int savePlayer()
     if (found[0] == 0)
     {
         rewind(playerfp);
-        fprintf(playerfp, "%d", ++count);
+        fprintf(playerfp, "%06d", ++count);
         int win = 0, loss = 0, draw = 0;
         switch (pl[0].win)
         {
@@ -382,7 +385,7 @@ int savePlayer()
     if (found[1] == 0)
     {
         rewind(playerfp);
-        fprintf(playerfp, "%d", ++count);
+        fprintf(playerfp, "%06d", ++count);
         int win = 0, loss = 0, draw = 0;
         switch (pl[1].win)
         {
@@ -424,7 +427,7 @@ int saveMatch(int gameID)
     fgets(numOfEl, 20, fp);
     int num = atoi(numOfEl);
     rewind(fp);
-    fprintf(fp, "%d\n", ++num);
+    fprintf(fp, "%06d", ++num);
     fseek(fp, 0, SEEK_END);
     fprintf(fp, "Game ID: %d\n", gameID); // storing game id
                                           // time stamp

@@ -196,16 +196,15 @@ void optionLoadGame() //if the player chooses option 3 (load a game) in the main
     clearScreen();
 
     char *str = loadgameMenuData();
-    if (strcmp(str, "No saved games found!") == 0)
-    {
+    if (str == NULL) {
+        Alert("Cannot access saved games!");
+        return;
+    }
+    if (strcmp(str, "No saved games found!") == 0) {
+        free(str);
         Alert("No saved games found!");
         return;
     }
-    else if(strcmp(str, "players folder not found") == 0){ 
-        free(str);
-        return;
-    }
-
     // Making Array of IDs
     int *Ids = NULL;
     int count = 0;

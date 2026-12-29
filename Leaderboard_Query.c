@@ -46,8 +46,8 @@ int searchPlayer(char * playerName , prof * profile )
         Alert("Fatal Error Player File Not Found.....");
         return -1;
     }
-    char numOfEl[4];
-    fgets(numOfEl , 4 , playerfp);
+    char numOfEl[20];
+    fgets(numOfEl , 20 , playerfp);
     int num = atoi(numOfEl);
  
     
@@ -125,22 +125,41 @@ int searchPlayer(char * playerName , prof * profile )
         return -1;
     }
     //getting number of matches
-    char numOfMatch[4];
-    fgets(numOfMatch , 4 , matchfp);
+    char numOfMatch[20];
+    fgets(numOfMatch , 20 , matchfp);
     int matchCount = atoi(numOfMatch);
 
 
 
-    profile -> matchHistory = malloc(((matchCount) ? matchCount : 1) * 8 * 200);
-    char matchData[matchCount][8][200];
+    profile->matchHistory = malloc((matchCount > 0 ? matchCount : 1) * 8 * 200);
+    if (profile->matchHistory == NULL) {
+        fclose(playerfp);
+        fclose(matchfp);
+        return -1;
+    }
     strcpy(profile -> matchHistory , "No Matches Found");//initialising match history
+    if (matchCount <= 0) {
+        fclose(playerfp);
+        fclose(matchfp);
+        return 0;
+    }
+
+    char (*matchData)[8][200] = malloc(matchCount * sizeof(*matchData));
+    if (matchData == NULL) {
+        free(profile->matchHistory);
+        profile->matchHistory = NULL;
+        fclose(playerfp);
+        fclose(matchfp);
+        return -1;
+    }
+   
 
     //reading reverse order all matches
     for (int i = matchCount-1; i >=0; i--)
     {   //get 8 match entries of single game
         for (int j = 0; j < 8; j++)
         {
-            fgets(matchData[i][j],300,matchfp);//stores match data in array of strings 1. id 2.time 3.year 4.p1 name 5.p1 score 6.p2 name 7.p2 score 8.game result
+            fgets(matchData[i][j], sizeof matchData[i][j], matchfp);//stores match data in array of strings 1. id 2.time 3.year 4.p1 name 5.p1 score 6.p2 name 7.p2 score 8.game result
         }
     }
 
@@ -176,6 +195,7 @@ int searchPlayer(char * playerName , prof * profile )
             
         }
 
+    free(matchData);
     fclose(playerfp);
     fclose(matchfp);
     return 0;
@@ -200,8 +220,8 @@ prof * highScore(int * returnNumOfPlayers){
         return NULL;
     }
     //get number of players
-    char numOfEl[4];
-    fgets(numOfEl , 4 , playerfp);
+    char numOfEl[20];
+    fgets(numOfEl , 20 , playerfp);
     int num = atoi(numOfEl);
     prof * result = malloc(sizeof(prof) * num);//declare array of players
     //returns number of players
@@ -399,18 +419,29 @@ char * fetchGamesSorted(int year, int month , int day){//year = 0 , top 5 , year
     fgets(numOfMatch , 20 , matchfp);
     int matchCount = atoi(numOfMatch);
 
-    result = malloc(matchCount * 8 * 200);//allocates 200 chars for each match entry for each match
-    strcpy(result , "");
     if (matchCount <= 0) { // Fixes the (bro forgor) (he said it fixes when there are 0 matches played)
         fclose(matchfp);
-        return result;
+        return calloc(1, 1);
     }
-    char matchData[matchCount][8][200];
+    result = malloc(matchCount * 8 * 200);//allocates 200 chars for each match entry for each match
+    if (result == NULL) {
+        fclose(matchfp);
+        return NULL;
+    }
+    result[0] = '\0';
+    strcpy(result , "");
+
+    char (*matchData)[8][200] = malloc((size_t)matchCount * sizeof(*matchData));
+    if (matchData == NULL) {
+        free(result);
+        fclose(matchfp);
+        return NULL;
+    }
     for (int i = matchCount-1; i >=0; i--)
         {   //get 8 match entries of single game
             for (int j = 0; j < 8; j++)
             {
-                fgets(matchData[i][j],200,matchfp);//stores match data in array of strings 1. id 2.time 3.year 4.p1 name 5.p1 score 6.p2 name 7.p2 score 8.game result
+                fgets(matchData[i][j], sizeof matchData[i][j], matchfp);//stores match data in array of strings 1. id 2.time 3.year 4.p1 name 5.p1 score 6.p2 name 7.p2 score 8.game result
             }
         }
 
@@ -450,6 +481,7 @@ char * fetchGamesSorted(int year, int month , int day){//year = 0 , top 5 , year
             /* code */
         }
         
+        free(matchData);
         fclose(matchfp);
         return result;
     }
