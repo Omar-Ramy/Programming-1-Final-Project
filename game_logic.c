@@ -226,6 +226,7 @@ int computer_move(player comp, board *b)
     }
 
     int col;
+    srand(time(NULL));
     // checks if there is a free space in the random col choosen
     do
     {

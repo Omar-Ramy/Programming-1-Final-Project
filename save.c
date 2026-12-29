@@ -60,7 +60,7 @@ int generateID(){
             if (readID == newID)
             {
                 found = 1;
-                fclose(idfp);
+
                 break;
             }
             else
@@ -93,7 +93,7 @@ void saveID(int gameID){ // made a new function that saves the ID as soon as a m
     fseek(idfp, 0, SEEK_END);
     fprintf(idfp, "%d,", gameID);
     rewind(idfp);
-    fprintf(idfp, "%d", ++numOfId);
+    fprintf(idfp, "%d\n", ++numOfId);
     fclose(idfp);
 }
 
