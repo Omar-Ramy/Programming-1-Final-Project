@@ -1,16 +1,5 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <conio.h>
-#include <time.h>
-#include <string.h>
-#include <ctype.h>
 #include <direct.h>
 
-#include "connect4board.h"
-#include "game_logic.h"
-#include "save.h"
-#include "variables.h"
-#include "Leaderboard_Query.h"
 #include "display_functions.h"
 #include "options.h"
 
@@ -19,6 +8,9 @@ int main()
     int flag =0 ;
     _mkdir("players"); //create new folder names players
     setInitialWindowSize();
+    clearScreen();
+    Alert("Check out our github repo!\nhttps://github.com/Omar-Ramy/Programming-1-Final-Project\nPress any button to start the game and have fun <3");
+    clearScreen();
     introScreen();
 
     while((flag=choose())){
