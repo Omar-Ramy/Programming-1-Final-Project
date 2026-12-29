@@ -427,6 +427,17 @@ void askName(char *out, const char *prompt, const char *notSame){
     while (1) {
         clearScreen();
         uniInput(out, prompt);
+        int lead = 0;
+        while (out[lead] == ' ') lead++;
+
+        if (lead > 0) {
+            int i = 0;
+            while (out[lead + i] != '\0') {
+                out[i] = out[lead + i];
+                i++;
+            }
+            out[i] = '\0';
+        }
 
         clearScreen();                        // so the alert doesn't overlap the input box
         if (!isValidName(out)) {
