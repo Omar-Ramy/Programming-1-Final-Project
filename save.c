@@ -307,7 +307,7 @@ int savePlayer()
         {
             strcpy(temp, nameBuff);
             tok = strtok(temp, ","); //: Name , Age , Total , Wins , Losses , Draws , Max
-            if (strcmp(pl[j].name, tok) == 0)
+            if (_stricmp(pl[j].name, tok) == 0)
             {
                 found[j] = 1;
                 int nameLength = strlen(tok);
@@ -477,9 +477,9 @@ int saveEmptyPlayer(int idpl){
     int count;
     fscanf(playerfp , "%d\n" , &count);
     rewind(playerfp);
-    fprintf(playerfp , "%06d\n" , ++count);
+    fprintf(playerfp , "%06d" , ++count);
     fseek(playerfp , 0 , SEEK_END);
-    fprintf(playerfp, "%s,%03d,%03d,%03d,%03d,%03d,%04d\n", pl[idpl].name, pl[idpl].age, 0, 0, 0, 0, pl[idpl].score);
+    fprintf(playerfp, "%s,%03d,%03d,%03d,%03d,%03d,%04d\n", pl[idpl].name, pl[idpl].age, 0, 0, 0, 0, 0);
     fclose(playerfp);
     return -1;
 }

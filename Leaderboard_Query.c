@@ -31,7 +31,7 @@ void toUpper(char * str){
 int searchPlayer(char * playerName , prof * profile )
 {
     toUpper(playerName);
-
+    profile->matchHistory = NULL;
     //open players txt file and get number of players there
     FILE * playerfp = fopen(PLAYERFN , "r+");
 
@@ -299,7 +299,7 @@ prof * highScore(int * returnNumOfPlayers){
 
 HighestData * highestGame(char * playerName){
     prof target;
-    searchPlayer(playerName , &target);
+    if (searchPlayer(playerName , &target) != 0) return NULL;
     int found = 0 , currScore;
     char nameCmp[200];
 

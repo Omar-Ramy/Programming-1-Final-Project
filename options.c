@@ -47,7 +47,7 @@ void optionPvP(int id, int isLoaded)//if the player chooses option 1 (pvp) in th
     }
 
     printFullBoard(bd[0], id, pl[0], pl[1], 0);
-
+    int status;
     while ((move = tolower(_getch())) != 'q')
     {
         switch (move)
@@ -67,18 +67,27 @@ void optionPvP(int id, int isLoaded)//if the player chooses option 1 (pvp) in th
             hasAMoveBeenPlayed = 0;
             break;
         case 's':
-            saveGame(id);
-            prof buff;
-            char temp[200];
-            strcpy(temp , pl[0].name);
-            if (searchPlayer( temp , &buff) == -1)
+            
+            status = saveGame(id);
+            if (status != -1)
             {
-                saveEmptyPlayer(0);
-            }
-            strcpy(temp , pl[1].name);
-            if (searchPlayer(temp  , &buff) == -1)
-            {
-                saveEmptyPlayer(1);
+                prof buff;
+                buff.matchHistory = NULL;
+                char temp[200];
+                strcpy(temp , pl[0].name);
+                if (searchPlayer( temp , &buff) == -1)
+                {
+                    saveEmptyPlayer(0);
+                    
+                }
+                free(buff.matchHistory);
+                strcpy(temp , pl[1].name);
+                if (searchPlayer(temp  , &buff) == -1)
+                {
+                    saveEmptyPlayer(1);
+                    
+                }
+                free(buff.matchHistory);
             }
             break;
         default:
@@ -144,7 +153,7 @@ void optionPvC(int id, int isLoaded) //if the player chooses option 2 (pvc) in t
     }
 
     printFullBoard(bd[0], id, pl[0], pl[1], pl[1].playerType);
-
+    int status;
     while ((move = tolower(_getch())) != 'q')
     {
         switch (move)
@@ -164,7 +173,29 @@ void optionPvC(int id, int isLoaded) //if the player chooses option 2 (pvc) in t
             hasAMoveBeenPlayed = 0;
             break;
         case 's':
-            saveGame(id);
+            status = saveGame(id);
+            if (status != -1)
+            {
+                prof buff;
+                buff.matchHistory = NULL;
+                char temp[200];
+                strcpy(temp , pl[0].name);
+                if (searchPlayer( temp , &buff) == -1)
+                {
+                    saveEmptyPlayer(0);
+                   
+                }
+                free(buff.matchHistory);
+                strcpy(temp , pl[1].name);
+                if (searchPlayer(temp  , &buff) == -1)
+                {
+                    saveEmptyPlayer(1);
+                    
+                }
+                free(buff.matchHistory);
+            }
+            
+            
             break;
         default:
             if (!makeMove(pl[0], &bd[turnPos.currMove], move))
